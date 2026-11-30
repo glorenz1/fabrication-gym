@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graphene-fabrication-env"
+version = "0.5.1rc2+standalone.1"
+description = "Gymnasium environments for atom manipulation in graphene with JAX MD"
+readme = "README.md"
+requires-python = ">=3.11"
+license-files = ["licenses/*.txt"]
+dependencies = ["numpy>=1.26", "scipy>=1.12", "ase>=3.26", "gymnasium>=1.0,<2", "jax==0.8.3", "jax-md==0.2.29"]
+
+[project.optional-dependencies]
+viewer = ["plotly>=6","matplotlib"]
+reactive = ["tblite==0.8.0"]
+multislice = ["abtem"]
+notebook = ["plotly>=6", "matplotlib", "ipywidgets>=8", "anywidget", "jupyterlab", "ipykernel"]
+test = ["pytest", "plotly>=6", "matplotlib", "ipywidgets>=8", "anywidget"]
+
+[project.scripts]
+graphene-hackathon-evaluate = "graphene_rl.hackathon_benchmark:main"
+
+[tool.setuptools.packages.find]
+include = ["graphene_rl", "graphene_md"]
+namespaces = false
+
+[tool.setuptools.package-data]
+graphene_md = ["data/*.tersoff"]
+graphene_rl = ["putting_dune_sources.json", "task_sets_v2.json","hybrid_task_sets.json","literature_parameters.json","interaction_parameters.json","compact_layouts.json","challenge_layouts_v1.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.data-files]
+"share/graphene-fabrication-env/notebooks" = [
+    "notebooks/hackathon.ipynb",
+    "notebooks/graphene_environment_guide.ipynb",
+]

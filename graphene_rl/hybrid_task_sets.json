@@ -1,0 +1,1147 @@
+{
+  "hybrid_single_si_exchange_v2": {
+    "train": [
+      {
+        "nx": 4,
+        "ny": 3,
+        "initial": [
+          47
+        ],
+        "target": [
+          46
+        ],
+        "protected": [],
+        "witness": [
+          [
+            47,
+            46
+          ]
+        ],
+        "required_exchanges": 1,
+        "initial_pair_hops": [],
+        "target_pair_hops": [],
+        "exposure_budget": 70,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          10.119340566343638,
+          13.145408999999999,
+          30.0
+        ]
+      },
+      {
+        "nx": 4,
+        "ny": 3,
+        "initial": [
+          46
+        ],
+        "target": [
+          47
+        ],
+        "protected": [
+          36
+        ],
+        "witness": [
+          [
+            46,
+            47
+          ]
+        ],
+        "required_exchanges": 1,
+        "initial_pair_hops": [],
+        "target_pair_hops": [],
+        "exposure_budget": 80,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          10.119340566343638,
+          13.145408999999999,
+          30.0
+        ]
+      }
+    ],
+    "validation": [
+      {
+        "nx": 4,
+        "ny": 3,
+        "initial": [
+          38
+        ],
+        "target": [
+          1
+        ],
+        "protected": [],
+        "witness": [
+          [
+            38,
+            1
+          ]
+        ],
+        "required_exchanges": 1,
+        "initial_pair_hops": [],
+        "target_pair_hops": [],
+        "exposure_budget": 70,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          10.119340566343638,
+          13.145408999999999,
+          30.0
+        ]
+      },
+      {
+        "nx": 4,
+        "ny": 3,
+        "initial": [
+          30
+        ],
+        "target": [
+          29
+        ],
+        "protected": [
+          31
+        ],
+        "witness": [
+          [
+            30,
+            29
+          ]
+        ],
+        "required_exchanges": 1,
+        "initial_pair_hops": [],
+        "target_pair_hops": [],
+        "exposure_budget": 80,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          10.119340566343638,
+          13.145408999999999,
+          30.0
+        ]
+      }
+    ],
+    "held_out": [
+      {
+        "nx": 4,
+        "ny": 3,
+        "initial": [
+          33
+        ],
+        "target": [
+          34
+        ],
+        "protected": [],
+        "witness": [
+          [
+            33,
+            34
+          ]
+        ],
+        "required_exchanges": 1,
+        "initial_pair_hops": [],
+        "target_pair_hops": [],
+        "exposure_budget": 70,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          10.119340566343638,
+          13.145408999999999,
+          30.0
+        ]
+      },
+      {
+        "nx": 4,
+        "ny": 3,
+        "initial": [
+          19
+        ],
+        "target": [
+          20
+        ],
+        "protected": [
+          18
+        ],
+        "witness": [
+          [
+            19,
+            20
+          ]
+        ],
+        "required_exchanges": 1,
+        "initial_pair_hops": [],
+        "target_pair_hops": [],
+        "exposure_budget": 80,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          10.119340566343638,
+          13.145408999999999,
+          30.0
+        ]
+      }
+    ]
+  },
+  "hybrid_single_si_navigation_v2": {
+    "train": [
+      {
+        "nx": 4,
+        "ny": 3,
+        "initial": [
+          41
+        ],
+        "target": [
+          3
+        ],
+        "protected": [],
+        "witness": [
+          [
+            41,
+            40
+          ],
+          [
+            40,
+            39
+          ],
+          [
+            39,
+            4
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "required_exchanges": 4,
+        "initial_pair_hops": [],
+        "target_pair_hops": [],
+        "exposure_budget": 145,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          10.119340566343638,
+          13.145408999999999,
+          30.0
+        ]
+      },
+      {
+        "nx": 4,
+        "ny": 3,
+        "initial": [
+          45
+        ],
+        "target": [
+          6
+        ],
+        "protected": [
+          9
+        ],
+        "witness": [
+          [
+            45,
+            44
+          ],
+          [
+            44,
+            43
+          ],
+          [
+            43,
+            8
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            7,
+            6
+          ]
+        ],
+        "required_exchanges": 5,
+        "initial_pair_hops": [],
+        "target_pair_hops": [],
+        "exposure_budget": 180,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          10.119340566343638,
+          13.145408999999999,
+          30.0
+        ]
+      }
+    ],
+    "validation": [
+      {
+        "nx": 4,
+        "ny": 3,
+        "initial": [
+          39
+        ],
+        "target": [
+          29
+        ],
+        "protected": [],
+        "witness": [
+          [
+            39,
+            40
+          ],
+          [
+            40,
+            27
+          ],
+          [
+            27,
+            28
+          ],
+          [
+            28,
+            29
+          ]
+        ],
+        "required_exchanges": 4,
+        "initial_pair_hops": [],
+        "target_pair_hops": [],
+        "exposure_budget": 145,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          10.119340566343638,
+          13.145408999999999,
+          30.0
+        ]
+      },
+      {
+        "nx": 4,
+        "ny": 3,
+        "initial": [
+          41
+        ],
+        "target": [
+          20
+        ],
+        "protected": [
+          6
+        ],
+        "witness": [
+          [
+            41,
+            42
+          ],
+          [
+            42,
+            43
+          ],
+          [
+            43,
+            8
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            7,
+            20
+          ]
+        ],
+        "required_exchanges": 5,
+        "initial_pair_hops": [],
+        "target_pair_hops": [],
+        "exposure_budget": 180,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          10.119340566343638,
+          13.145408999999999,
+          30.0
+        ]
+      }
+    ],
+    "held_out": [
+      {
+        "nx": 4,
+        "ny": 3,
+        "initial": [
+          23
+        ],
+        "target": [
+          27
+        ],
+        "protected": [],
+        "witness": [
+          [
+            23,
+            24
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            25,
+            26
+          ],
+          [
+            26,
+            27
+          ]
+        ],
+        "required_exchanges": 4,
+        "initial_pair_hops": [],
+        "target_pair_hops": [],
+        "exposure_budget": 145,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          10.119340566343638,
+          13.145408999999999,
+          30.0
+        ]
+      },
+      {
+        "nx": 4,
+        "ny": 3,
+        "initial": [
+          20
+        ],
+        "target": [
+          45
+        ],
+        "protected": [
+          6
+        ],
+        "witness": [
+          [
+            20,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            43
+          ],
+          [
+            43,
+            44
+          ],
+          [
+            44,
+            45
+          ]
+        ],
+        "required_exchanges": 5,
+        "initial_pair_hops": [],
+        "target_pair_hops": [],
+        "exposure_budget": 180,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          10.119340566343638,
+          13.145408999999999,
+          30.0
+        ]
+      }
+    ]
+  },
+  "hybrid_two_si_fabrication_v2": {
+    "train": [
+      {
+        "nx": 6,
+        "ny": 4,
+        "initial": [
+          37,
+          77
+        ],
+        "target": [
+          22,
+          76
+        ],
+        "protected": [
+          23
+        ],
+        "witness": [
+          [
+            37,
+            22
+          ],
+          [
+            77,
+            76
+          ]
+        ],
+        "required_exchanges": 2,
+        "initial_pair_hops": [
+          8
+        ],
+        "target_pair_hops": [
+          8
+        ],
+        "exposure_budget": 95,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          15.179010849515457,
+          17.527212,
+          30.0
+        ]
+      },
+      {
+        "nx": 6,
+        "ny": 4,
+        "initial": [
+          4,
+          46
+        ],
+        "target": [
+          86,
+          47
+        ],
+        "protected": [
+          3
+        ],
+        "witness": [
+          [
+            4,
+            5
+          ],
+          [
+            46,
+            47
+          ],
+          [
+            5,
+            86
+          ]
+        ],
+        "required_exchanges": 3,
+        "initial_pair_hops": [
+          8
+        ],
+        "target_pair_hops": [
+          9
+        ],
+        "exposure_budget": 130,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          15.179010849515457,
+          17.527212,
+          30.0
+        ]
+      },
+      {
+        "nx": 8,
+        "ny": 6,
+        "initial": [
+          17,
+          152
+        ],
+        "target": [
+          41,
+          130
+        ],
+        "protected": [
+          40
+        ],
+        "witness": [
+          [
+            17,
+            18
+          ],
+          [
+            152,
+            153
+          ],
+          [
+            18,
+            41
+          ],
+          [
+            153,
+            130
+          ]
+        ],
+        "required_exchanges": 4,
+        "initial_pair_hops": [
+          9
+        ],
+        "target_pair_hops": [
+          11
+        ],
+        "exposure_budget": 165,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          20.238681132687276,
+          26.290817999999998,
+          30.0
+        ]
+      }
+    ],
+    "validation": [
+      {
+        "nx": 6,
+        "ny": 4,
+        "initial": [
+          14,
+          54
+        ],
+        "target": [
+          13,
+          69
+        ],
+        "protected": [
+          53
+        ],
+        "witness": [
+          [
+            14,
+            13
+          ],
+          [
+            54,
+            69
+          ]
+        ],
+        "required_exchanges": 2,
+        "initial_pair_hops": [
+          10
+        ],
+        "target_pair_hops": [
+          8
+        ],
+        "exposure_budget": 95,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          15.179010849515457,
+          17.527212,
+          30.0
+        ]
+      },
+      {
+        "nx": 6,
+        "ny": 4,
+        "initial": [
+          8,
+          46
+        ],
+        "target": [
+          88,
+          45
+        ],
+        "protected": [
+          30
+        ],
+        "witness": [
+          [
+            8,
+            87
+          ],
+          [
+            46,
+            45
+          ],
+          [
+            87,
+            88
+          ]
+        ],
+        "required_exchanges": 3,
+        "initial_pair_hops": [
+          8
+        ],
+        "target_pair_hops": [
+          9
+        ],
+        "exposure_budget": 130,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          15.179010849515457,
+          17.527212,
+          30.0
+        ]
+      },
+      {
+        "nx": 8,
+        "ny": 6,
+        "initial": [
+          51,
+          60
+        ],
+        "target": [
+          53,
+          38
+        ],
+        "protected": [
+          76
+        ],
+        "witness": [
+          [
+            51,
+            52
+          ],
+          [
+            60,
+            61
+          ],
+          [
+            52,
+            53
+          ],
+          [
+            61,
+            38
+          ]
+        ],
+        "required_exchanges": 4,
+        "initial_pair_hops": [
+          9
+        ],
+        "target_pair_hops": [
+          9
+        ],
+        "exposure_budget": 165,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          20.238681132687276,
+          26.290817999999998,
+          30.0
+        ]
+      }
+    ],
+    "held_out": [
+      {
+        "nx": 6,
+        "ny": 4,
+        "initial": [
+          44,
+          67
+        ],
+        "target": [
+          45,
+          84
+        ],
+        "protected": [
+          46
+        ],
+        "witness": [
+          [
+            44,
+            45
+          ],
+          [
+            67,
+            84
+          ]
+        ],
+        "required_exchanges": 2,
+        "initial_pair_hops": [
+          9
+        ],
+        "target_pair_hops": [
+          9
+        ],
+        "exposure_budget": 95,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          15.179010849515457,
+          17.527212,
+          30.0
+        ]
+      },
+      {
+        "nx": 6,
+        "ny": 4,
+        "initial": [
+          4,
+          48
+        ],
+        "target": [
+          86,
+          47
+        ],
+        "protected": [
+          63
+        ],
+        "witness": [
+          [
+            4,
+            5
+          ],
+          [
+            48,
+            47
+          ],
+          [
+            5,
+            86
+          ]
+        ],
+        "required_exchanges": 3,
+        "initial_pair_hops": [
+          8
+        ],
+        "target_pair_hops": [
+          9
+        ],
+        "exposure_budget": 130,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          15.179010849515457,
+          17.527212,
+          30.0
+        ]
+      },
+      {
+        "nx": 8,
+        "ny": 6,
+        "initial": [
+          0,
+          180
+        ],
+        "target": [
+          24,
+          12
+        ],
+        "protected": [
+          178
+        ],
+        "witness": [
+          [
+            0,
+            23
+          ],
+          [
+            180,
+            179
+          ],
+          [
+            23,
+            24
+          ],
+          [
+            179,
+            12
+          ]
+        ],
+        "required_exchanges": 4,
+        "initial_pair_hops": [
+          12
+        ],
+        "target_pair_hops": [
+          12
+        ],
+        "exposure_budget": 165,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          20.238681132687276,
+          26.290817999999998,
+          30.0
+        ]
+      }
+    ]
+  },
+  "hybrid_three_si_independent_v1": {
+    "train": [
+      {
+        "nx": 8,
+        "ny": 6,
+        "initial": [
+          29,
+          62,
+          184
+        ],
+        "target": [
+          28,
+          85,
+          183
+        ],
+        "protected": [
+          86
+        ],
+        "witness": [
+          [
+            29,
+            28
+          ],
+          [
+            62,
+            85
+          ],
+          [
+            184,
+            183
+          ]
+        ],
+        "required_exchanges": 3,
+        "initial_pair_hops": [
+          9,
+          11,
+          8
+        ],
+        "target_pair_hops": [
+          9,
+          11,
+          8
+        ],
+        "exposure_budget": 120,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          20.238681132687276,
+          26.290817999999998,
+          30.0
+        ]
+      },
+      {
+        "nx": 8,
+        "ny": 6,
+        "initial": [
+          6,
+          82,
+          119
+        ],
+        "target": [
+          174,
+          83,
+          118
+        ],
+        "protected": [
+          117
+        ],
+        "witness": [
+          [
+            6,
+            5
+          ],
+          [
+            82,
+            83
+          ],
+          [
+            119,
+            118
+          ],
+          [
+            5,
+            174
+          ]
+        ],
+        "required_exchanges": 4,
+        "initial_pair_hops": [
+          8,
+          11,
+          11
+        ],
+        "target_pair_hops": [
+          11,
+          10,
+          11
+        ],
+        "exposure_budget": 155,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          20.238681132687276,
+          26.290817999999998,
+          30.0
+        ]
+      }
+    ],
+    "validation": [
+      {
+        "nx": 8,
+        "ny": 6,
+        "initial": [
+          35,
+          138,
+          151
+        ],
+        "target": [
+          60,
+          161,
+          150
+        ],
+        "protected": [
+          162
+        ],
+        "witness": [
+          [
+            35,
+            60
+          ],
+          [
+            138,
+            161
+          ],
+          [
+            151,
+            150
+          ]
+        ],
+        "required_exchanges": 3,
+        "initial_pair_hops": [
+          11,
+          8,
+          11
+        ],
+        "target_pair_hops": [
+          11,
+          10,
+          11
+        ],
+        "exposure_budget": 120,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          20.238681132687276,
+          26.290817999999998,
+          30.0
+        ]
+      },
+      {
+        "nx": 8,
+        "ny": 6,
+        "initial": [
+          73,
+          127,
+          160
+        ],
+        "target": [
+          71,
+          152,
+          161
+        ],
+        "protected": [
+          162
+        ],
+        "witness": [
+          [
+            73,
+            72
+          ],
+          [
+            127,
+            152
+          ],
+          [
+            160,
+            161
+          ],
+          [
+            72,
+            71
+          ]
+        ],
+        "required_exchanges": 4,
+        "initial_pair_hops": [
+          8,
+          11,
+          9
+        ],
+        "target_pair_hops": [
+          11,
+          10,
+          9
+        ],
+        "exposure_budget": 155,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          20.238681132687276,
+          26.290817999999998,
+          30.0
+        ]
+      }
+    ],
+    "held_out": [
+      {
+        "nx": 8,
+        "ny": 6,
+        "initial": [
+          51,
+          131,
+          140
+        ],
+        "target": [
+          52,
+          132,
+          141
+        ],
+        "protected": [
+          115
+        ],
+        "witness": [
+          [
+            51,
+            52
+          ],
+          [
+            131,
+            132
+          ],
+          [
+            140,
+            141
+          ]
+        ],
+        "required_exchanges": 3,
+        "initial_pair_hops": [
+          10,
+          9,
+          9
+        ],
+        "target_pair_hops": [
+          10,
+          9,
+          9
+        ],
+        "exposure_budget": 120,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          20.238681132687276,
+          26.290817999999998,
+          30.0
+        ]
+      },
+      {
+        "nx": 8,
+        "ny": 6,
+        "initial": [
+          7,
+          89,
+          190
+        ],
+        "target": [
+          29,
+          66,
+          189
+        ],
+        "protected": [
+          90
+        ],
+        "witness": [
+          [
+            7,
+            6
+          ],
+          [
+            89,
+            66
+          ],
+          [
+            190,
+            189
+          ],
+          [
+            6,
+            29
+          ]
+        ],
+        "required_exchanges": 4,
+        "initial_pair_hops": [
+          10,
+          9,
+          9
+        ],
+        "target_pair_hops": [
+          11,
+          8,
+          9
+        ],
+        "exposure_budget": 155,
+        "episode_steps": 60,
+        "periodic_box_A": [
+          20.238681132687276,
+          26.290817999999998,
+          30.0
+        ]
+      }
+    ]
+  }
+}

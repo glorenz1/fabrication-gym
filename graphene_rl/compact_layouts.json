@@ -1,0 +1,636 @@
+{
+  "compact_si_dimer_v1": {
+    "train": [
+      {
+        "nx": 4,
+        "ny": 3,
+        "pattern": "adjacent dimer",
+        "initial": [
+          13,
+          38
+        ],
+        "target": [
+          1,
+          2
+        ],
+        "protected": [],
+        "witness": [
+          [
+            38,
+            1
+          ],
+          [
+            13,
+            2
+          ]
+        ],
+        "exposure_budget": 135,
+        "episode_steps": 80
+      },
+      {
+        "nx": 4,
+        "ny": 3,
+        "pattern": "adjacent dimer",
+        "initial": [
+          7,
+          45
+        ],
+        "target": [
+          8,
+          9
+        ],
+        "protected": [
+          42
+        ],
+        "witness": [
+          [
+            45,
+            46
+          ],
+          [
+            46,
+            9
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exposure_budget": 155,
+        "episode_steps": 85
+      }
+    ],
+    "validation": [
+      {
+        "nx": 4,
+        "ny": 3,
+        "pattern": "adjacent dimer",
+        "initial": [
+          16,
+          26
+        ],
+        "target": [
+          15,
+          16
+        ],
+        "protected": [],
+        "witness": [
+          [
+            26,
+            25
+          ],
+          [
+            25,
+            14
+          ],
+          [
+            14,
+            15
+          ]
+        ],
+        "exposure_budget": 150,
+        "episode_steps": 85
+      },
+      {
+        "nx": 6,
+        "ny": 4,
+        "pattern": "adjacent dimer",
+        "initial": [
+          74,
+          77
+        ],
+        "target": [
+          74,
+          75
+        ],
+        "protected": [
+          59
+        ],
+        "witness": [
+          [
+            77,
+            76
+          ],
+          [
+            76,
+            75
+          ]
+        ],
+        "exposure_budget": 140,
+        "episode_steps": 80
+      }
+    ],
+    "held_out": [
+      {
+        "nx": 4,
+        "ny": 3,
+        "pattern": "adjacent dimer",
+        "initial": [
+          25,
+          36
+        ],
+        "target": [
+          25,
+          26
+        ],
+        "protected": [],
+        "witness": [
+          [
+            36,
+            37
+          ],
+          [
+            37,
+            26
+          ]
+        ],
+        "exposure_budget": 135,
+        "episode_steps": 80
+      },
+      {
+        "nx": 4,
+        "ny": 3,
+        "pattern": "adjacent dimer",
+        "initial": [
+          16,
+          36
+        ],
+        "target": [
+          25,
+          26
+        ],
+        "protected": [
+          40
+        ],
+        "witness": [
+          [
+            16,
+            15
+          ],
+          [
+            15,
+            14
+          ],
+          [
+            36,
+            37
+          ],
+          [
+            37,
+            26
+          ],
+          [
+            14,
+            25
+          ]
+        ],
+        "exposure_budget": 185,
+        "episode_steps": 95
+      }
+    ]
+  },
+  "compact_si_trimer_v1": {
+    "train": [
+      {
+        "nx": 4,
+        "ny": 3,
+        "pattern": "connected trimer",
+        "initial": [
+          3,
+          14,
+          27
+        ],
+        "target": [
+          15,
+          16,
+          28
+        ],
+        "protected": [],
+        "witness": [
+          [
+            27,
+            28
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            3,
+            16
+          ]
+        ],
+        "exposure_budget": 150,
+        "episode_steps": 85
+      },
+      {
+        "nx": 4,
+        "ny": 3,
+        "pattern": "linear spaced trimer",
+        "initial": [
+          38,
+          44,
+          47
+        ],
+        "target": [
+          1,
+          45,
+          47
+        ],
+        "protected": [
+          31
+        ],
+        "witness": [
+          [
+            38,
+            1
+          ],
+          [
+            44,
+            45
+          ]
+        ],
+        "exposure_budget": 140,
+        "episode_steps": 80
+      }
+    ],
+    "validation": [
+      {
+        "nx": 4,
+        "ny": 3,
+        "pattern": "connected trimer",
+        "initial": [
+          19,
+          27,
+          30
+        ],
+        "target": [
+          27,
+          28,
+          29
+        ],
+        "protected": [],
+        "witness": [
+          [
+            19,
+            18
+          ],
+          [
+            30,
+            29
+          ],
+          [
+            29,
+            28
+          ],
+          [
+            18,
+            29
+          ]
+        ],
+        "exposure_budget": 165,
+        "episode_steps": 90
+      },
+      {
+        "nx": 6,
+        "ny": 4,
+        "pattern": "linear spaced trimer",
+        "initial": [
+          17,
+          27,
+          94
+        ],
+        "target": [
+          15,
+          27,
+          29
+        ],
+        "protected": [
+          45
+        ],
+        "witness": [
+          [
+            94,
+            13
+          ],
+          [
+            17,
+            16
+          ],
+          [
+            16,
+            15
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            29
+          ]
+        ],
+        "exposure_budget": 185,
+        "episode_steps": 95
+      }
+    ],
+    "held_out": [
+      {
+        "nx": 4,
+        "ny": 3,
+        "pattern": "connected trimer",
+        "initial": [
+          3,
+          12,
+          28
+        ],
+        "target": [
+          2,
+          3,
+          13
+        ],
+        "protected": [],
+        "witness": [
+          [
+            3,
+            2
+          ],
+          [
+            28,
+            15
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "exposure_budget": 180,
+        "episode_steps": 95
+      },
+      {
+        "nx": 4,
+        "ny": 3,
+        "pattern": "linear spaced trimer",
+        "initial": [
+          6,
+          32,
+          43
+        ],
+        "target": [
+          7,
+          19,
+          43
+        ],
+        "protected": [
+          45
+        ],
+        "witness": [
+          [
+            32,
+            19
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "exposure_budget": 140,
+        "episode_steps": 80
+      }
+    ]
+  },
+  "silicon_chevron_v1": {
+    "train": [
+      {
+        "nx": 4,
+        "ny": 3,
+        "pattern": "chevron",
+        "initial": [
+          2,
+          21,
+          34
+        ],
+        "target": [
+          7,
+          15,
+          31
+        ],
+        "protected": [],
+        "witness": [
+          [
+            21,
+            20
+          ],
+          [
+            20,
+            7
+          ],
+          [
+            34,
+            33
+          ],
+          [
+            33,
+            32
+          ],
+          [
+            32,
+            31
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            15
+          ]
+        ],
+        "exposure_budget": 225,
+        "episode_steps": 110
+      },
+      {
+        "nx": 4,
+        "ny": 3,
+        "pattern": "chevron",
+        "initial": [
+          9,
+          23,
+          30
+        ],
+        "target": [
+          23,
+          31,
+          47
+        ],
+        "protected": [
+          25
+        ],
+        "witness": [
+          [
+            9,
+            46
+          ],
+          [
+            46,
+            47
+          ],
+          [
+            30,
+            31
+          ]
+        ],
+        "exposure_budget": 155,
+        "episode_steps": 85
+      }
+    ],
+    "validation": [
+      {
+        "nx": 4,
+        "ny": 3,
+        "pattern": "chevron",
+        "initial": [
+          6,
+          10,
+          36
+        ],
+        "target": [
+          11,
+          35,
+          43
+        ],
+        "protected": [],
+        "witness": [
+          [
+            36,
+            35
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            43
+          ]
+        ],
+        "exposure_budget": 180,
+        "episode_steps": 95
+      },
+      {
+        "nx": 6,
+        "ny": 4,
+        "pattern": "chevron",
+        "initial": [
+          49,
+          59,
+          81
+        ],
+        "target": [
+          49,
+          77,
+          81
+        ],
+        "protected": [
+          47
+        ],
+        "witness": [
+          [
+            59,
+            76
+          ],
+          [
+            76,
+            77
+          ]
+        ],
+        "exposure_budget": 140,
+        "episode_steps": 80
+      }
+    ],
+    "held_out": [
+      {
+        "nx": 4,
+        "ny": 3,
+        "pattern": "chevron",
+        "initial": [
+          12,
+          33,
+          36
+        ],
+        "target": [
+          13,
+          33,
+          37
+        ],
+        "protected": [],
+        "witness": [
+          [
+            36,
+            37
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "exposure_budget": 135,
+        "episode_steps": 80
+      },
+      {
+        "nx": 4,
+        "ny": 3,
+        "pattern": "chevron",
+        "initial": [
+          5,
+          11,
+          27
+        ],
+        "target": [
+          4,
+          12,
+          28
+        ],
+        "protected": [
+          30
+        ],
+        "witness": [
+          [
+            5,
+            4
+          ],
+          [
+            27,
+            28
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "exposure_budget": 155,
+        "episode_steps": 85
+      }
+    ]
+  }
+}

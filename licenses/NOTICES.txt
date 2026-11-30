@@ -1,0 +1,15 @@
+The C/Si Tersoff parameter tables in graphene_md/data are from the LAMMPS
+stable_22Jul2025 distribution. Original contributor and literature citations
+are in the table headers. Upstream source:
+https://github.com/lammps/lammps/tree/stable_22Jul2025/potentials
+The accompanying LAMMPS license is reproduced in LAMMPS-LICENSE.txt.
+
+The Putting Dune rate formulas are NumPy adapters for the single-Si priors of
+Putting Dune (Copyright 2024 The Putting Dune Authors, Apache License 2.0), upstream revision
+5f07f70a84971ad8eb391dfdabd2290bb65fd210. The adapter supplies simulator
+coordinates and neighbor ordering and supports an optional external worker.
+https://github.com/google/putting-dune/tree/5f07f70a84971ad8eb391dfdabd2290bb65fd210
+The upstream Apache license is reproduced in Putting-Dune-LICENSE.txt.
+
+These notices describe third-party materials. The project owner has not
+specified a license for the original environment code.

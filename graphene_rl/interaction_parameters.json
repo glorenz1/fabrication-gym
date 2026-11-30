@@ -1,0 +1,131 @@
+{
+  "version": "hybrid_interacting_si_v1",
+  "domain": "Intact threefold substitutional graphene, 1\u20133 Si, 55\u201360 keV, carbon-12 local phonon model at 300 K, normal incidence. No post-vacancy irradiation.",
+  "reference": "https://doi.org/10.1021/acs.nanolett.8b02406",
+  "aggregate_evidence": "https://doi.org/10.1002/smll.201801771",
+  "branching": "One exchange budget per carbon, equal allocation among bonded Si. One knock-on channel per carbon.",
+  "normalization": "Rescale the two proposed cross sections together only when their sum exceeds the isolated total cross section above the lower threshold. Effective factors are energy dependent.",
+  "uncertainty": "Sensitivity scenarios; no inferred parameter distribution or confidence intervals.",
+  "rows": [
+    {
+      "scenario": "favorable",
+      "category": "isolated",
+      "exchange_factor": 1.0,
+      "damage_factor": 1,
+      "independently_validated": false,
+      "provenance": "isolated threshold law"
+    },
+    {
+      "scenario": "favorable",
+      "category": "nearby",
+      "exchange_factor": 1.25,
+      "damage_factor": 1.0,
+      "independently_validated": false,
+      "provenance": "prespecified sensitivity grid; no measured interacting cross section"
+    },
+    {
+      "scenario": "favorable",
+      "category": "shared",
+      "exchange_factor": 1.5,
+      "damage_factor": 1,
+      "independently_validated": false,
+      "provenance": "prespecified sensitivity grid; no measured interacting cross section"
+    },
+    {
+      "scenario": "favorable",
+      "category": "adjacent",
+      "exchange_factor": 1.5,
+      "damage_factor": 1,
+      "independently_validated": false,
+      "provenance": "prespecified sensitivity grid; no measured interacting cross section"
+    },
+    {
+      "scenario": "favorable",
+      "category": "compact_three",
+      "exchange_factor": 1.5,
+      "damage_factor": 1,
+      "independently_validated": false,
+      "provenance": "prespecified sensitivity grid; no measured interacting cross section"
+    },
+    {
+      "scenario": "nominal",
+      "category": "isolated",
+      "exchange_factor": 1,
+      "damage_factor": 1,
+      "independently_validated": false,
+      "provenance": "isolated threshold law"
+    },
+    {
+      "scenario": "nominal",
+      "category": "nearby",
+      "exchange_factor": 1.0,
+      "damage_factor": 1.0,
+      "independently_validated": false,
+      "provenance": "prespecified sensitivity grid; no measured interacting cross section"
+    },
+    {
+      "scenario": "nominal",
+      "category": "shared",
+      "exchange_factor": 1,
+      "damage_factor": 1,
+      "independently_validated": false,
+      "provenance": "prespecified sensitivity grid; no measured interacting cross section"
+    },
+    {
+      "scenario": "nominal",
+      "category": "adjacent",
+      "exchange_factor": 1,
+      "damage_factor": 1,
+      "independently_validated": false,
+      "provenance": "prespecified sensitivity grid; no measured interacting cross section"
+    },
+    {
+      "scenario": "nominal",
+      "category": "compact_three",
+      "exchange_factor": 1,
+      "damage_factor": 1,
+      "independently_validated": false,
+      "provenance": "prespecified sensitivity grid; no measured interacting cross section"
+    },
+    {
+      "scenario": "conservative",
+      "category": "isolated",
+      "exchange_factor": 1.0,
+      "damage_factor": 1,
+      "independently_validated": false,
+      "provenance": "isolated threshold law"
+    },
+    {
+      "scenario": "conservative",
+      "category": "nearby",
+      "exchange_factor": 0.75,
+      "damage_factor": 2.5,
+      "independently_validated": false,
+      "provenance": "prespecified sensitivity grid; no measured interacting cross section"
+    },
+    {
+      "scenario": "conservative",
+      "category": "shared",
+      "exchange_factor": 0.5,
+      "damage_factor": 4,
+      "independently_validated": false,
+      "provenance": "prespecified sensitivity grid; no measured interacting cross section"
+    },
+    {
+      "scenario": "conservative",
+      "category": "adjacent",
+      "exchange_factor": 0.5,
+      "damage_factor": 4,
+      "independently_validated": false,
+      "provenance": "prespecified sensitivity grid; no measured interacting cross section"
+    },
+    {
+      "scenario": "conservative",
+      "category": "compact_three",
+      "exchange_factor": 0.5,
+      "damage_factor": 4,
+      "independently_validated": false,
+      "provenance": "prespecified sensitivity grid; no measured interacting cross section"
+    }
+  ]
+}
