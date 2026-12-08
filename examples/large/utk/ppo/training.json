@@ -1,0 +1,100 @@
+{
+  "algorithm": "ppo",
+  "steps": 2048,
+  "seed": 17,
+  "settings": {
+    "displacement": 20,
+    "actions": 80,
+    "exposure": 140,
+    "scenario": "fabrication"
+  },
+  "design": {
+    "name": "UTK lettering",
+    "nx": 26,
+    "ny": 6,
+    "target": [
+      29,
+      32,
+      33,
+      36,
+      37,
+      40,
+      41,
+      52,
+      76,
+      100,
+      125,
+      128,
+      129,
+      132,
+      133,
+      136,
+      137,
+      209,
+      233,
+      257,
+      281,
+      292,
+      293,
+      296,
+      297,
+      300,
+      301,
+      304,
+      305,
+      329,
+      353,
+      377,
+      401,
+      460,
+      461,
+      464,
+      465,
+      468,
+      469,
+      472,
+      473,
+      489,
+      492,
+      512,
+      513,
+      517,
+      533,
+      544,
+      556,
+      569
+    ],
+    "protected": [
+      0,
+      1
+    ],
+    "sensitive": [
+      4,
+      5,
+      6
+    ],
+    "initial": null
+  },
+  "checkpoint": "agent.zip",
+  "numpy": "2.4.6",
+  "torch": "2.15.0+cpu",
+  "sb3_contrib": "2.9.2",
+  "ppo": {
+    "n_steps": 128,
+    "batch_size": 64,
+    "n_epochs": 6,
+    "learning_rate": 0.0005,
+    "gamma": 0.94,
+    "ent_coef": 0.015,
+    "policy_kwargs": {
+      "net_arch": [
+        32,
+        32
+      ]
+    },
+    "device": "cpu"
+  },
+  "steps_run": 2048,
+  "fit_and_save_s": 6.25129709392786,
+  "checkpoint_sha256": "c12400a8e16ca47ff9b052c68a4afd5c6e7e3749d4adb983574df5e44d1827e9"
+}

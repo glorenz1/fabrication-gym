@@ -1,0 +1,3873 @@
+{
+  "format": "graphene-showcase-v1",
+  "package_version": "0.5.1rc2+showcase.1",
+  "numpy_version": "2.4.6",
+  "declaration": {
+    "format": "graphene-showcase-declaration-v1",
+    "structure": {
+      "name": "Silicon pair",
+      "nx": 3,
+      "ny": 2,
+      "target": [
+        4,
+        5
+      ],
+      "protected": [],
+      "sensitive": [],
+      "initial": null
+    },
+    "settings": {
+      "displacement": 2,
+      "actions": 14,
+      "exposure": 25,
+      "scenario": "fabrication"
+    },
+    "episodes": 6,
+    "si_slots": 2
+  },
+  "declaration_sha256": "9f763340f157704f07672e5ec6eae0ea4870dd367c4a0ccb50e18b78ec1879ce",
+  "evaluation_seed": 7301,
+  "agent_description": "Greedy spatial planning with learned exposure",
+  "training": {
+    "algorithm": "exposure",
+    "steps": 256,
+    "seed": 17,
+    "manual_start": false,
+    "structure": {
+      "name": "Silicon pair",
+      "nx": 3,
+      "ny": 2,
+      "target": [
+        4,
+        5
+      ],
+      "protected": [],
+      "sensitive": [],
+      "initial": null
+    },
+    "settings": {
+      "displacement": 2,
+      "actions": 14,
+      "exposure": 25,
+      "scenario": "fabrication"
+    },
+    "checkpoint": "agent.json",
+    "checkpoint_sha256": "78133d5a97a31b989a68b25c935eff9f08fe20543734406d6131fa0e5250270f"
+  },
+  "simulator": "fast synthetic site exchanges",
+  "timing_model": null,
+  "exposure_unit": "synthetic exposure unit",
+  "distance_unit": "editable graph hop",
+  "ordinary_rates": {
+    "exchange": [
+      0.38,
+      0.8,
+      0.92
+    ],
+    "damage": [
+      0.008,
+      0.016,
+      0.035
+    ],
+    "unintended": [
+      0.17,
+      0.085,
+      0.035
+    ]
+  },
+  "sensitive_rates": {
+    "exchange": [
+      0.22,
+      0.47,
+      0.52
+    ],
+    "damage": [
+      0.23,
+      0.32,
+      0.42
+    ],
+    "unintended": [
+      0.19,
+      0.12,
+      0.05
+    ]
+  },
+  "baseline_policy_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "runs": {
+    "participant": [
+      {
+        "episode_seed": 98539670314296910,
+        "initial": [
+          5,
+          12
+        ],
+        "final": [
+          4,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              5,
+              12
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              3,
+              5
+            ],
+            "action": 10,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 3,
+            "landing": 3
+          },
+          {
+            "sites": [
+              4,
+              5
+            ],
+            "action": 13,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 4,
+            "landing": 4
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "complete",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 0,
+          "accuracy_pct": 100.0,
+          "exact_completion": true,
+          "progress": 1.0,
+          "damage_events": 0,
+          "damage_free_completion": true,
+          "exposure": 4,
+          "exposure_budget_pct": 16.0,
+          "distance_per_exposure": 0.5,
+          "actions": 2,
+          "distance_per_action": 1.0,
+          "intended_exchanges": 2,
+          "unintended_exchanges": 0,
+          "unsuccessful_irradiations": 0,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.0013912636786699295,
+          "simulator_s": 0.0019826311618089676,
+          "episode_s": 0.0034491047263145447,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 50.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 17622745332554793035,
+        "initial": [
+          4,
+          21
+        ],
+        "final": [
+          4,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              4,
+              21
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              4,
+              22
+            ],
+            "action": 16,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 22,
+            "landing": 22
+          },
+          {
+            "sites": [
+              4,
+              5
+            ],
+            "action": 10,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 5,
+            "landing": 5
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "complete",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 0,
+          "accuracy_pct": 100.0,
+          "exact_completion": true,
+          "progress": 1.0,
+          "damage_events": 0,
+          "damage_free_completion": true,
+          "exposure": 4,
+          "exposure_budget_pct": 16.0,
+          "distance_per_exposure": 0.5,
+          "actions": 2,
+          "distance_per_action": 1.0,
+          "intended_exchanges": 2,
+          "unintended_exchanges": 0,
+          "unsuccessful_irradiations": 0,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.0012677237391471863,
+          "simulator_s": 0.0018615629523992538,
+          "episode_s": 0.003192160278558731,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 50.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 14985255032612862644,
+        "initial": [
+          19,
+          22
+        ],
+        "final": [
+          4,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              19,
+              22
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              4,
+              22
+            ],
+            "action": 1,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 4,
+            "landing": 4
+          },
+          {
+            "sites": [
+              4,
+              5
+            ],
+            "action": 10,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 5,
+            "landing": 5
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "complete",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 0,
+          "accuracy_pct": 100.0,
+          "exact_completion": true,
+          "progress": 1.0,
+          "damage_events": 0,
+          "damage_free_completion": true,
+          "exposure": 4,
+          "exposure_budget_pct": 16.0,
+          "distance_per_exposure": 0.5,
+          "actions": 2,
+          "distance_per_action": 1.0,
+          "intended_exchanges": 2,
+          "unintended_exchanges": 0,
+          "unsuccessful_irradiations": 0,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.0012542251497507095,
+          "simulator_s": 0.0017957109957933426,
+          "episode_s": 0.00310685858130455,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 0.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 10509808667207571545,
+        "initial": [
+          3,
+          6
+        ],
+        "final": [
+          4,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              3,
+              6
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              4,
+              6
+            ],
+            "action": 4,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 4,
+            "landing": 4
+          },
+          {
+            "sites": [
+              4,
+              5
+            ],
+            "action": 10,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 5,
+            "landing": 5
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "complete",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 0,
+          "accuracy_pct": 100.0,
+          "exact_completion": true,
+          "progress": 1.0,
+          "damage_events": 0,
+          "damage_free_completion": true,
+          "exposure": 4,
+          "exposure_budget_pct": 16.0,
+          "distance_per_exposure": 0.5,
+          "actions": 2,
+          "distance_per_action": 1.0,
+          "intended_exchanges": 2,
+          "unintended_exchanges": 0,
+          "unsuccessful_irradiations": 0,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.0012653153389692307,
+          "simulator_s": 0.0018004365265369415,
+          "episode_s": 0.0031227394938468933,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 0.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 16057063377933886786,
+        "initial": [
+          6,
+          19
+        ],
+        "final": [
+          4,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              6,
+              19
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              5,
+              19
+            ],
+            "action": 1,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 5,
+            "landing": 5
+          },
+          {
+            "sites": [
+              4,
+              5
+            ],
+            "action": 10,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 4,
+            "landing": 4
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "complete",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 0,
+          "accuracy_pct": 100.0,
+          "exact_completion": true,
+          "progress": 1.0,
+          "damage_events": 0,
+          "damage_free_completion": true,
+          "exposure": 4,
+          "exposure_budget_pct": 16.0,
+          "distance_per_exposure": 0.5,
+          "actions": 2,
+          "distance_per_action": 1.0,
+          "intended_exchanges": 2,
+          "unintended_exchanges": 0,
+          "unsuccessful_irradiations": 0,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.0012695305049419403,
+          "simulator_s": 0.0018143393099308014,
+          "episode_s": 0.003141244873404503,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 0.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 17596436435502264634,
+        "initial": [
+          4,
+          7
+        ],
+        "final": [
+          4,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              4,
+              7
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              4,
+              6
+            ],
+            "action": 13,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 6,
+            "landing": 6
+          },
+          {
+            "sites": [
+              4,
+              5
+            ],
+            "action": 10,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 5,
+            "landing": 5
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "complete",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 0,
+          "accuracy_pct": 100.0,
+          "exact_completion": true,
+          "progress": 1.0,
+          "damage_events": 0,
+          "damage_free_completion": true,
+          "exposure": 4,
+          "exposure_budget_pct": 16.0,
+          "distance_per_exposure": 0.5,
+          "actions": 2,
+          "distance_per_action": 1.0,
+          "intended_exchanges": 2,
+          "unintended_exchanges": 0,
+          "unsuccessful_irradiations": 0,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.0012486353516578674,
+          "simulator_s": 0.001855345442891121,
+          "episode_s": 0.0031603556126356125,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 50.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      }
+    ],
+    "random": [
+      {
+        "episode_seed": 98539670314296910,
+        "initial": [
+          5,
+          12
+        ],
+        "final": [
+          7,
+          12
+        ],
+        "frames": [
+          {
+            "sites": [
+              5,
+              12
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              3,
+              5
+            ],
+            "action": 15,
+            "event": "unintended",
+            "exposure": 1,
+            "focus": 13,
+            "landing": 3
+          },
+          {
+            "sites": [
+              2,
+              5
+            ],
+            "action": 11,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 2,
+            "landing": 2
+          },
+          {
+            "sites": [
+              3,
+              5
+            ],
+            "action": 9,
+            "event": "unintended",
+            "exposure": 5,
+            "focus": 1,
+            "landing": 3
+          },
+          {
+            "sites": [
+              3,
+              6
+            ],
+            "action": 4,
+            "event": "exchange",
+            "exposure": 7,
+            "focus": 6,
+            "landing": 6
+          },
+          {
+            "sites": [
+              3,
+              7
+            ],
+            "action": 5,
+            "event": "exchange",
+            "exposure": 10,
+            "focus": 7,
+            "landing": 7
+          },
+          {
+            "sites": [
+              0,
+              3
+            ],
+            "action": 0,
+            "event": "exchange",
+            "exposure": 11,
+            "focus": 0,
+            "landing": 0
+          },
+          {
+            "sites": [
+              1,
+              3
+            ],
+            "action": 1,
+            "event": "exchange",
+            "exposure": 13,
+            "focus": 1,
+            "landing": 1
+          },
+          {
+            "sites": [
+              0,
+              3
+            ],
+            "action": 0,
+            "event": "exchange",
+            "exposure": 14,
+            "focus": 0,
+            "landing": 0
+          },
+          {
+            "sites": [
+              3,
+              7
+            ],
+            "action": 3,
+            "event": "exchange",
+            "exposure": 15,
+            "focus": 7,
+            "landing": 7
+          },
+          {
+            "sites": [
+              4,
+              7
+            ],
+            "action": 14,
+            "event": "exchange",
+            "exposure": 18,
+            "focus": 4,
+            "landing": 4
+          },
+          {
+            "sites": [
+              3,
+              7
+            ],
+            "action": 11,
+            "event": "exchange",
+            "exposure": 21,
+            "focus": 3,
+            "landing": 3
+          },
+          {
+            "sites": [
+              7,
+              12
+            ],
+            "action": 16,
+            "event": "exchange",
+            "exposure": 23,
+            "focus": 12,
+            "landing": 12
+          },
+          {
+            "sites": [
+              7,
+              12
+            ],
+            "action": 9,
+            "event": "miss",
+            "exposure": 24,
+            "focus": 3,
+            "landing": null
+          },
+          {
+            "sites": [
+              7,
+              12
+            ],
+            "action": 9,
+            "event": "miss",
+            "exposure": 25,
+            "focus": 3,
+            "landing": null
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "exposure_budget",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 4,
+          "accuracy_pct": 0.0,
+          "exact_completion": false,
+          "progress": -1.0,
+          "damage_events": 0,
+          "damage_free_completion": false,
+          "exposure": 25,
+          "exposure_budget_pct": 100.0,
+          "distance_per_exposure": null,
+          "actions": 14,
+          "distance_per_action": null,
+          "intended_exchanges": 10,
+          "unintended_exchanges": 2,
+          "unsuccessful_irradiations": 2,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.0003001987934112549,
+          "simulator_s": 0.00513385608792305,
+          "episode_s": 0.0057391878217458725,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 50.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 17622745332554793035,
+        "initial": [
+          4,
+          21
+        ],
+        "final": [
+          4,
+          22
+        ],
+        "frames": [
+          {
+            "sites": [
+              4,
+              21
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              19,
+              21
+            ],
+            "action": 8,
+            "event": "exchange",
+            "exposure": 3,
+            "focus": 19,
+            "landing": 19
+          },
+          {
+            "sites": [
+              19,
+              21
+            ],
+            "action": 9,
+            "event": "miss",
+            "exposure": 4,
+            "focus": 14,
+            "landing": null
+          },
+          {
+            "sites": [
+              19,
+              22
+            ],
+            "action": 13,
+            "event": "unintended",
+            "exposure": 6,
+            "focus": 20,
+            "landing": 22
+          },
+          {
+            "sites": [
+              19,
+              23
+            ],
+            "action": 17,
+            "event": "exchange",
+            "exposure": 9,
+            "focus": 23,
+            "landing": 23
+          },
+          {
+            "sites": [
+              19,
+              23
+            ],
+            "action": 0,
+            "event": "miss",
+            "exposure": 10,
+            "focus": 4,
+            "landing": null
+          },
+          {
+            "sites": [
+              4,
+              23
+            ],
+            "action": 2,
+            "event": "exchange",
+            "exposure": 13,
+            "focus": 4,
+            "landing": 4
+          },
+          {
+            "sites": [
+              4,
+              16
+            ],
+            "action": 14,
+            "event": "exchange",
+            "exposure": 16,
+            "focus": 16,
+            "landing": 16
+          },
+          {
+            "sites": [
+              4,
+              23
+            ],
+            "action": 17,
+            "event": "exchange",
+            "exposure": 19,
+            "focus": 23,
+            "landing": 23
+          },
+          {
+            "sites": [
+              3,
+              23
+            ],
+            "action": 4,
+            "event": "unintended",
+            "exposure": 21,
+            "focus": 5,
+            "landing": 3
+          },
+          {
+            "sites": [
+              4,
+              23
+            ],
+            "action": 5,
+            "event": "exchange",
+            "exposure": 24,
+            "focus": 4,
+            "landing": 4
+          },
+          {
+            "sites": [
+              4,
+              22
+            ],
+            "action": 15,
+            "event": "exchange",
+            "exposure": 25,
+            "focus": 22,
+            "landing": 22
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "exposure_budget",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 1,
+          "accuracy_pct": 50.0,
+          "exact_completion": false,
+          "progress": 0.5,
+          "damage_events": 0,
+          "damage_free_completion": false,
+          "exposure": 25,
+          "exposure_budget_pct": 100.0,
+          "distance_per_exposure": null,
+          "actions": 11,
+          "distance_per_action": null,
+          "intended_exchanges": 7,
+          "unintended_exchanges": 2,
+          "unsuccessful_irradiations": 2,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.00023504719138145447,
+          "simulator_s": 0.004296455532312393,
+          "episode_s": 0.004772879183292389,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 50.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 14985255032612862644,
+        "initial": [
+          19,
+          22
+        ],
+        "final": [
+          12,
+          17
+        ],
+        "frames": [
+          {
+            "sites": [
+              19,
+              22
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              19,
+              21
+            ],
+            "action": 15,
+            "event": "unintended",
+            "exposure": 1,
+            "focus": 23,
+            "landing": 21
+          },
+          {
+            "sites": [
+              18,
+              21
+            ],
+            "action": 4,
+            "event": "exchange",
+            "exposure": 3,
+            "focus": 18,
+            "landing": 18
+          },
+          {
+            "sites": [
+              1,
+              21
+            ],
+            "action": 1,
+            "event": "exchange",
+            "exposure": 5,
+            "focus": 1,
+            "landing": 1
+          },
+          {
+            "sites": [
+              2,
+              21
+            ],
+            "action": 5,
+            "event": "exchange",
+            "exposure": 8,
+            "focus": 2,
+            "landing": 2
+          },
+          {
+            "sites": [
+              9,
+              21
+            ],
+            "action": 7,
+            "event": "exchange",
+            "exposure": 10,
+            "focus": 9,
+            "landing": 9
+          },
+          {
+            "sites": [
+              9,
+              20
+            ],
+            "action": 14,
+            "event": "exchange",
+            "exposure": 13,
+            "focus": 20,
+            "landing": 20
+          },
+          {
+            "sites": [
+              10,
+              20
+            ],
+            "action": 8,
+            "event": "exchange",
+            "exposure": 16,
+            "focus": 10,
+            "landing": 10
+          },
+          {
+            "sites": [
+              11,
+              20
+            ],
+            "action": 1,
+            "event": "unintended",
+            "exposure": 18,
+            "focus": 9,
+            "landing": 11
+          },
+          {
+            "sites": [
+              12,
+              20
+            ],
+            "action": 4,
+            "event": "exchange",
+            "exposure": 20,
+            "focus": 12,
+            "landing": 12
+          },
+          {
+            "sites": [
+              11,
+              12
+            ],
+            "action": 10,
+            "event": "exchange",
+            "exposure": 22,
+            "focus": 11,
+            "landing": 11
+          },
+          {
+            "sites": [
+              10,
+              12
+            ],
+            "action": 15,
+            "event": "unintended",
+            "exposure": 23,
+            "focus": 20,
+            "landing": 10
+          },
+          {
+            "sites": [
+              10,
+              12
+            ],
+            "action": 12,
+            "event": "miss",
+            "exposure": 24,
+            "focus": 11,
+            "landing": null
+          },
+          {
+            "sites": [
+              12,
+              17
+            ],
+            "action": 15,
+            "event": "exchange",
+            "exposure": 25,
+            "focus": 17,
+            "landing": 17
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "exposure_budget",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 6,
+          "accuracy_pct": 0.0,
+          "exact_completion": false,
+          "progress": -2.0,
+          "damage_events": 0,
+          "damage_free_completion": false,
+          "exposure": 25,
+          "exposure_budget_pct": 100.0,
+          "distance_per_exposure": null,
+          "actions": 13,
+          "distance_per_action": null,
+          "intended_exchanges": 9,
+          "unintended_exchanges": 3,
+          "unsuccessful_irradiations": 1,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.00026882998645305634,
+          "simulator_s": 0.004730213433504105,
+          "episode_s": 0.005275135859847069,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 0.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 10509808667207571545,
+        "initial": [
+          3,
+          6
+        ],
+        "final": [
+          5,
+          11
+        ],
+        "frames": [
+          {
+            "sites": [
+              3,
+              6
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              3,
+              7
+            ],
+            "action": 14,
+            "event": "exchange",
+            "exposure": 3,
+            "focus": 7,
+            "landing": 7
+          },
+          {
+            "sites": [
+              2,
+              7
+            ],
+            "action": 1,
+            "event": "exchange",
+            "exposure": 5,
+            "focus": 2,
+            "landing": 2
+          },
+          {
+            "sites": [
+              7,
+              9
+            ],
+            "action": 3,
+            "event": "unintended",
+            "exposure": 6,
+            "focus": 3,
+            "landing": 9
+          },
+          {
+            "sites": [
+              7,
+              8
+            ],
+            "action": 4,
+            "event": "exchange",
+            "exposure": 8,
+            "focus": 8,
+            "landing": 8
+          },
+          {
+            "sites": [
+              7,
+              9
+            ],
+            "action": 5,
+            "event": "exchange",
+            "exposure": 11,
+            "focus": 9,
+            "landing": 9
+          },
+          {
+            "sites": [
+              6,
+              9
+            ],
+            "action": 14,
+            "event": "exchange",
+            "exposure": 14,
+            "focus": 6,
+            "landing": 6
+          },
+          {
+            "sites": [
+              6,
+              9
+            ],
+            "action": 15,
+            "event": "miss",
+            "exposure": 15,
+            "focus": 13,
+            "landing": null
+          },
+          {
+            "sites": [
+              5,
+              9
+            ],
+            "action": 10,
+            "event": "exchange",
+            "exposure": 17,
+            "focus": 5,
+            "landing": 5
+          },
+          {
+            "sites": [
+              5,
+              10
+            ],
+            "action": 0,
+            "event": "unintended",
+            "exposure": 18,
+            "focus": 2,
+            "landing": 10
+          },
+          {
+            "sites": [
+              5,
+              11
+            ],
+            "action": 1,
+            "event": "unintended",
+            "exposure": 20,
+            "focus": 9,
+            "landing": 11
+          },
+          {
+            "sites": [
+              5,
+              11
+            ],
+            "action": 5,
+            "event": "damage",
+            "exposure": 23,
+            "focus": 12,
+            "landing": null
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "synthetic_damage",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 3,
+          "accuracy_pct": 50.0,
+          "exact_completion": false,
+          "progress": -0.5,
+          "damage_events": 1,
+          "damage_free_completion": false,
+          "exposure": 23,
+          "exposure_budget_pct": 92.0,
+          "distance_per_exposure": null,
+          "actions": 11,
+          "distance_per_action": null,
+          "intended_exchanges": 6,
+          "unintended_exchanges": 3,
+          "unsuccessful_irradiations": 2,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.00022790580987930298,
+          "simulator_s": 0.004173539578914642,
+          "episode_s": 0.004620162770152092,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 0.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 16057063377933886786,
+        "initial": [
+          6,
+          19
+        ],
+        "final": [
+          6,
+          19
+        ],
+        "frames": [
+          {
+            "sites": [
+              6,
+              19
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              6,
+              18
+            ],
+            "action": 13,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 18,
+            "landing": 18
+          },
+          {
+            "sites": [
+              6,
+              19
+            ],
+            "action": 16,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 19,
+            "landing": 19
+          },
+          {
+            "sites": [
+              6,
+              18
+            ],
+            "action": 15,
+            "event": "unintended",
+            "exposure": 5,
+            "focus": 20,
+            "landing": 18
+          },
+          {
+            "sites": [
+              1,
+              6
+            ],
+            "action": 9,
+            "event": "exchange",
+            "exposure": 6,
+            "focus": 1,
+            "landing": 1
+          },
+          {
+            "sites": [
+              1,
+              6
+            ],
+            "action": 16,
+            "event": "miss",
+            "exposure": 8,
+            "focus": 18,
+            "landing": null
+          },
+          {
+            "sites": [
+              6,
+              18
+            ],
+            "action": 17,
+            "event": "exchange",
+            "exposure": 11,
+            "focus": 18,
+            "landing": 18
+          },
+          {
+            "sites": [
+              6,
+              19
+            ],
+            "action": 17,
+            "event": "exchange",
+            "exposure": 14,
+            "focus": 19,
+            "landing": 19
+          },
+          {
+            "sites": [
+              6,
+              19
+            ],
+            "action": 1,
+            "event": "damage",
+            "exposure": 16,
+            "focus": 5,
+            "landing": null
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "synthetic_damage",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 2,
+          "accuracy_pct": 0.0,
+          "exact_completion": false,
+          "progress": 0.0,
+          "damage_events": 1,
+          "damage_free_completion": false,
+          "exposure": 16,
+          "exposure_budget_pct": 64.0,
+          "distance_per_exposure": null,
+          "actions": 8,
+          "distance_per_action": null,
+          "intended_exchanges": 5,
+          "unintended_exchanges": 1,
+          "unsuccessful_irradiations": 2,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.00016639195382595062,
+          "simulator_s": 0.0032834652811288834,
+          "episode_s": 0.0036136899143457413,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 0.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 17596436435502264634,
+        "initial": [
+          4,
+          7
+        ],
+        "final": [
+          8,
+          21
+        ],
+        "frames": [
+          {
+            "sites": [
+              4,
+              7
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              4,
+              8
+            ],
+            "action": 12,
+            "event": "unintended",
+            "exposure": 1,
+            "focus": 6,
+            "landing": 8
+          },
+          {
+            "sites": [
+              4,
+              9
+            ],
+            "action": 14,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 9,
+            "landing": 9
+          },
+          {
+            "sites": [
+              5,
+              9
+            ],
+            "action": 0,
+            "event": "unintended",
+            "exposure": 5,
+            "focus": 3,
+            "landing": 5
+          },
+          {
+            "sites": [
+              5,
+              8
+            ],
+            "action": 14,
+            "event": "exchange",
+            "exposure": 8,
+            "focus": 8,
+            "landing": 8
+          },
+          {
+            "sites": [
+              8,
+              22
+            ],
+            "action": 8,
+            "event": "exchange",
+            "exposure": 11,
+            "focus": 22,
+            "landing": 22
+          },
+          {
+            "sites": [
+              8,
+              22
+            ],
+            "action": 9,
+            "event": "miss",
+            "exposure": 12,
+            "focus": 7,
+            "landing": null
+          },
+          {
+            "sites": [
+              7,
+              22
+            ],
+            "action": 11,
+            "event": "exchange",
+            "exposure": 15,
+            "focus": 7,
+            "landing": 7
+          },
+          {
+            "sites": [
+              7,
+              21
+            ],
+            "action": 5,
+            "event": "exchange",
+            "exposure": 18,
+            "focus": 21,
+            "landing": 21
+          },
+          {
+            "sites": [
+              8,
+              21
+            ],
+            "action": 17,
+            "event": "exchange",
+            "exposure": 21,
+            "focus": 8,
+            "landing": 8
+          },
+          {
+            "sites": [
+              8,
+              22
+            ],
+            "action": 0,
+            "event": "unintended",
+            "exposure": 22,
+            "focus": 14,
+            "landing": 22
+          },
+          {
+            "sites": [
+              8,
+              21
+            ],
+            "action": 5,
+            "event": "exchange",
+            "exposure": 25,
+            "focus": 21,
+            "landing": 21
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "exposure_budget",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 6,
+          "accuracy_pct": 0.0,
+          "exact_completion": false,
+          "progress": -2.0,
+          "damage_events": 0,
+          "damage_free_completion": false,
+          "exposure": 25,
+          "exposure_budget_pct": 100.0,
+          "distance_per_exposure": null,
+          "actions": 11,
+          "distance_per_action": null,
+          "intended_exchanges": 7,
+          "unintended_exchanges": 3,
+          "unsuccessful_irradiations": 1,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.00023625418543815613,
+          "simulator_s": 0.037440309301018715,
+          "episode_s": 0.03792485594749451,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 50.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      }
+    ],
+    "greedy": [
+      {
+        "episode_seed": 98539670314296910,
+        "initial": [
+          5,
+          12
+        ],
+        "final": [
+          2,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              5,
+              12
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              5,
+              11
+            ],
+            "action": 9,
+            "event": "unintended",
+            "exposure": 1,
+            "focus": 3,
+            "landing": 11
+          },
+          {
+            "sites": [
+              5,
+              11
+            ],
+            "action": 12,
+            "event": "miss",
+            "exposure": 2,
+            "focus": 12,
+            "landing": null
+          },
+          {
+            "sites": [
+              5,
+              10
+            ],
+            "action": 12,
+            "event": "unintended",
+            "exposure": 3,
+            "focus": 12,
+            "landing": 10
+          },
+          {
+            "sites": [
+              5,
+              9
+            ],
+            "action": 9,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 9,
+            "landing": 9
+          },
+          {
+            "sites": [
+              5,
+              9
+            ],
+            "action": 9,
+            "event": "miss",
+            "exposure": 5,
+            "focus": 2,
+            "landing": null
+          },
+          {
+            "sites": [
+              2,
+              5
+            ],
+            "action": 9,
+            "event": "exchange",
+            "exposure": 6,
+            "focus": 2,
+            "landing": 2
+          },
+          {
+            "sites": [
+              5,
+              9
+            ],
+            "action": 12,
+            "event": "unintended",
+            "exposure": 7,
+            "focus": 3,
+            "landing": 9
+          },
+          {
+            "sites": [
+              2,
+              5
+            ],
+            "action": 9,
+            "event": "exchange",
+            "exposure": 8,
+            "focus": 2,
+            "landing": 2
+          },
+          {
+            "sites": [
+              3,
+              5
+            ],
+            "action": 12,
+            "event": "exchange",
+            "exposure": 9,
+            "focus": 3,
+            "landing": 3
+          },
+          {
+            "sites": [
+              2,
+              5
+            ],
+            "action": 12,
+            "event": "unintended",
+            "exposure": 10,
+            "focus": 4,
+            "landing": 2
+          },
+          {
+            "sites": [
+              1,
+              5
+            ],
+            "action": 12,
+            "event": "unintended",
+            "exposure": 11,
+            "focus": 3,
+            "landing": 1
+          },
+          {
+            "sites": [
+              2,
+              5
+            ],
+            "action": 12,
+            "event": "exchange",
+            "exposure": 12,
+            "focus": 2,
+            "landing": 2
+          },
+          {
+            "sites": [
+              2,
+              5
+            ],
+            "action": 12,
+            "event": "miss",
+            "exposure": 13,
+            "focus": 3,
+            "landing": null
+          },
+          {
+            "sites": [
+              2,
+              5
+            ],
+            "action": 12,
+            "event": "miss",
+            "exposure": 14,
+            "focus": 3,
+            "landing": null
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "action_limit",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 2,
+          "accuracy_pct": 50.0,
+          "exact_completion": false,
+          "progress": 0.0,
+          "damage_events": 0,
+          "damage_free_completion": false,
+          "exposure": 14,
+          "exposure_budget_pct": 56.0,
+          "distance_per_exposure": null,
+          "actions": 14,
+          "distance_per_action": null,
+          "intended_exchanges": 5,
+          "unintended_exchanges": 5,
+          "unsuccessful_irradiations": 4,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.008430568501353264,
+          "simulator_s": 0.0055680666118860245,
+          "episode_s": 0.014322236180305481,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 50.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 17622745332554793035,
+        "initial": [
+          4,
+          21
+        ],
+        "final": [
+          4,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              4,
+              21
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              4,
+              21
+            ],
+            "action": 15,
+            "event": "miss",
+            "exposure": 1,
+            "focus": 22,
+            "landing": null
+          },
+          {
+            "sites": [
+              4,
+              21
+            ],
+            "action": 15,
+            "event": "miss",
+            "exposure": 2,
+            "focus": 22,
+            "landing": null
+          },
+          {
+            "sites": [
+              4,
+              21
+            ],
+            "action": 15,
+            "event": "miss",
+            "exposure": 3,
+            "focus": 22,
+            "landing": null
+          },
+          {
+            "sites": [
+              4,
+              22
+            ],
+            "action": 15,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 22,
+            "landing": 22
+          },
+          {
+            "sites": [
+              4,
+              22
+            ],
+            "action": 9,
+            "event": "miss",
+            "exposure": 5,
+            "focus": 5,
+            "landing": null
+          },
+          {
+            "sites": [
+              4,
+              5
+            ],
+            "action": 9,
+            "event": "exchange",
+            "exposure": 6,
+            "focus": 5,
+            "landing": 5
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "complete",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 0,
+          "accuracy_pct": 100.0,
+          "exact_completion": true,
+          "progress": 1.0,
+          "damage_events": 0,
+          "damage_free_completion": true,
+          "exposure": 6,
+          "exposure_budget_pct": 24.0,
+          "distance_per_exposure": 0.3333333333333333,
+          "actions": 6,
+          "distance_per_action": 0.3333333333333333,
+          "intended_exchanges": 2,
+          "unintended_exchanges": 0,
+          "unsuccessful_irradiations": 4,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.0036197472363710403,
+          "simulator_s": 0.003062145784497261,
+          "episode_s": 0.006834523752331734,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 50.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 14985255032612862644,
+        "initial": [
+          19,
+          22
+        ],
+        "final": [
+          4,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              19,
+              22
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              20,
+              22
+            ],
+            "action": 0,
+            "event": "unintended",
+            "exposure": 1,
+            "focus": 4,
+            "landing": 20
+          },
+          {
+            "sites": [
+              19,
+              22
+            ],
+            "action": 3,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 19,
+            "landing": 19
+          },
+          {
+            "sites": [
+              19,
+              22
+            ],
+            "action": 0,
+            "event": "miss",
+            "exposure": 3,
+            "focus": 4,
+            "landing": null
+          },
+          {
+            "sites": [
+              4,
+              22
+            ],
+            "action": 0,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 4,
+            "landing": 4
+          },
+          {
+            "sites": [
+              4,
+              5
+            ],
+            "action": 9,
+            "event": "exchange",
+            "exposure": 5,
+            "focus": 5,
+            "landing": 5
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "complete",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 0,
+          "accuracy_pct": 100.0,
+          "exact_completion": true,
+          "progress": 1.0,
+          "damage_events": 0,
+          "damage_free_completion": true,
+          "exposure": 5,
+          "exposure_budget_pct": 20.0,
+          "distance_per_exposure": 0.4,
+          "actions": 5,
+          "distance_per_action": 0.4,
+          "intended_exchanges": 3,
+          "unintended_exchanges": 1,
+          "unsuccessful_irradiations": 1,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.03117976523935795,
+          "simulator_s": 0.0027763601392507553,
+          "episode_s": 0.03407285176217556,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 0.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 10509808667207571545,
+        "initial": [
+          3,
+          6
+        ],
+        "final": [
+          4,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              3,
+              6
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              2,
+              6
+            ],
+            "action": 3,
+            "event": "unintended",
+            "exposure": 1,
+            "focus": 4,
+            "landing": 2
+          },
+          {
+            "sites": [
+              3,
+              6
+            ],
+            "action": 3,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 3,
+            "landing": 3
+          },
+          {
+            "sites": [
+              6,
+              12
+            ],
+            "action": 3,
+            "event": "unintended",
+            "exposure": 3,
+            "focus": 4,
+            "landing": 12
+          },
+          {
+            "sites": [
+              3,
+              6
+            ],
+            "action": 0,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 3,
+            "landing": 3
+          },
+          {
+            "sites": [
+              3,
+              6
+            ],
+            "action": 3,
+            "event": "miss",
+            "exposure": 5,
+            "focus": 4,
+            "landing": null
+          },
+          {
+            "sites": [
+              4,
+              6
+            ],
+            "action": 3,
+            "event": "exchange",
+            "exposure": 6,
+            "focus": 4,
+            "landing": 4
+          },
+          {
+            "sites": [
+              4,
+              6
+            ],
+            "action": 9,
+            "event": "miss",
+            "exposure": 7,
+            "focus": 5,
+            "landing": null
+          },
+          {
+            "sites": [
+              4,
+              5
+            ],
+            "action": 9,
+            "event": "exchange",
+            "exposure": 8,
+            "focus": 5,
+            "landing": 5
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "complete",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 0,
+          "accuracy_pct": 100.0,
+          "exact_completion": true,
+          "progress": 1.0,
+          "damage_events": 0,
+          "damage_free_completion": true,
+          "exposure": 8,
+          "exposure_budget_pct": 32.0,
+          "distance_per_exposure": 0.25,
+          "actions": 8,
+          "distance_per_action": 0.25,
+          "intended_exchanges": 4,
+          "unintended_exchanges": 2,
+          "unsuccessful_irradiations": 2,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.004817161709070206,
+          "simulator_s": 0.0037431400269269943,
+          "episode_s": 0.008736101910471916,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 0.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 16057063377933886786,
+        "initial": [
+          6,
+          19
+        ],
+        "final": [
+          4,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              6,
+              19
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              6,
+              19
+            ],
+            "action": 0,
+            "event": "miss",
+            "exposure": 1,
+            "focus": 5,
+            "landing": null
+          },
+          {
+            "sites": [
+              5,
+              19
+            ],
+            "action": 0,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 5,
+            "landing": 5
+          },
+          {
+            "sites": [
+              5,
+              20
+            ],
+            "action": 9,
+            "event": "unintended",
+            "exposure": 3,
+            "focus": 4,
+            "landing": 20
+          },
+          {
+            "sites": [
+              5,
+              19
+            ],
+            "action": 12,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 19,
+            "landing": 19
+          },
+          {
+            "sites": [
+              5,
+              19
+            ],
+            "action": 9,
+            "event": "miss",
+            "exposure": 5,
+            "focus": 4,
+            "landing": null
+          },
+          {
+            "sites": [
+              5,
+              18
+            ],
+            "action": 9,
+            "event": "unintended",
+            "exposure": 6,
+            "focus": 4,
+            "landing": 18
+          },
+          {
+            "sites": [
+              5,
+              18
+            ],
+            "action": 15,
+            "event": "miss",
+            "exposure": 7,
+            "focus": 19,
+            "landing": null
+          },
+          {
+            "sites": [
+              5,
+              19
+            ],
+            "action": 15,
+            "event": "exchange",
+            "exposure": 8,
+            "focus": 19,
+            "landing": 19
+          },
+          {
+            "sites": [
+              5,
+              19
+            ],
+            "action": 9,
+            "event": "miss",
+            "exposure": 9,
+            "focus": 4,
+            "landing": null
+          },
+          {
+            "sites": [
+              5,
+              20
+            ],
+            "action": 9,
+            "event": "unintended",
+            "exposure": 10,
+            "focus": 4,
+            "landing": 20
+          },
+          {
+            "sites": [
+              5,
+              19
+            ],
+            "action": 12,
+            "event": "exchange",
+            "exposure": 11,
+            "focus": 19,
+            "landing": 19
+          },
+          {
+            "sites": [
+              4,
+              5
+            ],
+            "action": 9,
+            "event": "exchange",
+            "exposure": 12,
+            "focus": 4,
+            "landing": 4
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "complete",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 0,
+          "accuracy_pct": 100.0,
+          "exact_completion": true,
+          "progress": 1.0,
+          "damage_events": 0,
+          "damage_free_completion": true,
+          "exposure": 12,
+          "exposure_budget_pct": 48.0,
+          "distance_per_exposure": 0.16666666666666666,
+          "actions": 12,
+          "distance_per_action": 0.16666666666666666,
+          "intended_exchanges": 5,
+          "unintended_exchanges": 3,
+          "unsuccessful_irradiations": 4,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.008698519319295883,
+          "simulator_s": 0.005050372332334518,
+          "episode_s": 0.014006005600094795,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 0.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 17596436435502264634,
+        "initial": [
+          4,
+          7
+        ],
+        "final": [
+          4,
+          6
+        ],
+        "frames": [
+          {
+            "sites": [
+              4,
+              7
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              4,
+              8
+            ],
+            "action": 12,
+            "event": "unintended",
+            "exposure": 1,
+            "focus": 6,
+            "landing": 8
+          },
+          {
+            "sites": [
+              4,
+              7
+            ],
+            "action": 9,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 7,
+            "landing": 7
+          },
+          {
+            "sites": [
+              0,
+              4
+            ],
+            "action": 12,
+            "event": "unintended",
+            "exposure": 3,
+            "focus": 6,
+            "landing": 0
+          },
+          {
+            "sites": [
+              4,
+              7
+            ],
+            "action": 12,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 7,
+            "landing": 7
+          },
+          {
+            "sites": [
+              4,
+              7
+            ],
+            "action": 12,
+            "event": "miss",
+            "exposure": 5,
+            "focus": 6,
+            "landing": null
+          },
+          {
+            "sites": [
+              4,
+              7
+            ],
+            "action": 12,
+            "event": "miss",
+            "exposure": 6,
+            "focus": 6,
+            "landing": null
+          },
+          {
+            "sites": [
+              4,
+              7
+            ],
+            "action": 12,
+            "event": "miss",
+            "exposure": 7,
+            "focus": 6,
+            "landing": null
+          },
+          {
+            "sites": [
+              4,
+              7
+            ],
+            "action": 12,
+            "event": "miss",
+            "exposure": 8,
+            "focus": 6,
+            "landing": null
+          },
+          {
+            "sites": [
+              4,
+              6
+            ],
+            "action": 12,
+            "event": "exchange",
+            "exposure": 9,
+            "focus": 6,
+            "landing": 6
+          },
+          {
+            "sites": [
+              4,
+              13
+            ],
+            "action": 9,
+            "event": "unintended",
+            "exposure": 10,
+            "focus": 5,
+            "landing": 13
+          },
+          {
+            "sites": [
+              4,
+              6
+            ],
+            "action": 9,
+            "event": "exchange",
+            "exposure": 11,
+            "focus": 6,
+            "landing": 6
+          },
+          {
+            "sites": [
+              4,
+              13
+            ],
+            "action": 9,
+            "event": "unintended",
+            "exposure": 12,
+            "focus": 5,
+            "landing": 13
+          },
+          {
+            "sites": [
+              4,
+              13
+            ],
+            "action": 9,
+            "event": "miss",
+            "exposure": 13,
+            "focus": 6,
+            "landing": null
+          },
+          {
+            "sites": [
+              4,
+              6
+            ],
+            "action": 9,
+            "event": "exchange",
+            "exposure": 14,
+            "focus": 6,
+            "landing": 6
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "action_limit",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 1,
+          "accuracy_pct": 50.0,
+          "exact_completion": false,
+          "progress": 0.5,
+          "damage_events": 0,
+          "damage_free_completion": false,
+          "exposure": 14,
+          "exposure_budget_pct": 56.0,
+          "distance_per_exposure": null,
+          "actions": 14,
+          "distance_per_action": null,
+          "intended_exchanges": 5,
+          "unintended_exchanges": 4,
+          "unsuccessful_irradiations": 5,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.00838455930352211,
+          "simulator_s": 0.005549026653170586,
+          "episode_s": 0.014226680621504784,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 50.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      }
+    ],
+    "dose_aware": [
+      {
+        "episode_seed": 98539670314296910,
+        "initial": [
+          5,
+          12
+        ],
+        "final": [
+          4,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              5,
+              12
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              3,
+              5
+            ],
+            "action": 10,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 3,
+            "landing": 3
+          },
+          {
+            "sites": [
+              4,
+              5
+            ],
+            "action": 13,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 4,
+            "landing": 4
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "complete",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 0,
+          "accuracy_pct": 100.0,
+          "exact_completion": true,
+          "progress": 1.0,
+          "damage_events": 0,
+          "damage_free_completion": true,
+          "exposure": 4,
+          "exposure_budget_pct": 16.0,
+          "distance_per_exposure": 0.5,
+          "actions": 2,
+          "distance_per_action": 1.0,
+          "intended_exchanges": 2,
+          "unintended_exchanges": 0,
+          "unsuccessful_irradiations": 0,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.001759970560669899,
+          "simulator_s": 0.0018962882459163666,
+          "episode_s": 0.0037199482321739197,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 50.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 17622745332554793035,
+        "initial": [
+          4,
+          21
+        ],
+        "final": [
+          4,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              4,
+              21
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              4,
+              22
+            ],
+            "action": 16,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 22,
+            "landing": 22
+          },
+          {
+            "sites": [
+              4,
+              5
+            ],
+            "action": 10,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 5,
+            "landing": 5
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "complete",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 0,
+          "accuracy_pct": 100.0,
+          "exact_completion": true,
+          "progress": 1.0,
+          "damage_events": 0,
+          "damage_free_completion": true,
+          "exposure": 4,
+          "exposure_budget_pct": 16.0,
+          "distance_per_exposure": 0.5,
+          "actions": 2,
+          "distance_per_action": 1.0,
+          "intended_exchanges": 2,
+          "unintended_exchanges": 0,
+          "unsuccessful_irradiations": 0,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.0016754399985074997,
+          "simulator_s": 0.0019211918115615845,
+          "episode_s": 0.003653179854154587,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 50.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 14985255032612862644,
+        "initial": [
+          19,
+          22
+        ],
+        "final": [
+          4,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              19,
+              22
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              4,
+              22
+            ],
+            "action": 1,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 4,
+            "landing": 4
+          },
+          {
+            "sites": [
+              4,
+              5
+            ],
+            "action": 10,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 5,
+            "landing": 5
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "complete",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 0,
+          "accuracy_pct": 100.0,
+          "exact_completion": true,
+          "progress": 1.0,
+          "damage_events": 0,
+          "damage_free_completion": true,
+          "exposure": 4,
+          "exposure_budget_pct": 16.0,
+          "distance_per_exposure": 0.5,
+          "actions": 2,
+          "distance_per_action": 1.0,
+          "intended_exchanges": 2,
+          "unintended_exchanges": 0,
+          "unsuccessful_irradiations": 0,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.001702653244137764,
+          "simulator_s": 0.0017925463616847992,
+          "episode_s": 0.003551563248038292,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 0.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 10509808667207571545,
+        "initial": [
+          3,
+          6
+        ],
+        "final": [
+          4,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              3,
+              6
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              4,
+              6
+            ],
+            "action": 4,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 4,
+            "landing": 4
+          },
+          {
+            "sites": [
+              4,
+              5
+            ],
+            "action": 10,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 5,
+            "landing": 5
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "complete",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 0,
+          "accuracy_pct": 100.0,
+          "exact_completion": true,
+          "progress": 1.0,
+          "damage_events": 0,
+          "damage_free_completion": true,
+          "exposure": 4,
+          "exposure_budget_pct": 16.0,
+          "distance_per_exposure": 0.5,
+          "actions": 2,
+          "distance_per_action": 1.0,
+          "intended_exchanges": 2,
+          "unintended_exchanges": 0,
+          "unsuccessful_irradiations": 0,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.0018514711409807205,
+          "simulator_s": 0.0018769484013319016,
+          "episode_s": 0.0037862099707126617,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 0.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 16057063377933886786,
+        "initial": [
+          6,
+          19
+        ],
+        "final": [
+          4,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              6,
+              19
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              5,
+              19
+            ],
+            "action": 1,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 5,
+            "landing": 5
+          },
+          {
+            "sites": [
+              4,
+              5
+            ],
+            "action": 10,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 4,
+            "landing": 4
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "complete",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 0,
+          "accuracy_pct": 100.0,
+          "exact_completion": true,
+          "progress": 1.0,
+          "damage_events": 0,
+          "damage_free_completion": true,
+          "exposure": 4,
+          "exposure_budget_pct": 16.0,
+          "distance_per_exposure": 0.5,
+          "actions": 2,
+          "distance_per_action": 1.0,
+          "intended_exchanges": 2,
+          "unintended_exchanges": 0,
+          "unsuccessful_irradiations": 0,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.001707557588815689,
+          "simulator_s": 0.0018752571195363998,
+          "episode_s": 0.003639480099081993,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 0.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 17596436435502264634,
+        "initial": [
+          4,
+          7
+        ],
+        "final": [
+          4,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              4,
+              7
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              4,
+              6
+            ],
+            "action": 13,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 6,
+            "landing": 6
+          },
+          {
+            "sites": [
+              4,
+              5
+            ],
+            "action": 10,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 5,
+            "landing": 5
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "complete",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 0,
+          "accuracy_pct": 100.0,
+          "exact_completion": true,
+          "progress": 1.0,
+          "damage_events": 0,
+          "damage_free_completion": true,
+          "exposure": 4,
+          "exposure_budget_pct": 16.0,
+          "distance_per_exposure": 0.5,
+          "actions": 2,
+          "distance_per_action": 1.0,
+          "intended_exchanges": 2,
+          "unintended_exchanges": 0,
+          "unsuccessful_irradiations": 0,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.0017018560320138931,
+          "simulator_s": 0.0019180290400981903,
+          "episode_s": 0.0036767665296792984,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 50.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      }
+    ],
+    "planner": [
+      {
+        "episode_seed": 98539670314296910,
+        "initial": [
+          5,
+          12
+        ],
+        "final": [
+          4,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              5,
+              12
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              3,
+              5
+            ],
+            "action": 10,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 3,
+            "landing": 3
+          },
+          {
+            "sites": [
+              4,
+              5
+            ],
+            "action": 13,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 4,
+            "landing": 4
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "complete",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 0,
+          "accuracy_pct": 100.0,
+          "exact_completion": true,
+          "progress": 1.0,
+          "damage_events": 0,
+          "damage_free_completion": true,
+          "exposure": 4,
+          "exposure_budget_pct": 16.0,
+          "distance_per_exposure": 0.5,
+          "actions": 2,
+          "distance_per_action": 1.0,
+          "intended_exchanges": 2,
+          "unintended_exchanges": 0,
+          "unsuccessful_irradiations": 0,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.0019559934735298157,
+          "simulator_s": 0.0018869191408157349,
+          "episode_s": 0.003906315192580223,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 50.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 17622745332554793035,
+        "initial": [
+          4,
+          21
+        ],
+        "final": [
+          4,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              4,
+              21
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              4,
+              22
+            ],
+            "action": 16,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 22,
+            "landing": 22
+          },
+          {
+            "sites": [
+              4,
+              5
+            ],
+            "action": 10,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 5,
+            "landing": 5
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "complete",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 0,
+          "accuracy_pct": 100.0,
+          "exact_completion": true,
+          "progress": 1.0,
+          "damage_events": 0,
+          "damage_free_completion": true,
+          "exposure": 4,
+          "exposure_budget_pct": 16.0,
+          "distance_per_exposure": 0.5,
+          "actions": 2,
+          "distance_per_action": 1.0,
+          "intended_exchanges": 2,
+          "unintended_exchanges": 0,
+          "unsuccessful_irradiations": 0,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.0017431657761335373,
+          "simulator_s": 0.0018518026918172836,
+          "episode_s": 0.003651941195130348,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 50.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 14985255032612862644,
+        "initial": [
+          19,
+          22
+        ],
+        "final": [
+          4,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              19,
+              22
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              4,
+              22
+            ],
+            "action": 1,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 4,
+            "landing": 4
+          },
+          {
+            "sites": [
+              4,
+              5
+            ],
+            "action": 10,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 5,
+            "landing": 5
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "complete",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 0,
+          "accuracy_pct": 100.0,
+          "exact_completion": true,
+          "progress": 1.0,
+          "damage_events": 0,
+          "damage_free_completion": true,
+          "exposure": 4,
+          "exposure_budget_pct": 16.0,
+          "distance_per_exposure": 0.5,
+          "actions": 2,
+          "distance_per_action": 1.0,
+          "intended_exchanges": 2,
+          "unintended_exchanges": 0,
+          "unsuccessful_irradiations": 0,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.0017353687435388565,
+          "simulator_s": 0.001776132732629776,
+          "episode_s": 0.0035671088844537735,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 0.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 10509808667207571545,
+        "initial": [
+          3,
+          6
+        ],
+        "final": [
+          4,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              3,
+              6
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              4,
+              6
+            ],
+            "action": 4,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 4,
+            "landing": 4
+          },
+          {
+            "sites": [
+              4,
+              5
+            ],
+            "action": 10,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 5,
+            "landing": 5
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "complete",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 0,
+          "accuracy_pct": 100.0,
+          "exact_completion": true,
+          "progress": 1.0,
+          "damage_events": 0,
+          "damage_free_completion": true,
+          "exposure": 4,
+          "exposure_budget_pct": 16.0,
+          "distance_per_exposure": 0.5,
+          "actions": 2,
+          "distance_per_action": 1.0,
+          "intended_exchanges": 2,
+          "unintended_exchanges": 0,
+          "unsuccessful_irradiations": 0,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.001750098541378975,
+          "simulator_s": 0.0018025673925876617,
+          "episode_s": 0.0036099236458539963,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 0.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 16057063377933886786,
+        "initial": [
+          6,
+          19
+        ],
+        "final": [
+          4,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              6,
+              19
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              5,
+              19
+            ],
+            "action": 1,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 5,
+            "landing": 5
+          },
+          {
+            "sites": [
+              4,
+              5
+            ],
+            "action": 10,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 4,
+            "landing": 4
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "complete",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 0,
+          "accuracy_pct": 100.0,
+          "exact_completion": true,
+          "progress": 1.0,
+          "damage_events": 0,
+          "damage_free_completion": true,
+          "exposure": 4,
+          "exposure_budget_pct": 16.0,
+          "distance_per_exposure": 0.5,
+          "actions": 2,
+          "distance_per_action": 1.0,
+          "intended_exchanges": 2,
+          "unintended_exchanges": 0,
+          "unsuccessful_irradiations": 0,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.0017425380647182465,
+          "simulator_s": 0.001803698018193245,
+          "episode_s": 0.003602655604481697,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 0.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      },
+      {
+        "episode_seed": 17596436435502264634,
+        "initial": [
+          4,
+          7
+        ],
+        "final": [
+          4,
+          5
+        ],
+        "frames": [
+          {
+            "sites": [
+              4,
+              7
+            ],
+            "action": null,
+            "event": "initial",
+            "exposure": 0
+          },
+          {
+            "sites": [
+              4,
+              6
+            ],
+            "action": 13,
+            "event": "exchange",
+            "exposure": 2,
+            "focus": 6,
+            "landing": 6
+          },
+          {
+            "sites": [
+              4,
+              5
+            ],
+            "action": 10,
+            "event": "exchange",
+            "exposure": 4,
+            "focus": 5,
+            "landing": 5
+          }
+        ],
+        "metrics": {
+          "valid": true,
+          "invalid_reason": null,
+          "termination": "complete",
+          "silicon_count": 2,
+          "initial_distance": 2,
+          "final_distance": 0,
+          "accuracy_pct": 100.0,
+          "exact_completion": true,
+          "progress": 1.0,
+          "damage_events": 0,
+          "damage_free_completion": true,
+          "exposure": 4,
+          "exposure_budget_pct": 16.0,
+          "distance_per_exposure": 0.5,
+          "actions": 2,
+          "distance_per_action": 1.0,
+          "intended_exchanges": 2,
+          "unintended_exchanges": 0,
+          "unsuccessful_irradiations": 0,
+          "protected_violations": 0,
+          "invalid_actions": 0,
+          "inference_s": 0.001742720603942871,
+          "simulator_s": 0.0018510576337575912,
+          "episode_s": 0.0036508124321699142,
+          "physical_fabrication_s": null,
+          "difficulty": {
+            "lattice_sites": 24,
+            "protected_sites": 0,
+            "sensitive_sites": 0,
+            "initial_accuracy_pct": 50.0,
+            "minimum_action_fraction": 0.14285714285714285,
+            "minimum_exposure_fraction": 0.08
+          }
+        }
+      }
+    ]
+  },
+  "summaries": {
+    "participant": {
+      "episodes": 6,
+      "valid_episodes": 6,
+      "invalid_episodes": 0,
+      "completion_rate": 1.0,
+      "damage_free_completion_rate": 1.0,
+      "accuracy_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "exposure": {
+        "mean": 4.0,
+        "std": 0.0
+      },
+      "actions": {
+        "mean": 2.0,
+        "std": 0.0
+      },
+      "damage_events": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "inference_s": {
+        "mean": 0.001282782293856144,
+        "std": 4.90869967242486e-05
+      },
+      "simulator_s": {
+        "mean": 0.0018516710648934047,
+        "std": 6.37861853631641e-05
+      },
+      "episode_s": {
+        "mean": 0.003195410594344139,
+        "std": 0.0001166594774527288
+      }
+    },
+    "random": {
+      "episodes": 6,
+      "valid_episodes": 6,
+      "invalid_episodes": 0,
+      "completion_rate": 0.0,
+      "damage_free_completion_rate": 0.0,
+      "accuracy_pct": {
+        "mean": 16.666666666666668,
+        "std": 23.570226039551585
+      },
+      "exposure": {
+        "mean": 23.166666666666668,
+        "std": 3.2871804872193366
+      },
+      "actions": {
+        "mean": 11.333333333333334,
+        "std": 1.8856180831641267
+      },
+      "damage_events": {
+        "mean": 0.3333333333333333,
+        "std": 0.4714045207910317
+      },
+      "inference_s": {
+        "mean": 0.0002391046533981959,
+        "std": 4.0933336678902676e-05
+      },
+      "simulator_s": {
+        "mean": 0.009842973202466965,
+        "std": 0.012354908176087635
+      },
+      "episode_s": {
+        "mean": 0.010324318582812944,
+        "std": 0.012360526843901648
+      }
+    },
+    "greedy": {
+      "episodes": 6,
+      "valid_episodes": 6,
+      "invalid_episodes": 0,
+      "completion_rate": 0.6666666666666666,
+      "damage_free_completion_rate": 0.6666666666666666,
+      "accuracy_pct": {
+        "mean": 83.33333333333333,
+        "std": 23.570226039551585
+      },
+      "exposure": {
+        "mean": 9.833333333333334,
+        "std": 3.670452590924207
+      },
+      "actions": {
+        "mean": 9.833333333333334,
+        "std": 3.670452590924207
+      },
+      "damage_events": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "inference_s": {
+        "mean": 0.010855053551495075,
+        "std": 0.00929634166443553
+      },
+      "simulator_s": {
+        "mean": 0.0042915185913443565,
+        "std": 0.0011470645184992723
+      },
+      "episode_s": {
+        "mean": 0.015366399971147379,
+        "std": 0.008859317259807108
+      }
+    },
+    "dose_aware": {
+      "episodes": 6,
+      "valid_episodes": 6,
+      "invalid_episodes": 0,
+      "completion_rate": 1.0,
+      "damage_free_completion_rate": 1.0,
+      "accuracy_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "exposure": {
+        "mean": 4.0,
+        "std": 0.0
+      },
+      "actions": {
+        "mean": 2.0,
+        "std": 0.0
+      },
+      "damage_events": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "inference_s": {
+        "mean": 0.0017331580941875775,
+        "std": 5.8614581259642745e-05
+      },
+      "simulator_s": {
+        "mean": 0.001880043496688207,
+        "std": 4.2988787022247004e-05
+      },
+      "episode_s": {
+        "mean": 0.003671191322306792,
+        "std": 7.220168453107753e-05
+      }
+    },
+    "planner": {
+      "episodes": 6,
+      "valid_episodes": 6,
+      "invalid_episodes": 0,
+      "completion_rate": 1.0,
+      "damage_free_completion_rate": 1.0,
+      "accuracy_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "exposure": {
+        "mean": 4.0,
+        "std": 0.0
+      },
+      "actions": {
+        "mean": 2.0,
+        "std": 0.0
+      },
+      "damage_events": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "inference_s": {
+        "mean": 0.0017783142005403836,
+        "std": 7.957450125556361e-05
+      },
+      "simulator_s": {
+        "mean": 0.0018286962683002155,
+        "std": 3.7626223775041874e-05
+      },
+      "episode_s": {
+        "mean": 0.0036647928257783255,
+        "std": 0.00011188348332832807
+      }
+    }
+  },
+  "comparisons": {
+    "random": {
+      "paired_valid_episodes": 6,
+      "accuracy_pct": {
+        "difference": 83.33333333333333,
+        "improvement_pct": 499.9999999999999
+      },
+      "exposure": {
+        "difference": 19.166666666666668,
+        "improvement_pct": 82.73381294964028
+      },
+      "actions": {
+        "difference": 9.333333333333334,
+        "improvement_pct": 82.3529411764706
+      },
+      "damage_events": {
+        "difference": 0.3333333333333333,
+        "improvement_pct": 99.99999999999999
+      }
+    },
+    "greedy": {
+      "paired_valid_episodes": 6,
+      "accuracy_pct": {
+        "difference": 16.66666666666667,
+        "improvement_pct": 20.000000000000007
+      },
+      "exposure": {
+        "difference": 5.833333333333334,
+        "improvement_pct": 59.32203389830509
+      },
+      "actions": {
+        "difference": 7.833333333333334,
+        "improvement_pct": 79.66101694915254
+      },
+      "damage_events": {
+        "difference": 0.0,
+        "improvement_pct": null
+      }
+    },
+    "dose_aware": {
+      "paired_valid_episodes": 6,
+      "accuracy_pct": {
+        "difference": 0.0,
+        "improvement_pct": 0.0
+      },
+      "exposure": {
+        "difference": 0.0,
+        "improvement_pct": 0.0
+      },
+      "actions": {
+        "difference": 0.0,
+        "improvement_pct": 0.0
+      },
+      "damage_events": {
+        "difference": 0.0,
+        "improvement_pct": null
+      }
+    },
+    "planner": {
+      "paired_valid_episodes": 6,
+      "accuracy_pct": {
+        "difference": 0.0,
+        "improvement_pct": 0.0
+      },
+      "exposure": {
+        "difference": 0.0,
+        "improvement_pct": 0.0
+      },
+      "actions": {
+        "difference": 0.0,
+        "improvement_pct": 0.0
+      },
+      "damage_events": {
+        "difference": 0.0,
+        "improvement_pct": null
+      }
+    }
+  }
+}

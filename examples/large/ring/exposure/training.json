@@ -1,0 +1,62 @@
+{
+  "algorithm": "exposure",
+  "steps": 2048,
+  "seed": 17,
+  "settings": {
+    "displacement": 14,
+    "actions": 56,
+    "exposure": 98,
+    "scenario": "fabrication"
+  },
+  "design": {
+    "name": "Silicon macrocycle",
+    "nx": 8,
+    "ny": 6,
+    "target": [
+      34,
+      35,
+      55,
+      56,
+      57,
+      60,
+      61,
+      62,
+      63,
+      79,
+      80,
+      88,
+      89,
+      90,
+      103,
+      104,
+      111,
+      112,
+      113,
+      128,
+      129,
+      130,
+      131,
+      134,
+      135,
+      136,
+      156,
+      157
+    ],
+    "protected": [
+      0,
+      1
+    ],
+    "sensitive": [
+      4,
+      5,
+      6
+    ],
+    "initial": null
+  },
+  "checkpoint": "agent.json",
+  "numpy": "2.4.6",
+  "torch": "2.15.0+cpu",
+  "sb3_contrib": "2.9.2",
+  "fit_and_save_s": 10.669745992869139,
+  "checkpoint_sha256": "f5be5d76698919cbf6711319f1f19230b6c8a4be4469f97014c178ea2a81cd25"
+}

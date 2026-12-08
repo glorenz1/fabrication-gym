@@ -1,0 +1,54 @@
+{
+  "algorithm": "exposure",
+  "steps": 2048,
+  "seed": 17,
+  "settings": {
+    "displacement": 9,
+    "actions": 36,
+    "exposure": 63,
+    "scenario": "fabrication"
+  },
+  "design": {
+    "name": "Letter H",
+    "nx": 10,
+    "ny": 5,
+    "target": [
+      21,
+      24,
+      25,
+      28,
+      29,
+      32,
+      33,
+      48,
+      68,
+      88,
+      108,
+      128,
+      148,
+      161,
+      164,
+      165,
+      168,
+      169,
+      172,
+      173
+    ],
+    "protected": [
+      0,
+      1
+    ],
+    "sensitive": [
+      4,
+      5,
+      6
+    ],
+    "initial": null
+  },
+  "checkpoint": "agent.json",
+  "numpy": "2.4.6",
+  "torch": "2.15.0+cpu",
+  "sb3_contrib": "2.9.2",
+  "fit_and_save_s": 3.40538945607841,
+  "checkpoint_sha256": "4c4f123225104d8cf9d2a7167ad4c0136cdb69ef90d59ff1001eafb41dfff1d3"
+}

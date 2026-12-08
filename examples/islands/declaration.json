@@ -1,0 +1,32 @@
+{
+  "format": "graphene-showcase-declaration-v1",
+  "structure": {
+    "name": "Two silicon islands",
+    "nx": 3,
+    "ny": 3,
+    "target": [
+      4,
+      5,
+      24,
+      25
+    ],
+    "protected": [
+      8,
+      9
+    ],
+    "sensitive": [
+      20,
+      21
+    ],
+    "initial": null
+  },
+  "settings": {
+    "displacement": 3,
+    "actions": 20,
+    "exposure": 35,
+    "scenario": "stochastic"
+  },
+  "episodes": 6,
+  "si_slots": 4,
+  "sha256": "292900eaf226b56c54293481f114049b34d7233e4577b76f279e9a4a52bd0c54"
+}

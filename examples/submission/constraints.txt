@@ -1,0 +1,5 @@
+# Direct dependencies used for the published CPU replay on Python 3.11.5.
+numpy==2.4.6
+scipy==1.17.1
+ase==3.30.0
+gymnasium==1.4.0

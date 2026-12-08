@@ -1,0 +1,25 @@
+{
+  "format": "graphene-design-v1",
+  "structure": {
+    "name": "Six-site hexagon",
+    "nx": 5,
+    "ny": 4,
+    "target": [
+      22,
+      23,
+      37,
+      38,
+      39,
+      40
+    ],
+    "protected": [
+      2,
+      3
+    ],
+    "sensitive": [
+      16,
+      21
+    ],
+    "initial": null
+  }
+}

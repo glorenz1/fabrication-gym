@@ -1,0 +1,70 @@
+{
+  "algorithm": "ppo",
+  "steps": 2048,
+  "seed": 17,
+  "settings": {
+    "displacement": 9,
+    "actions": 36,
+    "exposure": 63,
+    "scenario": "fabrication"
+  },
+  "design": {
+    "name": "Letter H",
+    "nx": 10,
+    "ny": 5,
+    "target": [
+      21,
+      24,
+      25,
+      28,
+      29,
+      32,
+      33,
+      48,
+      68,
+      88,
+      108,
+      128,
+      148,
+      161,
+      164,
+      165,
+      168,
+      169,
+      172,
+      173
+    ],
+    "protected": [
+      0,
+      1
+    ],
+    "sensitive": [
+      4,
+      5,
+      6
+    ],
+    "initial": null
+  },
+  "checkpoint": "agent.zip",
+  "numpy": "2.4.6",
+  "torch": "2.15.0+cpu",
+  "sb3_contrib": "2.9.2",
+  "ppo": {
+    "n_steps": 128,
+    "batch_size": 64,
+    "n_epochs": 6,
+    "learning_rate": 0.0005,
+    "gamma": 0.94,
+    "ent_coef": 0.015,
+    "policy_kwargs": {
+      "net_arch": [
+        32,
+        32
+      ]
+    },
+    "device": "cpu"
+  },
+  "steps_run": 2048,
+  "fit_and_save_s": 4.41528657451272,
+  "checkpoint_sha256": "77c2d2fb116ce94e08ff8f828ba0e41ef5ec2899a46eb687d73332b21e3db47c"
+}

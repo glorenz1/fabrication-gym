@@ -1,0 +1,30 @@
+{
+  "format": "graphene-showcase-declaration-v1",
+  "structure": {
+    "name": "Bent silicon trimer",
+    "nx": 2,
+    "ny": 2,
+    "target": [
+      0,
+      1,
+      7
+    ],
+    "protected": [
+      6
+    ],
+    "sensitive": [
+      3,
+      4
+    ],
+    "initial": null
+  },
+  "settings": {
+    "displacement": 2,
+    "actions": 18,
+    "exposure": 32,
+    "scenario": "fabrication"
+  },
+  "episodes": 12,
+  "si_slots": 3,
+  "sha256": "dab141efc28c745741da50c57d55fec502642d787abca707d3ac0bc8cba0490a"
+}

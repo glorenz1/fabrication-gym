@@ -1,0 +1,26 @@
+{
+  "algorithm": "exposure",
+  "steps": 256,
+  "seed": 17,
+  "manual_start": false,
+  "structure": {
+    "name": "Silicon pair",
+    "nx": 3,
+    "ny": 2,
+    "target": [
+      4,
+      5
+    ],
+    "protected": [],
+    "sensitive": [],
+    "initial": null
+  },
+  "settings": {
+    "displacement": 2,
+    "actions": 14,
+    "exposure": 25,
+    "scenario": "fabrication"
+  },
+  "checkpoint": "agent.json",
+  "checkpoint_sha256": "78133d5a97a31b989a68b25c935eff9f08fe20543734406d6131fa0e5250270f"
+}

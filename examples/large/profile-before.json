@@ -1,0 +1,53 @@
+{
+  "python": "3.11.5",
+  "measurements": {
+    "fused-rings": {
+      "sites": 96,
+      "silicon": 10,
+      "constructor_s": 0.00635799765586853,
+      "constructor_peak_bytes": 735920,
+      "retained_graph_bytes": 163584,
+      "reset_median_s": 0.006577812135219574,
+      "generation_median_s": 0.0015908107161521912,
+      "step_median_s": 0.0005551241338253021,
+      "greedy_median_s": 0.0016461405903100967,
+      "sampled_steps": 35
+    },
+    "letter-h": {
+      "sites": 200,
+      "silicon": 20,
+      "constructor_s": 0.011993831023573875,
+      "constructor_peak_bytes": 2956368,
+      "retained_graph_bytes": 694400,
+      "reset_median_s": 0.020343229174613953,
+      "generation_median_s": 0.004737328737974167,
+      "step_median_s": 0.0012526782229542732,
+      "greedy_median_s": 0.005272164940834045,
+      "sampled_steps": 36
+    },
+    "ring": {
+      "sites": 192,
+      "silicon": 28,
+      "constructor_s": 0.010260013863444328,
+      "constructor_peak_bytes": 2730240,
+      "retained_graph_bytes": 640512,
+      "reset_median_s": 0.02288990095257759,
+      "generation_median_s": 0.0049057286232709885,
+      "step_median_s": 0.0015698093920946121,
+      "greedy_median_s": 0.005250341258943081,
+      "sampled_steps": 36
+    },
+    "utk": {
+      "sites": 624,
+      "silicon": 50,
+      "constructor_s": 0.08148981630802155,
+      "constructor_peak_bytes": 28128368,
+      "retained_graph_bytes": 6664320,
+      "reset_median_s": 0.18276804126799107,
+      "generation_median_s": 0.03805837593972683,
+      "step_median_s": 0.0054589565843343735,
+      "greedy_median_s": 0.0410891342908144,
+      "sampled_steps": 36
+    }
+  }
+}

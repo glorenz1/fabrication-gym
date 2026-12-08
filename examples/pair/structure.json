@@ -1,0 +1,15 @@
+{
+  "format": "graphene-design-v1",
+  "structure": {
+    "name": "Silicon pair",
+    "nx": 3,
+    "ny": 2,
+    "target": [
+      4,
+      5
+    ],
+    "protected": [],
+    "sensitive": [],
+    "initial": null
+  }
+}

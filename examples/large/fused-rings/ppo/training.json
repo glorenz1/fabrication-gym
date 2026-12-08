@@ -1,0 +1,60 @@
+{
+  "algorithm": "ppo",
+  "steps": 2048,
+  "seed": 17,
+  "settings": {
+    "displacement": 5,
+    "actions": 20,
+    "exposure": 35,
+    "scenario": "fabrication"
+  },
+  "design": {
+    "name": "Fused hexagons",
+    "nx": 6,
+    "ny": 4,
+    "target": [
+      38,
+      39,
+      40,
+      41,
+      42,
+      53,
+      54,
+      55,
+      56,
+      57
+    ],
+    "protected": [
+      0,
+      1
+    ],
+    "sensitive": [
+      4,
+      5,
+      6
+    ],
+    "initial": null
+  },
+  "checkpoint": "agent.zip",
+  "numpy": "2.4.6",
+  "torch": "2.15.0+cpu",
+  "sb3_contrib": "2.9.2",
+  "ppo": {
+    "n_steps": 128,
+    "batch_size": 64,
+    "n_epochs": 6,
+    "learning_rate": 0.0005,
+    "gamma": 0.94,
+    "ent_coef": 0.015,
+    "policy_kwargs": {
+      "net_arch": [
+        32,
+        32
+      ]
+    },
+    "device": "cpu"
+  },
+  "steps_run": 2048,
+  "fit_and_save_s": 15.690699741244316,
+  "checkpoint_sha256": "421f832f2e54b0eac9e774ed05ff13512cfa6ba9eafd1860a46de20220be3ec7"
+}

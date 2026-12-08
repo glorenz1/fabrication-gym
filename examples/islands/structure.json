@@ -1,0 +1,23 @@
+{
+  "format": "graphene-design-v1",
+  "structure": {
+    "name": "Two silicon islands",
+    "nx": 3,
+    "ny": 3,
+    "target": [
+      4,
+      5,
+      24,
+      25
+    ],
+    "protected": [
+      8,
+      9
+    ],
+    "sensitive": [
+      20,
+      21
+    ],
+    "initial": null
+  }
+}
