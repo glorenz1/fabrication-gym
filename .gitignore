@@ -1,1 +1,7 @@
 *.egg-info/
+__pycache__/
+.pytest_cache/
+build/
+runs/
+.venv/
+.ipynb_checkpoints/

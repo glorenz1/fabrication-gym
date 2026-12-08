@@ -5,14 +5,32 @@ from pathlib import Path
 
 import numpy as np
 
-from .benchmarks import controller
 from .goals import FabricationGoal, load_goals, save_goals
-from .research_config import FabricationConfig, MODES, Specimen
-from .research_env import AtomicFabricationEnv
 from .target_generator import Lattice
 
 
-class EnvironmentWorkbench:
+class LatticeEditor:
+    """Shared notebook controls for painting layers on reference-site markers."""
+
+    def _click(self, trace, points, state):
+        if points.point_inds:
+            self.select(int(trace.customdata[points.point_inds[0]]))
+
+    def button(self, label, fn):
+        import ipywidgets as w
+        b = w.Button(description=label, layout=w.Layout(width="auto"))
+
+        def click(_):
+            try:
+                fn()
+            except (ValueError, RuntimeError, OverflowError, OSError) as exc:
+                self.status.value = escape(str(exc))
+
+        b.on_click(click)
+        return b
+
+
+class EnvironmentWorkbench(LatticeEditor):
     def __init__(
         self,
         directory="runs",
@@ -25,6 +43,8 @@ class EnvironmentWorkbench:
     ):
         import ipywidgets as w
         import plotly.graph_objects as go
+
+        from .research_config import MODES
 
         self.directory = Path(directory)
         lattice = lattice or Lattice()
@@ -87,17 +107,7 @@ class EnvironmentWorkbench:
             self.custom_goals = (goal,)
             self.refresh()
 
-        def button(label, fn):
-            b = w.Button(description=label, layout=w.Layout(width="auto"))
-
-            def click(_):
-                try:
-                    fn()
-                except (ValueError, RuntimeError, OverflowError, OSError) as exc:
-                    self.status.value = escape(str(exc))
-
-            b.on_click(click)
-            return b
+        button = self.button
 
         for control in (self.mode, self.budget, self.exposure_budget, self.seed):
             control.observe(lambda _: self._dirty(clear_goal=False), names="value")
@@ -144,10 +154,6 @@ class EnvironmentWorkbench:
         if clear_goal:
             self.custom_goals = None
         self.refresh()
-
-    def _click(self, trace, points, state):
-        if points.point_inds:
-            self.select(int(trace.customdata[points.point_inds[0]]))
 
     def select(self, site):
         if site not in self.lattice.ids:
@@ -214,6 +220,8 @@ class EnvironmentWorkbench:
         )
 
     def prepare(self):
+        from .research_config import FabricationConfig, Specimen
+        from .research_env import AtomicFabricationEnv
         from .atomic_motion import MotionConfig
 
         spec = Specimen(
@@ -287,6 +295,7 @@ class EnvironmentWorkbench:
         return result
 
     def run(self):
+        from .benchmarks import controller
         e = self.env or self.prepare()
         rng = np.random.default_rng(self.seed.value)
         while not e._done:
@@ -313,3 +322,125 @@ class EnvironmentWorkbench:
         self.env.save(self.directory / "custom_episode.npz")
         self.env.render().write_html(self.directory / "custom_episode.html", auto_play=False)
         self.status.value = "Saved custom_episode.npz and custom_episode.html"
+
+
+class StructureDesigner(LatticeEditor):
+    """A clickable participant design, reusable from each subsequent notebook cell."""
+
+    def __init__(self, design=None, settings=None, directory="runs"):
+        import ipywidgets as w
+        import plotly.graph_objects as go
+        from .design import RunSettings, StructureDesign
+        self.name = w.Text(description="Name")
+        self.nx = w.IntText(description="Cells x")
+        self.ny = w.IntText(description="Cells y")
+        self.layer = w.ToggleButtons(options=("Target Si", "Initial Si", "Protected", "Sensitive"))
+        self.displacement = w.IntText(description="Start hops")
+        self.actions = w.IntText(description="Actions")
+        self.exposure = w.IntText(description="Exposure")
+        self.scenario = w.Dropdown(description="Site rates", options=("fabrication", "stochastic"))
+        self.seed = w.IntText(value=17, description="Preview seed")
+        self.path = w.Text(value=str(Path(directory) / "structure.json"), description="JSON path")
+        self.status = w.HTML()
+        self.figure = go.Figure([go.Scatter(mode="lines", hoverinfo="skip", line=dict(color="#afbdc1", width=1)),
+                                       go.Scatter(mode="markers"), go.Scatter(mode="markers")])
+        self.figure.update_layout(height=380, margin=dict(l=12, r=12, t=8, b=12), showlegend=False,
+                                  clickmode="event", xaxis=dict(visible=False),
+                                  yaxis=dict(visible=False, scaleanchor="x"), plot_bgcolor="#f4f7f7")
+        self._load(design or StructureDesign("Silicon pair", 4, 3, (12, 13)))
+        # A FigureWidget embedded in a VBox sends its constructor snapshot to
+        # the browser. Populate the drawing before constructing the live widget.
+        self.figure = go.FigureWidget(self.figure)
+        for trace in self.figure.data[1:]:
+            trace.on_click(self._click)
+        settings = settings or RunSettings()
+        self.displacement.value, self.actions.value = settings.displacement, settings.actions
+        self.exposure.value, self.scenario.value = settings.exposure, settings.scenario
+        self.widget = w.VBox([
+            self.name, w.HBox([self.nx, self.ny, self.button("Create blank cell", self.blank)]),
+            self.layer, self.figure,
+            w.HTML("Green rings mark targets. Blue sites contain initial Si. Purple sites are protected and amber sites are sensitive."),
+            w.HBox([self.displacement, self.actions, self.exposure]), w.HBox([self.scenario, self.seed]),
+            w.HBox([self.button("Generate start", self.generate), self.button("Clear start", self.clear_initial),
+                    self.button("Validate", self.validate)]),
+            w.HBox([self.path, self.button("Export design", self.save), self.button("Import design", self.load)]),
+            self.status,
+        ])
+
+    def _load(self, design):
+        self.lattice = Lattice(design.nx, design.ny)
+        self.nx.value, self.ny.value, self.name.value = design.nx, design.ny, design.name
+        self.layers = {"Target Si": set(design.target), "Initial Si": set(design.initial or ()),
+                       "Protected": set(design.protected), "Sensitive": set(design.sensitive)}
+        self.refresh()
+
+    def blank(self):
+        self.lattice = Lattice(self.nx.value, self.ny.value)
+        self.layers = {key: set() for key in self.layers}
+        self.refresh()
+
+    def select(self, site):
+        if site not in self.lattice.ids:
+            raise ValueError("Unknown site")
+        self.layers[self.layer.value].symmetric_difference_update({site})
+        self.refresh()
+
+    def refresh(self):
+        lat, layers = self.lattice, self.layers
+        xy = lat.positions[:, :2]
+        bonds = lat.edges[np.linalg.norm(xy[lat.edges[:, 0]] - xy[lat.edges[:, 1]], axis=1) < lat.bond*1.01]
+        lines = [p for i, j in bonds for p in (xy[i], xy[j], (None, None))]
+        target = sorted(layers["Target Si"])
+        with self.figure.batch_update():
+            edges, sites, rings = self.figure.data
+            edges.x, edges.y = zip(*lines)
+            sites.x, sites.y = xy.T.tolist()
+            sites.customdata = lat.ids.tolist()
+            sites.marker = dict(size=12, color=[
+                "#21639b" if i in layers["Initial Si"] else "#895995" if i in layers["Protected"]
+                else "#df982c" if i in layers["Sensitive"] else "#87999c" for i in lat.ids])
+            rings.x, rings.y = xy[target].T.tolist()
+            rings.customdata = target
+            rings.marker = dict(symbol="circle-open", size=20, color="#1c8052", line=dict(width=2))
+            sites.hovertemplate = rings.hovertemplate = "Site %{customdata}<extra></extra>"
+        self.status.value = " · ".join(f"{key} {sorted(value)}" for key, value in layers.items())
+
+    def structure(self, *, include_initial=True):
+        from .design import StructureDesign
+        if (self.nx.value, self.ny.value) != (self.lattice.nx, self.lattice.ny):
+            raise ValueError("Apply the new dimensions with Create blank cell")
+        return StructureDesign(self.name.value, self.lattice.nx, self.lattice.ny, self.layers["Target Si"],
+                               self.layers["Protected"], self.layers["Sensitive"],
+                               self.layers["Initial Si"] if include_initial and self.layers["Initial Si"] else None)
+
+    def settings(self):
+        from .design import RunSettings
+        return RunSettings(self.displacement.value, self.actions.value, self.exposure.value, self.scenario.value)
+
+    def generate(self):
+        from .design import episode_target
+        start = episode_target(self.structure(include_initial=False), self.settings(), self.seed.value, lattice=self.lattice)
+        self.layers["Initial Si"] = set(start.initial)
+        self.refresh()
+
+    def clear_initial(self):
+        self.layers["Initial Si"].clear()
+        self.refresh()
+
+    def validate(self):
+        from .design import episode_target
+        from .target_generator import matching_distance
+        design = self.structure()
+        task = episode_target(design, self.settings(), self.seed.value, manual=design.initial is not None, lattice=self.lattice)
+        distance = matching_distance(self.lattice.target_distances(task.editable, task.sites), task.initial)
+        self.status.value = f"Graph-reachable in {distance} ideal exchanges. Experimental feasibility is unverified."
+        return distance
+
+    def save(self):
+        self.validate()
+        self.structure().save(self.path.value)
+        self.status.value = f"Saved {escape(self.path.value)}"
+
+    def load(self):
+        from .design import StructureDesign
+        self._load(StructureDesign.load(self.path.value))

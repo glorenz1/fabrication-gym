@@ -11,5 +11,5 @@ coordinates and neighbor ordering and supports an optional external worker.
 https://github.com/google/putting-dune/tree/5f07f70a84971ad8eb391dfdabd2290bb65fd210
 The upstream Apache license is reproduced in Putting-Dune-LICENSE.txt.
 
-These notices describe third-party materials. The project owner has not
-specified a license for the original environment code.
+The repository's root LICENSE contains the MIT License for the original
+fabrication-gym code. The third-party materials above retain their own terms.

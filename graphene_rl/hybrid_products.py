@@ -4,7 +4,7 @@ import numpy as np
 from graphene_md.geometry import masses
 from .atomic_motion import AtomicMotion
 from .structural_analysis import analyze, sheet_translation
-from .provenance import INTERACTING, INDEPENDENT_MODES, HYBRID_THREE, HYBRID_MULTI
+from .provenance import INTERACTING, INDEPENDENT_MODES, HYBRID_THREE
 
 VACANCY = "Modeled knock-on vacancy product"
 EXCHANGE = "Rate-sampled exchange with atomistic relaxation"

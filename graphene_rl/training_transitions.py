@@ -52,25 +52,33 @@ def identify(lattice, positions, species=None):
     """Unique 3D site basins and the intact first-neighbor graph, in atom-ID order."""
     if positions.shape != lattice.positions.shape or not np.isfinite(positions).all():
         raise ValueError("Nonfinite or incomplete atomic coordinates")
-    diff = lattice.delta(positions[:, None] - lattice.positions[None, :])
-    # Site identity is lateral. A bonded Si may buckle well above the carbon plane.
-    squared = np.sum(diff[:, :, :2]**2, axis=2)
-    sites = np.argmin(squared, axis=1)
+    sites = np.empty(len(positions), dtype=int)
+    blocks = range(0, len(sites), 64)
+    for start in blocks:
+        rows = lattice.ids[start:start+64]
+        diff = lattice.delta(positions[rows, None] - lattice.positions[None, :])
+        squared = np.sum(diff[:, :, :2]**2, axis=2)
+        sites[rows] = np.argmin(squared, axis=1)
+        if np.any(squared[np.arange(len(rows)), sites[rows]] > .75**2):
+            raise ValueError("Ambiguous or escaped atom outside its substitutional basin")
     height = positions[:, 2] - np.median(positions[:, 2])
-    if (len(np.unique(sites)) != len(sites) or np.max(squared[lattice.ids, sites]) > .75**2
-            or np.max(np.abs(height)) > 2.5):
+    if len(np.unique(sites)) != len(sites) or np.max(np.abs(height)) > 2.5:
         raise ValueError("Ambiguous or escaped atom outside its substitutional basin")
-    displacements = lattice.delta(positions[:, None] - positions[None, :])
-    lengths = np.einsum("ijk,ijk->ij", displacements, displacements)
-    # Begin between the two ideal C shells. Allow longer Si bonds using a
-    # geometry tolerance of 10% on the sum of the two ASE covalent radii.
-    cutoff = lattice.bond*(1+np.sqrt(3))/2
-    if species is not None:
-        radii = covalent_radii[species]
-        cutoff = np.maximum(cutoff, 1.10*(radii[:,None]+radii[None,:]))
-    bonds = (lengths < cutoff**2) & ~np.eye(len(sites), dtype=bool)
-    if np.any(lengths[~np.eye(len(sites), dtype=bool)] < .85**2) or not np.array_equal(bonds, lattice.adj[np.ix_(sites, sites)]):
-        raise ValueError("Clash or changed graphene bond topology")
+    radii = covalent_radii[species] if species is not None else None
+    owners = np.argsort(sites)
+    for start in blocks:
+        rows = lattice.ids[start:start+64]
+        delta = lattice.delta(positions[rows, None] - positions[None, :])
+        lengths = np.einsum("ijk,ijk->ij", delta, delta)
+        lengths[np.arange(len(rows)), rows] = np.inf
+        cutoff = lattice.bond*(1+np.sqrt(3))/2
+        if radii is not None:
+            cutoff = np.maximum(cutoff, 1.10*(radii[rows, None] + radii[None, :]))
+        expected = np.zeros(lengths.shape, dtype=bool)
+        for row, site in enumerate(sites[rows]):
+            expected[row, owners[lattice.neighbors[site]]] = True
+        if np.any(lengths < .85**2) or not np.array_equal(lengths < cutoff**2, expected):
+            raise ValueError("Clash or changed graphene bond topology")
     return sites
 
 
@@ -173,7 +181,7 @@ class Transitions:
         self.exchange_site = None
         original = self.site_of_atom.copy()
         carbon = int(np.flatnonzero(original == site)[0])
-        if site not in self.target.editable or not 0 <= atom < self.count or carbon < self.count or not self.lattice.adj[original[atom], site]:
+        if site not in self.target.editable or not 0 <= atom < self.count or carbon < self.count or site not in self.lattice.neighbors[original[atom]]:
             raise ValueError("Exchange requires an adjacent carbon")
         if self.mode == "physical":
             self.last_physical = {}

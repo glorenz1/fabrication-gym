@@ -5,7 +5,6 @@ from importlib.resources import files
 import json
 import numpy as np
 from .target_generator import Lattice, TargetStructure, match
-from .goals import FabricationGoal
 from .research_config import Specimen, FabricationConfig
 from .atomic_motion import MotionConfig
 from .provenance import INTERACTING

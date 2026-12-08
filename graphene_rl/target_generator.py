@@ -1,10 +1,13 @@
 """Reachable substitutional targets on the periodic honeycomb site graph."""
 from dataclasses import dataclass, asdict
-from functools import lru_cache
+from functools import cached_property, lru_cache
 from hashlib import sha256
 from itertools import permutations
 
 import numpy as np
+from scipy.optimize import linear_sum_assignment
+from scipy.spatial import cKDTree
+from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components, shortest_path
 
 from graphene_md.geometry import create_graphene
@@ -51,15 +54,53 @@ class Lattice:
             raise ValueError("Expected three boolean boundary flags")
         self.positions, _, self.box = create_graphene(nx, ny, bond_length=self.bond, vacuum=vacuum)
         self.ids = np.arange(len(self.positions))
-        delta = self.delta(self.positions[None, :] - self.positions[:, None])
-        self.adj = np.isclose(np.linalg.norm(delta, axis=-1), self.bond)
-        if all(self.pbc[:2]) and not np.all(self.adj.sum(1) == 3):
+        if all(self.pbc[:2]):
+            # The reference sheet is planar. Query local pairs in its periodic xy box.
+            tree = cKDTree(self.positions[:, :2] % self.box[:2], boxsize=self.box[:2])
+            pairs = tree.query_pairs(self.bond * (1 + 1e-5) + 1e-8, output_type="ndarray")
+            delta = self.delta(self.positions[pairs[:, 0]] - self.positions[pairs[:, 1]])
+            pairs = pairs[np.isclose(np.linalg.norm(delta, axis=1), self.bond)]
+            self.edges = pairs[np.lexsort((pairs[:, 1], pairs[:, 0]))]
+        else:
+            delta = self.delta(self.positions[None, :] - self.positions[:, None])
+            adj = np.isclose(np.linalg.norm(delta, axis=-1), self.bond)
+            self.edges = np.column_stack(np.where(np.triu(adj, 1)))
+        i, j = self.edges.T
+        self.topology = csr_matrix((np.ones(2*len(i), bool), (np.r_[i, j], np.r_[j, i])),
+                                   shape=(len(self.ids), len(self.ids)))
+        degrees = np.diff(self.topology.indptr)
+        if all(self.pbc[:2]) and not np.all(degrees == 3):
             raise ValueError("Each graphene site must have three distinct neighbors")
-        self.neighbors = (np.where(self.adj)[1].reshape(-1, 3) if np.all(self.adj.sum(1)==3)
-                          else tuple(np.flatnonzero(row) for row in self.adj))
-        self.edges = np.column_stack(np.where(np.triu(self.adj, 1)))
-        self.hops = shortest_path(self.adj, directed=False, unweighted=True).astype(int)
-        self.diameter = self.hops.max()
+        self.neighbors = (self.topology.indices.reshape(-1, 3) if np.all(degrees == 3)
+                          else tuple(np.split(self.topology.indices, self.topology.indptr[1:-1])))
+        self._distance_key = None
+
+    @cached_property
+    def adj(self):
+        return self.topology.toarray()
+
+    @cached_property
+    def hops(self):
+        return shortest_path(self.topology, directed=False, unweighted=True).astype(int)
+
+    @cached_property
+    def diameter(self):
+        return self.hops.max()
+
+    def target_distances(self, editable, sites):
+        """N by K exact distances to this target, cached for the current drawing."""
+        key = tuple(editable), tuple(sites)
+        if key != self._distance_key:
+            allowed = np.zeros(len(self.ids), dtype=bool)
+            allowed[list(editable)] = True
+            graph = self.topology
+            if not allowed.all():
+                graph = graph.multiply(allowed[:, None]).multiply(allowed).tocsr()
+                graph.eliminate_zeros()
+            distances = shortest_path(graph, directed=False, unweighted=True, indices=list(sites)).T
+            distances.flags.writeable = False
+            self._distances, self._distance_key = distances, key
+        return self._distances
 
     def delta(self, vector):
         return vector - np.rint(vector / self.box) * self.box * self.pbc
@@ -72,18 +113,18 @@ class Lattice:
         adj[locked, :] = adj[:, locked] = False
         return shortest_path(adj, directed=False, unweighted=True)
 
-    def validate(self, target):
+    def validate(self, target, *, max_dopants=3):
         initial, sites, region = map(tuple, (target.initial, target.sites, target.editable))
         for group in (region, initial, sites):
             if not group or len(set(group)) != len(group) or any(
                 not isinstance(i, (int, np.integer)) or not 0 <= i < len(self.ids) for i in group
             ):
                 raise ValueError("Supply distinct, in-range integer sites")
-        if not 1 <= len(sites) == len(initial) <= 3 or set(initial) == set(sites):
-            raise ValueError("Supply one to three dopants and a distinct target")
+        if not 1 <= len(sites) == len(initial) <= max_dopants or set(initial) == set(sites):
+            raise ValueError(f"Supply 1–{max_dopants} dopants and a distinct target")
         if not set(initial + sites) <= set(region):
             raise ValueError("Initial and target dopants must lie in the editable region")
-        _, labels = connected_components(self.adj[np.ix_(region, region)], directed=False)
+        _, labels = connected_components(self.topology[list(region)][:, list(region)], directed=False)
         components = dict(zip(region, labels))
         if sorted(components[i] for i in initial) != sorted(components[i] for i in sites):
             raise ValueError("Target is unreachable within the editable region")
@@ -98,7 +139,7 @@ class Lattice:
             for i, j in bonds:
                 if any(not isinstance(k, (int, np.integer)) or k not in self.ids for k in (i,j)) or i == j:
                     raise ValueError("Invalid site bond")
-                if self.adj[i,j] != expected:
+                if (j in self.neighbors[i]) != expected:
                     raise ValueError("Bond constraints conflict with substitutional lattice topology")
 
 
@@ -110,10 +151,20 @@ def assignments(count):
 def match(hops, current, target):
     """Minimum total graph hops, with one assignment per indistinguishable dopant."""
     current, target = np.asarray(current), np.asarray(target)
+    if len(current) > 3:
+        costs = hops[np.ix_(current, target)]
+        rows, cols = linear_sum_assignment(costs)
+        distances = costs[rows, cols]
+        return int(distances.sum()), target[cols], distances
     choices = assignments(len(current))
     distances = hops[current[:, None], target[choices].T].T
     best = np.argmin(distances.sum(axis=1))
     return int(distances[best].sum()), target[choices[best]], distances[best]
+
+
+def matching_distance(target_costs, occupied):
+    costs = target_costs[np.asarray(occupied)]
+    return int(costs[linear_sum_assignment(costs)].sum())
 
 
 def split_for(sites):

@@ -1,7 +1,12 @@
 """Risk- and dose-weighted graph planning for the declared surrogate kernel."""
 import numpy as np
 from scipy.sparse.csgraph import dijkstra
-from .target_generator import assignments
+from scipy.optimize import linear_sum_assignment
+
+
+def exposure_cost(dose, damage, unintended):
+    """Public planner tradeoff in synthetic exposure units."""
+    return dose + .7 + 22 * damage + 2 * unintended
 
 
 def _cost_to_goal(env):
@@ -9,7 +14,7 @@ def _cost_to_goal(env):
     for i in env.target.editable:
         rates = env.sensitive_rates if env.sensitive[i] and env.synthetic else env.rates
         # Expected cost of retries plus terminal damage risk and correcting stray moves.
-        unit_cost = (np.arange(1,4) + .7 + 22*np.array(rates.damage) + 2*np.array(rates.unintended))
+        unit_cost = exposure_cost(np.arange(1,4), np.array(rates.damage), np.array(rates.unintended))
         reach_cost = np.min(unit_cost / np.maximum(1e-6,rates.exchange))
         neighbors = env.lattice.neighbors[i]
         costs[neighbors[env.editable[neighbors]],i] = reach_cost
@@ -21,9 +26,9 @@ def dose_action(env):
         env.planning_cost = _cost_to_goal(env)
     costs = env.planning_cost
     si = env.transitions.site_of_atom[:env.transitions.count]
-    perms = assignments(len(si))
     def distance(sites):
-        return float(costs[sites[:,None],perms.T].sum(axis=0).min())
+        matrix = costs[sites]
+        return float(matrix[linear_sum_assignment(matrix)].sum())
 
     before = distance(si)
     best = None
@@ -40,7 +45,7 @@ def dose_action(env):
             stray_gain = (sum(gains)-gains[i])/(len(gains)-1) if len(gains)>1 else 0.
             for level in range(min(3,env.dose_limit-env.exposure)):
                 progress = rates.exchange[level]*gains[i] + rates.unintended[level]*stray_gain
-                cost = level+1 + .7 + 22*rates.damage[level] + 2*rates.unintended[level]
+                cost = exposure_cost(level+1, rates.damage[level], rates.unintended[level])
                 score = (progress/cost, progress, -level, -slot, -int(direction))
                 if best is None or score > best[0]:
                     best = score, [slot,int(direction),level]

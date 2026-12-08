@@ -3,15 +3,15 @@ import json
 from pathlib import Path
 
 import numpy as np
-from .target_generator import TargetStructure, match, split_for
+from .target_generator import TargetStructure, match, matching_distance, split_for
 
 
-def exchange_witness(lattice, target, budget):
+def exchange_witness(lattice, target, budget, *, max_dopants=3):
     """Construct a collision-free path for indistinguishable Si within both budgets."""
-    lattice.validate(target)
-    hops = lattice.graph(target.editable)
+    lattice.validate(target, max_dopants=max_dopants)
+    costs = lattice.target_distances(target.editable, target.sites)
     current = np.array(target.initial)
-    distance = match(hops, current, target.sites)[0]
+    distance = matching_distance(costs, current)
     if distance > min(budget, target.dose_limit if target.dose_limit is not None else budget):
         raise ValueError(f"Target needs at least {distance} successful unit exposures")
     route = []
@@ -22,7 +22,7 @@ def exchange_witness(lattice, target, budget):
                     continue
                 candidate = current.copy()
                 candidate[i] = dest
-                if match(hops, candidate, target.sites)[0] < distance:
+                if matching_distance(costs, candidate) < distance:
                     route.append((int(origin), int(dest)))
                     current = candidate
                     distance -= 1

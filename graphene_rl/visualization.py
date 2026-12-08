@@ -5,6 +5,15 @@ from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
 
 
+def _playback_options(duration_ms):
+    return dict(
+        frame=dict(duration=duration_ms, redraw=True),
+        transition=dict(duration=0),
+        mode="immediate",
+        fromcurrent=True,
+    )
+
+
 def render_frame(env):
     fig = Figure(figsize=(6.2, 4.5), dpi=100, layout="constrained")
     canvas = FigureCanvasAgg(fig)
@@ -315,14 +324,6 @@ def motion_figure(env,show_forces=False):
         )
     )
 
-    def play(ms):
-        return dict(
-            frame=dict(duration=ms, redraw=True),
-            transition=dict(duration=0),
-            fromcurrent=True,
-            mode="immediate",
-        )
-
     fig.frames = [
         go.Frame(
             name=str(k),
@@ -332,7 +333,10 @@ def motion_figure(env,show_forces=False):
         )
         for k in range(len(frames))
     ]
-    slider = [dict(method="animate", args=[[str(k)], play(0)], label=f"{t:g}") for k, t in enumerate(times)]
+    slider = [
+        dict(method="animate", args=[[str(k)], _playback_options(0)], label=f"{t:g}")
+        for k, t in enumerate(times)
+    ]
     pick = [
         dict(
             label=f"{'Si' if a in si else 'C'} {a}",
@@ -371,10 +375,10 @@ def motion_figure(env,show_forces=False):
                 y=0,
                 xanchor="left",
                 buttons=[
-                    dict(label=label, method="animate", args=[None, play(ms)])
+                    dict(label=label, method="animate", args=[None, _playback_options(ms)])
                     for label, ms in (("Play ½×", 150), ("Play", 75), ("Play 2×", 35))
                 ]
-                + [dict(label="Pause", method="animate", args=[[None], play(0)])],
+                + [dict(label="Pause", method="animate", args=[[None], _playback_options(0)])],
             ),
             dict(type="dropdown", x=0.98, xanchor="right", y=0, buttons=pick),
         ],
@@ -473,14 +477,6 @@ def motion_comparison_figure(guided, impact):
         zaxis=dict(range=bounds[2], title="z (Å)"),
     )
 
-    def playback(ms):
-        return dict(
-            frame=dict(duration=ms, redraw=True),
-            transition=dict(duration=0),
-            mode="immediate",
-            fromcurrent=True,
-        )
-
     view.update_layout(
         title=title(clock[0], [0, 0]),
         height=510,
@@ -493,7 +489,7 @@ def motion_comparison_figure(guided, impact):
                 len=0.85,
                 y=-0.11,
                 steps=[
-                    dict(label=f"{t:g}", method="animate", args=[[str(k)], playback(0)])
+                    dict(label=f"{t:g}", method="animate", args=[[str(k)], _playback_options(0)])
                     for k, t in enumerate(clock)
                 ],
             )
@@ -505,8 +501,8 @@ def motion_comparison_figure(guided, impact):
                 x=0.02,
                 y=-0.11,
                 buttons=[
-                    dict(label="Play", method="animate", args=[None, playback(75)]),
-                    dict(label="Pause", method="animate", args=[[None], playback(0)]),
+                    dict(label="Play", method="animate", args=[None, _playback_options(75)]),
+                    dict(label="Pause", method="animate", args=[[None], _playback_options(0)]),
                 ],
             )
         ],
@@ -879,14 +875,6 @@ def fabrication_figure(env, *, image_origin=None, show_atom_paths=False):
         for i in range(len(frames))
     ]
 
-    def playback(ms):
-        return dict(
-            frame=dict(duration=ms, redraw=True),
-            transition=dict(duration=0),
-            mode="immediate",
-            fromcurrent=True,
-        )
-
     from .provenance import MOTION_KINDS
     clocklabel = "Decision" if env.mode in ("fast","experimental_stem","putting_dune",*RATE_MODES) else "MD time (fs)"
     fig.update_layout(
@@ -920,7 +908,7 @@ def fabrication_figure(env, *, image_origin=None, show_atom_paths=False):
                 len=0.96,
                 y=0.08,
                 steps=[
-                    dict(label=f"{t:g}", method="animate", args=[[str(i)], playback(0)])
+                    dict(label=f"{t:g}", method="animate", args=[[str(i)], _playback_options(0)])
                     for i, t in enumerate(clock)
                 ],
             )
@@ -933,10 +921,10 @@ def fabrication_figure(env, *, image_origin=None, show_atom_paths=False):
                 xanchor="left",
                 y=0.19,
                 buttons=[
-                    dict(label=label, method="animate", args=[None, playback(ms)])
+                    dict(label=label, method="animate", args=[None, _playback_options(ms)])
                     for label, ms in (("½×", 140), ("Play", 70), ("2×", 35))
                 ]
-                + [dict(label="Pause", method="animate", args=[[None], playback(0)])],
+                + [dict(label="Pause", method="animate", args=[[None], _playback_options(0)])],
             )
         ],
     )

@@ -11,13 +11,13 @@ from graphene_rl.training_transitions import FABRICATION_RATES, SENSITIVE_RATES
 
 
 class GrapheneStructureEnv(gym.Env):
-    """A fixed three-slot controller with lattice-state observations for curriculum levels 1–5."""
+    """Site assembly with three legacy slots or a configurable fast-mode capacity."""
     metadata = {"render_modes": ["plotly"], "render_fps": 3}
 
     def __init__(self, mode="fast", level=1, budget=12, split="train", lattice=None,
                  rates=None, weights=None, relax_steps=4, record=False, record_forces=False, render_mode=None,
                  benchmark=None, stochastic=False, sensitive_rates=None, fixed_target=None,
-                 motion_config=None, motion_observation=True, motion_weights=None):
+                 motion_config=None, motion_observation=True, motion_weights=None, si_slots=3):
         super().__init__()
         if level not in range(1, 6) or split not in ("train", "test", "any"):
             raise ValueError("Invalid curriculum level or target split")
@@ -43,14 +43,17 @@ class GrapheneStructureEnv(gym.Env):
         self.record = record or render_mode == "plotly"
         self.record_forces, self.render_mode = record_forces, render_mode
         self.transitions.record_md = self.record
-        axes = [3, 3, 3]
+        if type(si_slots) is not int or si_slots < 1 or (mode != "fast" and si_slots != 3):
+            raise ValueError("Custom slot counts require the fast site simulator")
+        self.si_slots = si_slots
+        axes = [si_slots, 3, 3]
         if self.is_motion and self.transitions.config.extended_actions:
             if mode != "impact_motion":
                 raise ValueError("Beam direction actions require impact_motion")
             axes.append(len(self.transitions.config.directions))
         self.action_space = spaces.MultiDiscrete(axes)
-        # Site masks (current, target, editable), 3 dopant rows, 9 neighbor rows, counters.
-        size = 3*len(self.lattice.ids) + 3*3 + 9*4 + 3
+        # Site masks, one feature row per Si slot, three neighbor rows per slot, and counters.
+        size = 3*len(self.lattice.ids) + si_slots*3 + si_slots*3*4 + 3
         if self.motion_observation:
             from .motion_observations import EXTRA_SIZE
             size += EXTRA_SIZE
@@ -75,10 +78,7 @@ class GrapheneStructureEnv(gym.Env):
             target = TargetStructure.from_dict(target)
         if not isinstance(target, TargetStructure):
             raise ValueError("Use a TargetStructure or its serialized dictionary")
-        if target.dose_limit is not None or self.synthetic or self.fixed_target is not None:
-            exchange_witness(self.lattice, target, self.budget)
-        else:
-            self.lattice.validate(target)
+        self._validate_target(target)
         self.episode_context = {"seed":seed}
         self.target = target
         self.planning_cost = None
@@ -86,8 +86,7 @@ class GrapheneStructureEnv(gym.Env):
         self.editable = np.isin(self.lattice.ids, target.editable)
         self.sensitive = np.isin(self.lattice.ids, target.sensitive)
         self.dose_limit = target.dose_limit if target.dose_limit is not None else 3*self.budget
-        self.hops = self.lattice.graph(target.editable)
-        self.norm_distance = max(1, self.hops[np.isfinite(self.hops)].max())
+        self._prepare_distances(target)
         self.rates = self.configured_rates or (FABRICATION_RATES if self.synthetic else STOCHASTIC if self.level == 5 else ExchangeRates())
         if self.synthetic and self.mode != "physical" and (self.rates.exchange[0] == 0
                 or (target.sensitive and self.sensitive_rates.exchange[0] == 0)):
@@ -102,6 +101,7 @@ class GrapheneStructureEnv(gym.Env):
             self._done = True
             raise PreparationError(f"{self.mode} starting specimen rejected: {err}") from err
         self._refresh()
+        self.initial_distance = self.distance
         if self.is_motion:
             from .motion_observations import metrics
             from .motion_transitions import record_frame
@@ -137,6 +137,16 @@ class GrapheneStructureEnv(gym.Env):
         """Å/fs, in the same atom order as positions."""
         return self.motion_state["velocities"]
 
+    def _validate_target(self, target):
+        if target.dose_limit is not None or self.synthetic or self.fixed_target is not None:
+            exchange_witness(self.lattice, target, self.budget, max_dopants=self.si_slots)
+        else:
+            self.lattice.validate(target, max_dopants=self.si_slots)
+
+    def _prepare_distances(self, target):
+        self.hops = self.lattice.graph(target.editable)
+        self.norm_distance = max(1, self.hops[np.isfinite(self.hops)].max())
+
     def _refresh(self):
         n = self.transitions.count
         si = self.transitions.site_of_atom[:n]
@@ -144,10 +154,10 @@ class GrapheneStructureEnv(gym.Env):
         self.slots = np.lexsort((si, -costs))
         self.current = np.isin(self.lattice.ids, si)
         self.occupied = int(self.target_mask[si].sum())
-        self.dopant_features = np.zeros((3, 3), np.float32)
-        self.neighbor_features = np.zeros((3, 3, 4), np.float32)
-        self.legal = np.zeros((3, 3), bool)
-        self.gains = np.full((3, 3), -2, dtype=int)
+        self.dopant_features = np.zeros((self.si_slots, 3), np.float32)
+        self.neighbor_features = np.zeros((self.si_slots, 3, 4), np.float32)
+        self.legal = np.zeros((self.si_slots, 3), bool)
+        self.gains = np.full((self.si_slots, 3), -2, dtype=int)
         for slot, atom in enumerate(self.slots):
             site = si[atom]
             self.dopant_features[slot] = (1, costs[atom]/self.norm_distance, self.target_mask[site])
@@ -174,7 +184,7 @@ class GrapheneStructureEnv(gym.Env):
 
     def _info(self, event):
         return dict(mode=self.mode, transition_model=LABELS[self.mode], level=self.level, event=event,
-                    success=bool(self.success), distance=self.distance, occupied=self.occupied,
+                    success=bool(self.success), initial_distance=self.initial_distance, distance=self.distance, occupied=self.occupied,
                     exposure=self.exposure, damage=self.damage, invalid_count=self.invalid_count,
                     remaining_dose=self.dose_limit-self.exposure, dose_limit=self.dose_limit,
                     exchange_law=("restraint-driven MD" if self.mode=="guided_motion" else "momentum-driven MD" if self.mode=="impact_motion" else "scattering" if self.mode == "physical" else "synthetic" if self.synthetic else "legacy"),
