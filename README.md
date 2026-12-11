@@ -79,4 +79,4 @@ The first cell configures the graphene sheet, silicon sites, beam, molecular dyn
 
 ## License
 
-The project uses the MIT License for its original code. Third-party materials retain their own terms. [MIT License](LICENSE) · [Third-party notices](licenses/NOTICES.txt)
+The project uses the MIT License for its original code. The two bundled LAMMPS parameter tables and the rate formulas adapted from Putting Dune retain their upstream terms. The source files and accompanying licenses are listed in the third-party notices. [MIT License](LICENSE) · [Third-party notices](licenses/NOTICES.txt)

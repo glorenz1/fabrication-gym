@@ -1,15 +1,27 @@
-The C/Si Tersoff parameter tables in fabrication_gym/data are from the LAMMPS
-stable_22Jul2025 distribution. Original contributor and literature citations
-are in the table headers. Upstream source:
-https://github.com/lammps/lammps/tree/stable_22Jul2025/potentials
-The accompanying LAMMPS license is reproduced in LAMMPS-LICENSE.txt.
+The root LICENSE contains the MIT License for original fabrication-gym code.
 
-The Putting Dune rate formulas are NumPy adapters for the single-Si priors of
-Putting Dune (Copyright 2024 The Putting Dune Authors, Apache License 2.0), upstream revision
-5f07f70a84971ad8eb391dfdabd2290bb65fd210. The adapter supplies simulator
-coordinates and neighbor ordering and supports an optional external worker.
-https://github.com/google/putting-dune/tree/5f07f70a84971ad8eb391dfdabd2290bb65fd210
-The upstream Apache license is reproduced in Putting-Dune-LICENSE.txt.
+LAMMPS parameter tables
+-----------------------
+The following files are verbatim copies from the stable_22Jul2025 release.
+Their headers preserve the contributor credits and scientific citations.
 
-The repository's root LICENSE contains the MIT License for the original
-fabrication-gym code. The third-party materials above retain their own terms.
+fabrication_gym/data/SiC.tersoff
+https://github.com/lammps/lammps/blob/stable_22Jul2025/potentials/SiC.tersoff
+
+fabrication_gym/data/SiC_Erhart-Albe.tersoff
+https://github.com/lammps/lammps/blob/stable_22Jul2025/potentials/SiC_Erhart-Albe.tersoff
+
+LAMMPS identifies GPL version 2 as its distribution license. Neither table
+header specifies a separate license. The upstream license is included as
+LAMMPS-LICENSE.txt.
+https://github.com/lammps/lammps/blob/stable_22Jul2025/README
+
+Putting Dune rate formulas
+--------------------------
+Copyright 2024 The Putting Dune Authors. Licensed under Apache License 2.0.
+In fabrication_gym/simulation/putting_dune_adapter.py, map_rates adapts the
+upstream single-silicon rate models for batched NumPy evaluation in simulator
+coordinates. The Gaussian mixture uses parameters from the upstream test.
+The upstream license is included as Putting-Dune-LICENSE.txt.
+https://github.com/google/putting-dune/blob/5f07f70a84971ad8eb391dfdabd2290bb65fd210/putting_dune/graphene.py
+https://github.com/google/putting-dune/blob/5f07f70a84971ad8eb391dfdabd2290bb65fd210/putting_dune/graphene_test.py
