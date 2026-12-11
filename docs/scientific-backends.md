@@ -2,7 +2,18 @@
 
 The optional experiments below retain their published layouts, assumptions and interfaces. For the custom synthetic challenge, open the structure showcase. [Structure showcase notebook](../notebooks/structure_showcase.ipynb)
 
-Install the atomistic stack with `python -m pip install ".[physics]"`. To run the beam experiment and atomistic environment guide in Jupyter, install `python -m pip install ".[physics,notebook]"`. [Hackathon beam experiment](../notebooks/hackathon.ipynb) · [Atomistic environment guide](../notebooks/graphene_environment_guide.ipynb)
+## Atomistic notebooks
+
+From the repository root in a Python 3.11 virtual environment, install the research dependencies and open the CPU beam experiment.
+
+```sh
+python -m pip install ".[physics,notebook]"
+python -m jupyter lab notebooks/hackathon.ipynb
+```
+
+Configure the sheet, silicon sites, beam, molecular dynamics and trial count in the first cell. Select a carbon atom, set the beam offset in Å and the dwell in seconds, and send the action through Gymnasium. The notebook scans across a Si–C pair, maps exchange and damage, sweeps beam settings and displays sampled recoil energies, momenta and a 3D trajectory. Its probabilities are estimates from repeated impact simulations. [Beam experiment](../notebooks/hackathon.ipynb)
+
+For a worked dimer episode, open the atomistic environment guide. It connects individual beam actions to modeled rates, atomic relaxation and the resulting trajectory. For headless research scripts, install `python -m pip install ".[physics]"`. [Atomistic environment guide](../notebooks/graphene_environment_guide.ipynb)
 
 ## Run a historical episode
 

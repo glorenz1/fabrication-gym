@@ -5,3 +5,4 @@ build/
 runs/
 .venv/
 .ipynb_checkpoints/
+dimer_replay.html

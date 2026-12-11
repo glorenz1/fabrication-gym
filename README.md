@@ -4,9 +4,9 @@
 
 You choose the sheet size, silicon pattern, learning algorithm and training budget. A single structure can be your entire project. Share what your agent built, where it struggled and the resources it used. The showcase leaves complexity, creativity and scientific usefulness to human judgment.
 
-## Design, train, and submit a structure
+## Start with the fabrication showcase
 
-From the repository root, create a Python 3.11 environment and open the interactive structure designer.
+Open the structure showcase to draw a target and train an agent in the fast synthetic environment. Run these commands from the repository root.
 
 ```sh
 python3.11 -m venv .venv
@@ -34,7 +34,7 @@ with FabricationEnv(design, settings) as env:
     obs, reward, terminated, truncated, info = env.step(action)
 ```
 
-After importing `fabrication_gym`, Gymnasium also accepts `gym.make("fabrication_gym/Fabrication-v0", design=design, settings=settings)`. The site graph, transition laws, controllers, evaluation, visualization and atomistic physics now live under one package. The default environment runs with NumPy, SciPy, ASE and Gymnasium. Add `ppo` for the optional masked PPO starter or `physics` for the atomistic stack. [Package layout and migration guide](docs/package-migration.md) · [Policy interface and training recipes](docs/custom-agents.md)
+After importing `fabrication_gym`, Gymnasium also accepts `gym.make("fabrication_gym/Fabrication-v0", design=design, settings=settings)`. The default environment runs with NumPy, SciPy, ASE and Gymnasium. [Policy interface and training recipes](docs/custom-agents.md) · [Package layout](docs/package-migration.md)
 
 ## What the structure showcase measures
 
@@ -53,29 +53,13 @@ Each example starts with editable target sites and budgets. Run the cells in ord
 | [Two silicon islands](examples/islands.ipynb) | Build two disconnected pairs under the stochastic exchange scenario. |
 | [UTK lettering](examples/utk.ipynb) | Compare learned exposure and masked PPO on the same 12 starts for a 50-Si drawing. |
 
-From a Python 3.11 environment at the repository root, the following runs the trimer. The hexagon and islands use the same dependencies. For UTK, install `python -m pip install ".[notebook,ppo]"`.
-
-```sh
-python -m pip install ".[notebook]"
-python -m jupyter lab examples/trimer.ipynb
-```
+Open any example in the same JupyterLab session as the showcase. For UTK, install `python -m pip install ".[notebook,ppo]"` to run the PPO comparison.
 
 The four examples display results and playable animations inline. Checkpoints and reports use a temporary directory that is cleaned up when the kernel closes. To keep a particular file, copy it from the notebook's `out` directory while the kernel is open. [Release checks](docs/release-readiness.md)
 
-Historical benchmarks, atomistic simulations and research notebooks have a separate guide. [Scientific backends](docs/scientific-backends.md)
+## Optional research workflows
 
-## Explore the atomistic beam experiment
-
-From the repository root, use Python 3.11 and install the physics and notebook dependencies. The impact model runs on a CPU.
-
-```sh
-python3.11 -m venv .venv
-. .venv/bin/activate
-python -m pip install ".[physics,notebook]"
-python -m jupyter lab notebooks/hackathon.ipynb
-```
-
-The first cell configures the graphene sheet, silicon sites, beam, molecular dynamics, and number of trials. Select a carbon atom, set the beam offset in Å and the dwell in seconds, and send the command through Gymnasium. The same action dictionary can come from your policy. Run the remaining cells for a Si–C alignment scan, two-dimensional exchange and damage maps, energy/current/width/dwell sweeps, recoil energies and momenta, and a 3D trajectory. The probabilities are estimates from repeated impact simulations. [Beam experiment notebook](notebooks/hackathon.ipynb)
+To study how a simulated electron impact moves individual atoms, open the beam experiment in `notebooks/hackathon.ipynb`. The research guide covers its physics dependencies, continuous beam control, molecular dynamics and historical benchmarks. [Research setup and notebooks](docs/scientific-backends.md#atomistic-notebooks)
 
 ## License
 
