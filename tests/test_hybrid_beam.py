@@ -5,13 +5,13 @@ import gymnasium as gym
 from gymnasium.utils.env_checker import check_env
 import numpy as np
 import pytest
-from graphene_rl import AtomicFabricationEnv, CompactBeamActions, FabricationConfig, RelativeBeam
-from graphene_rl.hackathon import HYBRID_PROFILES,PHYSICS_PROFILES,make_hackathon_env
-from graphene_rl import literature_backend as rate, hybrid_products as product
-from graphene_rl.recoil_library import recording,search
-from graphene_rl.atomic_motion import AtomicMotion
-from graphene_rl.structural_analysis import analyze
-from graphene_rl.literature_rates import site_hazards
+from fabrication_gym.environments.research import AtomicFabricationEnv, CompactBeamActions, FabricationConfig, RelativeBeam
+from fabrication_gym.environments.tasks import HYBRID_PROFILES,PHYSICS_PROFILES,make_hackathon_env
+from fabrication_gym.simulation import literature_backend as rate, hybrid_products as product
+from fabrication_gym.evaluation.recoil_library import recording,search
+from fabrication_gym.physics.atomic_motion import AtomicMotion
+from fabrication_gym.evaluation.structural_analysis import analyze
+from fabrication_gym.physics.literature_rates import site_hazards
 
 
 def action(info):return int(np.flatnonzero(info['structural_action_mask'])[2])

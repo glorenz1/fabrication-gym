@@ -2,13 +2,13 @@ from dataclasses import replace
 import numpy as np
 import pytest
 from gymnasium.utils.env_checker import check_env
-from graphene_rl import AtomicFabricationEnv, FabricationConfig, CompactBeamActions
-from graphene_rl.hackathon import PHYSICS_PROFILES, make_hackathon_env
-from graphene_rl import literature_backend as backend
-from graphene_rl import literature_rates as lr
-from graphene_rl.beam_model import max_recoil_eV, ELEMENTARY_CHARGE_C
-from graphene_rl.probe import ScanningProbe
-from graphene_rl.physical_exposure import irradiate
+from fabrication_gym.environments.research import AtomicFabricationEnv, FabricationConfig, CompactBeamActions
+from fabrication_gym.environments.tasks import PHYSICS_PROFILES, make_hackathon_env
+from fabrication_gym.simulation import literature_backend as backend
+from fabrication_gym.physics import literature_rates as lr
+from fabrication_gym.physics.beam_model import max_recoil_eV, ELEMENTARY_CHARGE_C
+from fabrication_gym.physics.probe import ScanningProbe
+from fabrication_gym.physics.physical_exposure import irradiate
 
 
 @pytest.mark.parametrize("energy",[50,55,60,65])
@@ -51,7 +51,7 @@ def test_gym_and_actions(task):
         check_env(env,skip_render_check=True)
         _,info=env.reset(seed=42)
         if task==PHYSICS_PROFILES[2]:
-            from graphene_rl.benchmarks import controller
+            from fabrication_gym.evaluation.benchmarks import controller
             for kind in ('random','heuristic'):
                 a=controller(env.unwrapped,np.random.default_rng(52),kind)
                 assert env.action_space.contains(a) and info['model_anchor_mask'][a['atom_id']]
@@ -129,7 +129,7 @@ def test_event_driven_exposure_and_zero_clocks():
 
 
 def test_competing_wait_survival_and_no_current():
-    from graphene_rl.collision_response import next_hit
+    from fabrication_gym.simulation.collision_response import next_hit
     rates=np.array([.4,.06]);rng=np.random.default_rng(845)
     samples=[next_hit(rates,1.6,rng) for _ in range(24000)]
     observed=np.array([sum(i==j for _,i in samples)/len(samples) for j in (0,1,None)])
@@ -157,9 +157,9 @@ def test_release_domain_and_zero_current_dose():
 
 
 def test_real_physical_sampler_energy_and_momentum_closure():
-    from graphene_md.units import FS
-    from graphene_rl.probe import ElasticCollisions
-    from graphene_rl.beam_model import LIGHT_SPEED_A_FS, U_REST_EV
+    from fabrication_gym.physics.units import FS
+    from fabrication_gym.physics.probe import ElasticCollisions
+    from fabrication_gym.physics.beam_model import LIGHT_SPEED_A_FS, U_REST_EV
     mass=np.array([12.011]);v=np.array([[.007,-.012,.018]])
     s=ElasticCollisions(60,[0,0,1],mass,np.array([6]),v)
     dv=s.impulse(0,.90,1.23)

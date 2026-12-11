@@ -3,12 +3,12 @@ import pytest
 from gymnasium.error import ResetNeeded
 from gymnasium.utils.env_checker import check_env
 
-from graphene_md.geometry import Configuration
-from graphene_md.simulation import FS, Simulation
-from graphene_md.potentials import Tersoff
-from graphene_rl import Fabrication3DEnv
-from graphene_rl.beam_model import BeamModel
-from graphene_rl.trajectory import write_extxyz
+from fabrication_gym.physics.geometry import Configuration
+from fabrication_gym.physics.dynamics import FS, Simulation
+from fabrication_gym.physics.potentials import Tersoff
+from fabrication_gym.environments.fabrication_3d import Fabrication3DEnv
+from fabrication_gym.physics.beam_model import BeamModel
+from fabrication_gym.visualization.trajectory import write_extxyz
 
 
 def test_rotation_preserves_recoil_energy_and_beam_parallel_impulse():

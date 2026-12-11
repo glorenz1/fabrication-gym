@@ -2,11 +2,11 @@ import numpy as np
 import pytest
 from scipy.integrate import quad
 
-from graphene_md.geometry import Configuration
-from graphene_rl.fabrication_3d import Fabrication3DEnv
-from graphene_rl.probe import ElasticCollisions, ScanningProbe
-from graphene_rl.thermal import ThermalPath
-from graphene_rl.beam_model import ELECTRON_REST_EV, LIGHT_SPEED_A_FS, U_REST_EV
+from fabrication_gym.physics.geometry import Configuration
+from fabrication_gym.environments.fabrication_3d import Fabrication3DEnv
+from fabrication_gym.physics.probe import ElasticCollisions, ScanningProbe
+from fabrication_gym.physics.thermal import ThermalPath
+from fabrication_gym.physics.beam_model import ELECTRON_REST_EV, LIGHT_SPEED_A_FS, U_REST_EV
 
 
 def test_probe_footprint_tilt_depth_and_periodic_images():

@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from graphene_rl.visualization import _action_paths
+from fabrication_gym.visualization.rendering import _action_paths
 
 
 def frame(action, cmd=None, sites=(0, 1, 2), phase="Guided tilted MD", time_fs=0.0):

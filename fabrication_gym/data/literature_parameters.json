@@ -1,0 +1,214 @@
+{
+  "model": "literature_beam_v1",
+  "parameters": {
+    "electron_energies": {
+      "value": [
+        55,
+        60
+      ],
+      "unit": "keV",
+      "source": "https://doi.org/10.1021/acs.nanolett.8b02406",
+      "location": "Methods and Fig. 5a,b",
+      "reported_uncertainty": null,
+      "domain": "Single substitutional Si in monolayer graphene; nearest-neighbor C",
+      "assumption": null
+    },
+    "figure_range": {
+      "value": [
+        50,
+        65
+      ],
+      "unit": "keV",
+      "source": "https://doi.org/10.1021/acs.nanolett.8b02406",
+      "location": "Fig. 5c horizontal axis",
+      "reported_uncertainty": null,
+      "domain": "Single substitutional Si in monolayer graphene; nearest-neighbor C",
+      "assumption": null
+    },
+    "current": {
+      "value": 35,
+      "unit": "pA",
+      "source": "https://doi.org/10.1021/acs.nanolett.8b02406",
+      "location": "Methods",
+      "reported_uncertainty": 10,
+      "domain": "Single substitutional Si in monolayer graphene; nearest-neighbor C",
+      "assumption": null
+    },
+    "spot_diameter": {
+      "value": 1.1,
+      "unit": "Å",
+      "source": "https://doi.org/10.1021/acs.nanolett.8b02406",
+      "location": "Methods",
+      "reported_uncertainty": null,
+      "domain": "Single substitutional Si in monolayer graphene; nearest-neighbor C",
+      "assumption": "Approximate diameter; width convention unspecified"
+    },
+    "target_fraction": {
+      "value": 0.26,
+      "unit": "1",
+      "source": "https://doi.org/10.1021/acs.nanolett.8b02406",
+      "location": "paragraph following Fig. 5",
+      "reported_uncertainty": null,
+      "domain": "Single substitutional Si in monolayer graphene; nearest-neighbor C",
+      "assumption": "Integrated fraction over one carbon target area"
+    },
+    "temperature": {
+      "value": 300,
+      "unit": "K",
+      "source": "https://doi.org/10.1021/acs.nanolett.8b02406",
+      "location": "phonon calculation",
+      "reported_uncertainty": null,
+      "domain": "Single substitutional Si in monolayer graphene; nearest-neighbor C",
+      "assumption": null
+    },
+    "local_variance": {
+      "value": 320000,
+      "unit": "m²/s²",
+      "source": "https://doi.org/10.1021/acs.nanolett.8b02406",
+      "location": "phonon analysis and SI Fig. S4",
+      "reported_uncertainty": null,
+      "domain": "Single substitutional Si in monolayer graphene; nearest-neighbor C",
+      "assumption": "Approximate 300 K first-neighbor variance; isotope-12 calculation convention"
+    },
+    "fit_thresholds": {
+      "value": [
+        13.04,
+        14.44
+      ],
+      "unit": "eV",
+      "source": "https://doi.org/10.1021/acs.nanolett.8b02406",
+      "location": "Eq. 1 and fitted thresholds; exchange then knock-on",
+      "reported_uncertainty": null,
+      "domain": "Single substitutional Si in monolayer graphene; nearest-neighbor C",
+      "assumption": null
+    },
+    "dft_thresholds": {
+      "value": [
+        14.8,
+        16.9
+      ],
+      "unit": "eV",
+      "source": "https://doi.org/10.1021/acs.nanolett.8b02406",
+      "location": "DFT/MD comparison with ref. 11",
+      "reported_uncertainty": null,
+      "domain": "Single substitutional Si in monolayer graphene; nearest-neighbor C",
+      "assumption": null
+    },
+    "migration_barrier": {
+      "value": 4,
+      "unit": "eV",
+      "source": "https://doi.org/10.1021/acs.nanolett.8b02406",
+      "location": "Fig. 3b; approximate NEB energy barrier",
+      "reported_uncertainty": null,
+      "domain": "Single substitutional Si in monolayer graphene; nearest-neighbor C",
+      "assumption": null
+    },
+    "histogram_60": {
+      "value": 164,
+      "unit": "events",
+      "source": "https://doi.org/10.1021/acs.nanolett.8b02406",
+      "location": "Fig. 5b; 136 events at or below 20 s",
+      "reported_uncertainty": null,
+      "domain": "Single substitutional Si in monolayer graphene; nearest-neighbor C",
+      "assumption": null
+    },
+    "time_60": {
+      "value": 15.1,
+      "unit": "s",
+      "source": "https://doi.org/10.1021/acs.nanolett.8b02406",
+      "location": "geometric mean, omits 4.2 s imaging",
+      "reported_uncertainty": null,
+      "domain": "Single substitutional Si in monolayer graphene; nearest-neighbor C",
+      "assumption": null
+    },
+    "target_dose_60": {
+      "value": 890000000.0,
+      "unit": "electrons/event",
+      "source": "https://doi.org/10.1021/acs.nanolett.8b02406",
+      "location": "60 keV equivalent dose",
+      "reported_uncertainty": 90000000.0,
+      "domain": "Single substitutional Si in monolayer graphene; nearest-neighbor C",
+      "assumption": null
+    },
+    "rate_55": {
+      "value": 0.73,
+      "unit": "jumps/min",
+      "source": "https://doi.org/10.1021/acs.nanolett.8b02406",
+      "location": "102 jumps, feedback acquisition",
+      "reported_uncertainty": 0.16,
+      "domain": "Single substitutional Si in monolayer graphene; nearest-neighbor C",
+      "assumption": null
+    },
+    "damage_rate_55": {
+      "value": 0.004,
+      "unit": "knock-ons/min",
+      "source": "https://doi.org/10.1021/acs.nanolett.8b02406",
+      "location": "one observed damage event",
+      "reported_uncertainty": 0.0007,
+      "domain": "Single substitutional Si in monolayer graphene; nearest-neighbor C",
+      "assumption": null
+    },
+    "dose_55": {
+      "value": 8800000000.0,
+      "unit": "electrons/event",
+      "source": "https://doi.org/10.1021/acs.nanolett.8b02406",
+      "location": "reported average irradiation dose",
+      "reported_uncertainty": 1000000000.0,
+      "domain": "Single substitutional Si in monolayer graphene; nearest-neighbor C",
+      "assumption": null
+    },
+    "damage_dose_55": {
+      "value": 890000000000.0,
+      "unit": "electrons/event",
+      "source": "https://doi.org/10.1021/acs.nanolett.8b02406",
+      "location": "apparent dose with one event",
+      "reported_uncertainty": 150000000000.0,
+      "domain": "Single substitutional Si in monolayer graphene; nearest-neighbor C",
+      "assumption": null
+    },
+    "mass": {
+      "value": 12,
+      "unit": "u",
+      "source": "https://doi.org/10.1038/ncomms13040",
+      "location": "isotope and kinematic model",
+      "reported_uncertainty": null,
+      "domain": "Single substitutional Si in monolayer graphene; nearest-neighbor C",
+      "assumption": "pure isotope approximation; simulated endpoint masses retain existing natural elemental values"
+    },
+    "site_area": {
+      "value": 2.6193804362864133,
+      "unit": "Å²",
+      "source": "fabrication_gym/physics/beam_model.py",
+      "location": "GRAPHENE_AREA_PER_ATOM_A2",
+      "reported_uncertainty": null,
+      "domain": "Single substitutional Si in monolayer graphene; nearest-neighbor C",
+      "assumption": "Area per projected site of ideal 1.42 Å honeycomb"
+    },
+    "model_clock": {
+      "value": [
+        1,
+        5,
+        10
+      ],
+      "unit": "s",
+      "source": "fabrication_gym/environments/research_config.py",
+      "location": "compact actions",
+      "reported_uncertainty": null,
+      "domain": "Single substitutional Si in monolayer graphene; nearest-neighbor C",
+      "assumption": "Design choices spanning fractions of the 15.1 s experimental timescale"
+    },
+    "exclusive_channels": {
+      "value": "exchange if exchange threshold exceeded but below knock-on; knock-on otherwise above knock-on threshold",
+      "unit": "rule",
+      "source": "https://doi.org/10.1021/acs.nanolett.8b02406",
+      "location": "Fig. 5c two separate exceedance fits",
+      "reported_uncertainty": null,
+      "domain": "Single substitutional Si in monolayer graphene; nearest-neighbor C",
+      "assumption": "Exclusive-window priority is an additional modeling choice; angular branching unresolved"
+    }
+  },
+  "supporting_information": "https://doi.org/10.1021/acs.nanolett.8b02406.s001",
+  "kinematics": "https://doi.org/10.1103/PhysRevLett.108.196102",
+  "scattering": "https://doi.org/10.1103/PhysRev.74.1759",
+  "vibration": "https://doi.org/10.1038/ncomms13040"
+}

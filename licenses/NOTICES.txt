@@ -1,4 +1,4 @@
-The C/Si Tersoff parameter tables in graphene_md/data are from the LAMMPS
+The C/Si Tersoff parameter tables in fabrication_gym/data are from the LAMMPS
 stable_22Jul2025 distribution. Original contributor and literature citations
 are in the table headers. Upstream source:
 https://github.com/lammps/lammps/tree/stable_22Jul2025/potentials

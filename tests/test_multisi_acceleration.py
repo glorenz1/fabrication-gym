@@ -5,11 +5,12 @@ import numpy as np
 import pytest
 from gymnasium.utils.env_checker import check_env
 
-from graphene_md.compact_tersoff import checked
-from graphene_rl import CompactBeamActions, FabricationConfig, RelativeBeam
-from graphene_rl import background_damage as bg, literature_backend as beam
-from graphene_rl.hackathon import FABRICATION_PROFILES, make_hackathon_env, choose_action, task_case, variant_count
-from graphene_rl.research_config import Specimen
+from fabrication_gym.physics.compact_tersoff import checked
+from fabrication_gym.environments.research import CompactBeamActions, FabricationConfig, RelativeBeam
+from fabrication_gym.physics import background_damage as bg
+from fabrication_gym.simulation import literature_backend as beam
+from fabrication_gym.environments.tasks import FABRICATION_PROFILES, make_hackathon_env, choose_action, task_case, variant_count
+from fabrication_gym.environments.research_config import Specimen
 
 
 @pytest.mark.parametrize("task",FABRICATION_PROFILES)
@@ -109,9 +110,9 @@ def test_separate_domains_and_relative_control():
 
 
 def test_three_si_domain_exit_and_exposure(monkeypatch):
-    from graphene_rl import AtomicFabricationEnv,FabricationGoal
+    from fabrication_gym.environments.research import AtomicFabricationEnv, FabricationGoal
     # In this 96-site periodic cell all allowed triples have no in-domain onward edge.
-    from graphene_rl.target_generator import Lattice
+    from fabrication_gym.environments.lattice import Lattice
     l=Lattice(6,4)
     sites=next(s for s in combinations(range(96),3) if all(l.hops[a,b]>=8 and
         np.linalg.norm(l.delta(l.positions[a]-l.positions[b])[:2])>=8 for a,b in combinations(s,2)))

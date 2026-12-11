@@ -4,17 +4,17 @@ from importlib.resources import files
 import numpy as np
 import pytest
 
-from graphene_rl import CompactBeamActions, make_hackathon_env
-from graphene_rl.challenge import FAMILIES, competition_score, evaluate_policy, layout_signature, make_challenge_env
-from graphene_rl.compact_tasks import layouts
-from graphene_rl.retention import measure
-from graphene_rl.target_generator import Lattice
+from fabrication_gym.environments.research import CompactBeamActions, make_hackathon_env
+from fabrication_gym.evaluation.challenge import FAMILIES, competition_score, evaluate_policy, layout_signature, make_challenge_env
+from fabrication_gym.environments.compact_tasks import layouts
+from fabrication_gym.evaluation.retention import measure
+from fabrication_gym.environments.lattice import Lattice
 
 
 def test_split_fingerprints_and_witnesses():
     old={layout_signature(Lattice(r["nx"],r["ny"]),r["initial"],r["target"],r["protected"])
          for splits in layouts().values() for rows in splits.values() for r in rows}
-    families=json.loads(files("graphene_rl").joinpath("challenge_layouts_v1.json").read_text())["families"]
+    families=json.loads(files("fabrication_gym.data").joinpath("challenge_layouts_v1.json").read_text())["families"]
     for family in FAMILIES:
         splits=families[family]
         assert [len(splits[s]) for s in ("train","validation","held_out")]==[6,3,6]
@@ -73,7 +73,7 @@ def test_drift_and_compact_bond_measurement():
 
 def test_rejected_receipt_and_exposure():
     from dataclasses import replace
-    from graphene_rl.hackathon import choose_action
+    from fabrication_gym.environments.tasks import choose_action
     with make_hackathon_env("compact_si_trimer_v1",split="held_out",variant=0,interaction_scenario="favorable") as env:
         b=env.unwrapped;b.config=replace(b.config,rejection_diagnostics=True)
         # Replay a fixed documented failure without accessing a research archive.
@@ -96,7 +96,7 @@ def test_rejected_receipt_and_exposure():
 
 
 def test_damage_fraction_uses_reduced_structure(monkeypatch):
-    from graphene_rl import literature_backend
+    from fabrication_gym.simulation import literature_backend
     # Select the positive damage channel with the largest rate at this actual focus.
     def damage(rates,remaining,rng):
         return min(.125,remaining),int(np.argmax(np.asarray(rates).reshape(-1,2)[:,1]))*2+1

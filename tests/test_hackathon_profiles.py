@@ -3,10 +3,10 @@ import json
 import numpy as np
 import pytest
 from gymnasium.utils.env_checker import check_env
-from graphene_rl import AtomicFabricationEnv, CompactBeamActions, FabricationConfig, FabricationGoal
-from graphene_rl.atomic_motion import MotionConfig
-from graphene_rl.training_transitions import ExchangeRates
-from graphene_rl.hackathon import PROFILES, make_hackathon_env, task_case, choose_action
+from fabrication_gym.environments.research import AtomicFabricationEnv, CompactBeamActions, FabricationConfig, FabricationGoal
+from fabrication_gym.physics.atomic_motion import MotionConfig
+from fabrication_gym.simulation.training_transitions import ExchangeRates
+from fabrication_gym.environments.tasks import PROFILES, make_hackathon_env, task_case, choose_action
 
 
 @pytest.mark.parametrize("task", PROFILES)
@@ -74,7 +74,7 @@ def test_invalid_action_and_damage_have_no_completion_credit():
 
 def test_rejected_prior_and_missing_optional_provider(monkeypatch):
     env = CompactBeamActions(AtomicFabricationEnv(FabricationConfig.putting_dune(reward_profile="hackathon_v1")))
-    import graphene_rl.putting_dune_backend as prior
+    import fabrication_gym.simulation.putting_dune_backend as prior
     def unavailable(*args):
         raise RuntimeError("optional upstream runtime missing")
     monkeypatch.setattr(prior, "upstream_rates", unavailable)
@@ -89,7 +89,7 @@ def test_rejected_prior_and_missing_optional_provider(monkeypatch):
 
 
 def test_rejected_product_cannot_collect_target_bonus(monkeypatch):
-    import graphene_rl.putting_dune_backend as prior
+    import fabrication_gym.simulation.putting_dune_backend as prior
     env = make_hackathon_env(PROFILES[0], record=True)
     obs, info = env.reset(seed=32)
     old = env.unwrapped.md["positions"].copy()
@@ -180,7 +180,7 @@ def test_guided_preset_and_archived_reward_are_independent():
 
 
 def test_damage_evidence_requires_persistence_and_distinguishes_registration():
-    from graphene_rl.structural_analysis import ActionIntegrity
+    from fabrication_gym.evaluation.structural_analysis import ActionIntegrity
     env = AtomicFabricationEnv(FabricationConfig(mode="fast"))
     env.reset(seed=13)
     initial = env.structure
@@ -224,7 +224,7 @@ def test_mixed_vector_prior_outcome_and_receipt(first_legal):
 
 
 def test_damage_provider_abstains_outside_synthetic_domain():
-    from graphene_rl.training_transitions import DamageQuery, SyntheticDamageTable, FABRICATION_RATES
+    from fabrication_gym.simulation.training_transitions import DamageQuery, SyntheticDamageTable, FABRICATION_RATES
     provider = SyntheticDamageTable(FABRICATION_RATES)
     query = DamageQuery("synthetic", 1, 2, "synthetic_unit", 4, 3)
     estimate = provider.estimate(query)

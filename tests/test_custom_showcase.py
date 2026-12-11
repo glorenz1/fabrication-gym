@@ -6,12 +6,12 @@ from gymnasium.utils.env_checker import check_env
 import numpy as np
 import pytest
 
-from graphene_rl import CustomFabricationEnv, StructureDesign, RunSettings
-from graphene_rl.design import episode_target
-from graphene_rl.participants import BASELINES, ExposureAgent, baseline
-from graphene_rl.showcase import Declaration, evaluate, export_showcase
-from graphene_rl.showcase_html import report_html
-from graphene_rl.target_generator import Lattice, match
+from fabrication_gym import FabricationEnv, StructureDesign, RunSettings
+from fabrication_gym.environments.design import episode_target
+from fabrication_gym.agents.participants import BASELINES, ExposureAgent, baseline
+from fabrication_gym.evaluation.showcase import Declaration, evaluate, export_showcase
+from fabrication_gym.visualization.showcase_html import report_html
+from fabrication_gym.environments.lattice import Lattice, match
 
 POINT = StructureDesign("Point", 2, 2, (3,))
 RING = StructureDesign("Hexagon", 5, 4, (22, 23, 37, 38, 39, 40), (2, 3), (16, 21))
@@ -21,7 +21,7 @@ ISLANDS = StructureDesign("Two islands", 3, 2, (0, 1, 10, 11), (6,), (7,))
 @pytest.mark.parametrize("design", (POINT, ISLANDS, RING))
 def test_independent_custom_designs_and_checkpoint(design, tmp_path):
     settings = RunSettings(displacement=3)
-    with gym.make("graphene_rl/CustomFabrication-v0", design=design, settings=settings) as env:
+    with gym.make("fabrication_gym/Fabrication-v0", design=design, settings=settings) as env:
         check_env(env.unwrapped, skip_render_check=True)
         initial = []
         for seed in (4, 5, 6, 4):
@@ -67,7 +67,7 @@ def test_independent_custom_designs_and_checkpoint(design, tmp_path):
 def test_manual_starts_graph_limits_and_declaration(tmp_path):
     manual = replace(POINT, initial=(0,))
     settings = RunSettings(displacement=1)
-    with CustomFabricationEnv(manual, settings, manual=True) as env:
+    with FabricationEnv(manual, settings, manual=True) as env:
         for seed in (1, 2):
             obs, _ = env.reset(seed=seed)
             assert tuple(np.flatnonzero(obs["si_at_site"])) == manual.initial
@@ -147,7 +147,7 @@ def test_invalid_episodes_and_protected_attempts():
 
 
 def test_designer_roundtrip_and_procedural_training(tmp_path):
-    from graphene_rl.environment_editor import StructureDesigner
+    from fabrication_gym.visualization.environment_editor import StructureDesigner
     editor = StructureDesigner(POINT, RunSettings(displacement=1))
     # VBox uses the constructor snapshot when it first displays a child widget.
     assert len(editor.figure.get_state()["_widget_data"][1]["customdata"]) == 16
@@ -169,7 +169,7 @@ def test_designer_roundtrip_and_procedural_training(tmp_path):
     assert editor.structure() == design
     alternatives = [design, replace(design, target=(7, 8, 9), initial=None)]
     for source in (alternatives, lambda rng: alternatives[rng.integers(2)]):
-        with CustomFabricationEnv(design, targets=source, si_slots=3) as env:
+        with FabricationEnv(design, targets=source, si_slots=3) as env:
             seen = {tuple(np.flatnonzero(env.reset(seed=i)[0]["target_si"])) for i in range(12)}
             assert seen == {d.target for d in alternatives}
             ExposureAgent.train(env, steps=8)
@@ -177,8 +177,8 @@ def test_designer_roundtrip_and_procedural_training(tmp_path):
 
 def test_optional_ppo_roundtrip(tmp_path):
     MaskablePPO = pytest.importorskip("sb3_contrib").MaskablePPO
-    from graphene_rl.participants import train_ppo, ppo_policy
-    with CustomFabricationEnv(ISLANDS) as env:
+    from fabrication_gym.agents.participants import train_ppo, ppo_policy
+    with FabricationEnv(ISLANDS) as env:
         model = train_ppo(env, steps=16, n_steps=16, batch_size=8, n_epochs=1, policy_kwargs={"net_arch":[8]})
         model.save(tmp_path/"policy.zip")
         obs, _ = env.reset(seed=4)
@@ -189,7 +189,7 @@ def test_optional_ppo_roundtrip(tmp_path):
 def test_near_capacity_pattern_and_padded_evaluation():
     # A single mobile carbon vacancy in the Si occupancy of an otherwise full sheet.
     dense = StructureDesign("One carbon", 3, 2, tuple(range(23)))
-    with CustomFabricationEnv(dense, RunSettings(displacement=2), si_slots=24) as env:
+    with FabricationEnv(dense, RunSettings(displacement=2), si_slots=24) as env:
         with pytest.raises(gym.error.ResetNeeded):
             env.step(0)
         obs, info = env.reset(seed=34)

@@ -6,15 +6,15 @@ from gymnasium.utils.env_checker import check_env
 import numpy as np
 import pytest
 
-from graphene_rl import AtomicFabricationEnv,CompactBeamActions,FabricationConfig,FabricationGoal,RelativeBeam,Specimen,make_hackathon_env
-from graphene_rl import literature_backend
-from graphene_rl.atomic_motion import MotionConfig
-from graphene_rl.compact_tasks import COMPACT_PROFILES,layouts,route
-from graphene_rl.interacting_si import neighborhoods,descriptor,hazard_table
-from graphene_rl.literature_rates import site_hazards
-from graphene_rl.provenance import INTERACTING
-from graphene_rl.target_generator import Lattice
-from graphene_rl.structural_analysis import analyze
+from fabrication_gym.environments.research import AtomicFabricationEnv, CompactBeamActions, FabricationConfig, FabricationGoal, RelativeBeam, Specimen, make_hackathon_env
+from fabrication_gym.simulation import literature_backend
+from fabrication_gym.physics.atomic_motion import MotionConfig
+from fabrication_gym.environments.compact_tasks import COMPACT_PROFILES,layouts,route
+from fabrication_gym.physics.interacting_si import neighborhoods,descriptor,hazard_table
+from fabrication_gym.physics.literature_rates import site_hazards
+from fabrication_gym.evaluation.provenance import INTERACTING
+from fabrication_gym.environments.lattice import Lattice
+from fabrication_gym.evaluation.structural_analysis import analyze
 
 
 @contextmanager

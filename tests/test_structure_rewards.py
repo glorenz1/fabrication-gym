@@ -1,5 +1,5 @@
 import pytest
-from graphene_rl.structure_rewards import StructureRewards
+from fabrication_gym.evaluation.structure_rewards import StructureRewards
 
 
 def test_reward_components_and_no_partial_or_invalid_completion():

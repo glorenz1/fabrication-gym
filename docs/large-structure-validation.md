@@ -2,20 +2,20 @@
 
 The local `0.5.1rc2+showcase.2` build is ready for open-ended **synthetic, graph-based fabrication**. Participants can draw their own target, train or load a policy, and submit its replay and measured outcomes. The 50-Si lettering illustrates the range under a short training budget. Across 12 paired starts, graph planning finished 8 builds, learned exposure finished 5, greedy finished 1 and masked PPO finished 0. These runs characterize the supplied controllers at the stated difficulty and budget.
 
-## Designs and animations
+## Designs
 
 Dark sites are substitutional silicon. The fused hexagons share a bond, the 28-site perimeter forms a closed cycle, and the letters are patterns of occupied sites on the underlying sheet. Letter strokes can include carbon between silicon sites.
 
 ![Declared target silicon sites for two fused hexagons, the letter H, a ring and UTK lettering](large-targets.png)
 
-| Imported drawing | Si | Cell dimensions (sites) | Initial hops | Mean initially correct | Action / exposure limits | Offline animations | JSON reports |
-|---|---|---|---|---|---|---|---|
-| [Fused hexagons](../examples/large/fused-rings/structure.json) | 10 | 6 × 4 (96) | 5 | 74.2% | 20 / 35 | [Exposure](../examples/large/fused-rings/exposure/showcase.html) · [PPO](../examples/large/fused-rings/ppo/showcase.html) | [Exposure](../examples/large/fused-rings/exposure/showcase.json) · [PPO](../examples/large/fused-rings/ppo/showcase.json) |
-| [Letter H](../examples/large/letter-h/structure.json) | 20 | 10 × 5 (200) | 9 | 62.5% | 36 / 63 | [Exposure](../examples/large/letter-h/exposure/showcase.html) · [PPO](../examples/large/letter-h/ppo/showcase.html) | [Exposure](../examples/large/letter-h/exposure/showcase.json) · [PPO](../examples/large/letter-h/ppo/showcase.json) |
-| [Ring](../examples/large/ring/structure.json) | 28 | 8 × 6 (192) | 14 | 67.0% | 56 / 98 | [Exposure](../examples/large/ring/exposure/showcase.html) · [PPO](../examples/large/ring/ppo/showcase.html) | [Exposure](../examples/large/ring/exposure/showcase.json) · [PPO](../examples/large/ring/ppo/showcase.json) |
-| [UTK](../examples/large/utk/structure.json) | 50 | 26 × 6 (624) | 20 | 66.5% | 80 / 140 | [Exposure](../examples/large/utk/exposure/showcase.html) · [PPO](../examples/large/utk/ppo/showcase.html) | [Exposure](../examples/large/utk/exposure/showcase.json) · [PPO](../examples/large/utk/ppo/showcase.json) |
+| Imported drawing | Si | Cell dimensions (sites) | Initial hops | Mean initially correct | Action / exposure limits |
+|---|---|---|---|---|---|
+| Fused hexagons | 10 | 6 × 4 (96) | 5 | 74.2% | 20 / 35 |
+| Letter H | 20 | 10 × 5 (200) | 9 | 62.5% | 36 / 63 |
+| Ring | 28 | 8 × 6 (192) | 14 | 67.0% | 56 / 98 |
+| UTK | 50 | 26 × 6 (624) | 20 | 66.5% | 80 / 140 |
 
-Open either HTML file locally. Select the controller and episode to inspect the declared target, initial state, final state and every beam command. Each pair of reports includes the corresponding trained participant and both reference controllers.
+The UTK notebook trains both agents and lets you select a controller and an episode to inspect the target, initial state, final state and individual beam commands. [UTK training and animation](../examples/utk.ipynb)
 
 ## Evaluation protocol
 
@@ -86,7 +86,7 @@ For evaluation, each entry is mean wall milliseconds per episode. Simulator time
 
 The previous custom workflow allocated dense adjacency and all-pairs distances, then recomputed distances on the editable region. The release builds periodic bonds from nearby pairs, uses a sparse adjacency graph and caches editable distances only to the K selected target sites. The participant simulator computes matching and legal commands directly. It avoids constructing legacy observation features that a compact policy never reads. Endpoint checking still evaluates all pairwise geometric constraints, in bounded row blocks.
 
-The profile used the same installed-package harness, drawings, CPU affinity, three reset seeds and up to 12 greedy steps per seed on both builds. Generation is the median of seven additional seeded draws. Reset, step and controller entries are medians measured separately. Graph storage counts distinct retained NumPy graph buffers after sampling, excluding policy caches, model weights, observations and runtime overhead. The constructor peak measures traced allocations. Process RSS includes other memory. [Profiler](../examples/large/profile_workflow.py) · [Previous measurements](../examples/large/profile-before.json) · [Release measurements](../examples/large/profile-after.json)
+The profile used the same installed-package harness, drawings, CPU affinity, three reset seeds and up to 12 greedy steps per seed on both builds. Generation is the median of seven additional seeded draws. Reset, step and controller entries are medians measured separately. Graph storage counts distinct retained NumPy graph buffers after sampling, excluding policy caches, model weights, observations and runtime overhead. The constructor peak measures traced allocations. Process RSS includes other memory.
 
 | Design | Graph KiB, before → after | Generate ms | Reset ms | Simulator step ms | Greedy inference ms |
 |---|---|---|---|---|---|
@@ -107,7 +107,7 @@ This release independently reaches **238 unique passing cases**, with zero failu
 
 The participant notebook executed all nine code cells outside the checkout using a clean install. The default run trained the exposure starter. Two more notebook runs imported the 10-Si drawing and completed the workflow using masked PPO and a custom observation-only policy. A live JupyterLab check imported the 50-Si UTK design, added a 51st silicon site, generated and validated an exact-distance start, and exported the edited drawing through the widget.
 
-Reloading all eight large-design checkpoints reproduced all 288 reported controller episodes, including the two shared baselines repeated for pairing checks. There were 192 distinct design/controller/seed combinations. The three earlier demonstrations also reproduced their 90 episode records. Every recorded trajectory and non-timing episode metric matched. An independent frame-based audit checked distances, occupancies, exposure, actions, efficiencies, damage, reliability, seed pairing and timing consistency across all 378 records. Offline browser checks opened all eight new HTML reports and exercised playback, episode selection and scrubbing. [Metric audit](../examples/large/audit_reports.py)
+Reloading all eight large-design checkpoints reproduced all 288 reported controller episodes, including the two shared baselines repeated for pairing checks. There were 192 distinct design/controller/seed combinations. The three earlier demonstrations also reproduced their 90 episode records. Every recorded trajectory and non-timing episode metric matched. An independent frame-based audit checked distances, occupancies, exposure, actions, efficiencies, damage, reliability, seed pairing and timing consistency across all 378 records. Offline browser checks opened all eight new HTML reports and exercised playback, episode selection and scrubbing.
 
 ## Participant setup and reproduction
 
@@ -117,20 +117,14 @@ From the repository root with Python 3.11, run the following commands to start d
 python3.11 -m venv .venv
 . .venv/bin/activate
 python -m pip install ".[notebook]"
-python -m jupyter lab notebooks/hackathon.ipynb
+python -m jupyter lab notebooks/structure_showcase.ipynb
 ```
 
-Draw in the target layer or import a JSON drawing. When Jupyter starts inside `notebooks/`, for example, enter `../examples/large/utk/structure.json` in **JSON path** and click **Import design**. Choose start hops and budgets, generate and validate a preview, then run the remaining cells. Use the participant notebook’s training cell to supply your own policy. A trained custom model can use the same observation and integer-action interface. [Participant notebook](../notebooks/hackathon.ipynb) · [API and submission instructions](../README.md)
-
-To reproduce these CPU PPO and exposure demonstrations from the saved checkpoints, install the optional PPO dependencies. The first command below selects the CPU build of PyTorch. The replay script reloads the declarations and checkpoints, verifies their hashes and compares every trajectory and non-timing episode metric with the reference. Use `train` with a new output directory to repeat fitting. Use `--design utk` to select just the lettering.
+Draw in the target layer or import your own JSON drawing. Choose start hops and budgets, generate and validate a preview, then run the remaining cells. To train both UTK agents and compare them on the original evaluation seeds, open the UTK notebook and run all cells. [Structure showcase notebook](../notebooks/structure_showcase.ipynb) · [UTK training and evaluation](../examples/utk.ipynb)
 
 ```sh
-python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-python -m pip install ".[notebook,test,ppo]"
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 JAX_PLATFORMS=cpu
-python examples/large/validate.py replay runs/large-replay
-python examples/large/audit_reports.py examples
-python -m pytest -q
+python -m pip install ".[notebook,ppo]"
+python -m jupyter lab examples/utk.ipynb
 ```
 
 ## Scope and limitations

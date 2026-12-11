@@ -4,11 +4,11 @@ import numpy as np
 import pytest
 from ase.io import read
 from gymnasium.utils.env_checker import check_env
-from graphene_md.units import FS
-from graphene_rl.atomic_motion import AtomicMotion, MotionConfig
-from graphene_rl.continuous_control import ContinuousControlEnv, ControlConfig
-from graphene_rl.control_trajectory import save_control_episode
-from graphene_rl.target_generator import Lattice
+from fabrication_gym.physics.units import FS
+from fabrication_gym.physics.atomic_motion import AtomicMotion, MotionConfig
+from fabrication_gym.environments.continuous_control import ContinuousControlEnv, ControlConfig
+from fabrication_gym.evaluation.control_trajectory import save_control_episode
+from fabrication_gym.environments.lattice import Lattice
 
 
 def feedback(env):
@@ -28,7 +28,7 @@ def feedback(env):
 
 
 def test_public_gym_schema_seed_and_controls():
-    e = gym.make("graphene_rl/ContinuousControl-v0").unwrapped
+    e = gym.make("fabrication_gym/ContinuousControl-v0").unwrapped
     check_env(e, skip_render_check=True)
     obs, _ = e.reset(seed=941, options={"task": "steering_3d"})
     assert e.observation_space.contains(obs)

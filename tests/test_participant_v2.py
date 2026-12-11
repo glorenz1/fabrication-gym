@@ -2,12 +2,12 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from graphene_rl import make_hackathon_env
-from graphene_rl.hackathon import V2_PROFILES, task_case, variant_count
-from graphene_rl.hackathon_benchmark import public_action
-from graphene_rl.structural_analysis import ActionIntegrity
-from graphene_rl.target_generator import Lattice
-from graphene_rl.training_transitions import FABRICATION_RATES, STOCHASTIC, SENSITIVE_RATES
+from fabrication_gym.environments.research import make_hackathon_env
+from fabrication_gym.environments.tasks import V2_PROFILES, task_case, variant_count
+from fabrication_gym.agents.controllers import public_action
+from fabrication_gym.evaluation.structural_analysis import ActionIntegrity
+from fabrication_gym.environments.lattice import Lattice
+from fabrication_gym.simulation.training_transitions import FABRICATION_RATES, STOCHASTIC, SENSITIVE_RATES
 
 
 @pytest.mark.parametrize("task", V2_PROFILES)
@@ -40,7 +40,7 @@ def test_frozen_v2_splits_and_positive_probability_witnesses(task):
 
 @pytest.mark.parametrize("task", V2_PROFILES)
 def test_v2_public_policy_inputs_and_checkpoint(task, tmp_path):
-    from graphene_rl import CompactBeamActions
+    from fabrication_gym.environments.research import CompactBeamActions
     with make_hackathon_env(task, split="validation", variant=1) as env:
         obs, info = env.reset(seed=512)
         assert env.observation_space.contains(obs)
@@ -78,7 +78,7 @@ def test_reformed_bond_is_separate_from_persistent_damage():
 
 
 def test_unconfigured_upstream_dependency_masks_only_model_support(monkeypatch):
-    from graphene_rl import AtomicFabricationEnv, CompactBeamActions, FabricationConfig
+    from fabrication_gym.environments.research import AtomicFabricationEnv, CompactBeamActions, FabricationConfig
     monkeypatch.delenv("PUTTING_DUNE_PYTHON", raising=False)
     with CompactBeamActions(AtomicFabricationEnv(FabricationConfig.putting_dune())) as env:
         _, info = env.reset(seed=4)
@@ -107,7 +107,7 @@ def test_ejection_requires_persistent_detachment_and_outward_velocity():
 
 def test_optional_electronic_dependency_has_actionable_error(monkeypatch):
     import sys
-    from graphene_md.tight_binding import TightBinding
+    from fabrication_gym.physics.tight_binding import TightBinding
     monkeypatch.setitem(sys.modules, "tblite.ase", None)
     with pytest.raises(ImportError, match="reactive"):
         TightBinding([6], [10.,10.,30.], capacity=12, pbc=(True, True, False))

@@ -5,20 +5,14 @@ from gymnasium.utils.env_checker import check_env
 import numpy as np
 import pytest
 
-from graphene_rl import (
-    AtomicFabricationEnv,
-    CompactBeamActions,
-    FabricationConfig,
-    FabricationGoal,
-    Specimen,
-    beam_orientations,
-)
-from graphene_rl.atomic_motion import MotionConfig
-from graphene_rl.probe import ElasticCollisions, ScanningProbe
-from graphene_rl.structural_analysis import analyze, changes, classify_endpoint, defect_atoms
-from graphene_rl.target_generator import Lattice
-from graphene_rl.training_transitions import ExchangeRates
-from graphene_md.units import FS
+from fabrication_gym.environments.research import AtomicFabricationEnv, CompactBeamActions, FabricationConfig, FabricationGoal, Specimen
+from fabrication_gym.physics.probe import beam_orientations
+from fabrication_gym.physics.atomic_motion import MotionConfig
+from fabrication_gym.physics.probe import ElasticCollisions, ScanningProbe
+from fabrication_gym.evaluation.structural_analysis import analyze, changes, classify_endpoint, defect_atoms
+from fabrication_gym.environments.lattice import Lattice
+from fabrication_gym.simulation.training_transitions import ExchangeRates
+from fabrication_gym.physics.units import FS
 
 
 @pytest.mark.parametrize("cell", [(4, 3), (6, 4)])
@@ -168,7 +162,7 @@ def test_angle_physics_and_compact_impact():
         axis = np.array(axis)
         collision = ElasticCollisions(60.0, axis, mass, np.array([6]), np.zeros((1, 3)))
         dv = collision.impulse(0, 1.0, 0.2)
-        from graphene_rl.beam_model import ELECTRON_REST_EV, LIGHT_SPEED_A_FS
+        from fabrication_gym.physics.beam_model import ELECTRON_REST_EV, LIGHT_SPEED_A_FS
 
         q = dv * collision.mass_eV[0] / LIGHT_SPEED_A_FS
         outgoing = collision.electron_p * axis - q

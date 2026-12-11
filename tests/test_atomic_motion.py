@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 from scipy.constants import atomic_mass, electron_volt
-from graphene_rl.atomic_motion import AtomicMotion, MotionConfig, FS
-from graphene_rl.target_generator import Lattice
+from fabrication_gym.physics.atomic_motion import AtomicMotion, MotionConfig, FS
+from fabrication_gym.environments.lattice import Lattice
 
 
 def specimen(**kwargs):
@@ -72,7 +72,7 @@ def test_open_height_and_continuous_periodic_image():
 
 
 def test_restraint_gradient_updates_neighbors_without_moving_coordinates_directly(tmp_path):
-    from graphene_rl.atomic_motion import restraint
+    from fabrication_gym.physics.atomic_motion import restraint
     import jax
     import jax.numpy as jnp
 

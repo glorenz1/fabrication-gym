@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "graphene-fabrication-env"
+name = "fabrication-gym"
 version = "0.5.1rc2+showcase.3"
 description = "Open-ended silicon fabrication in graphene with Gymnasium and optional atomistic backends"
 readme = "README.md"
@@ -15,41 +15,38 @@ dependencies = ["numpy>=1.26", "scipy>=1.12", "ase>=3.26", "gymnasium>=1.0,<2"]
 physics = ["jax==0.8.3", "jax-md==0.2.29"]
 ppo = ["sb3-contrib>=2.4,<3"]
 viewer = ["plotly>=6","matplotlib"]
-reactive = ["graphene-fabrication-env[physics]", "tblite==0.8.0"]
-multislice = ["graphene-fabrication-env[physics]", "abtem"]
+reactive = ["fabrication-gym[physics]", "tblite==0.8.0"]
+multislice = ["fabrication-gym[physics]", "abtem"]
 notebook = ["plotly>=6", "matplotlib", "ipywidgets>=8", "anywidget", "jupyterlab", "ipykernel"]
-test = ["graphene-fabrication-env[physics]", "pytest", "plotly>=6", "matplotlib", "ipywidgets>=8", "anywidget"]
+test = ["fabrication-gym[physics]", "pytest", "plotly>=6", "matplotlib", "ipywidgets>=8", "anywidget"]
 
 [project.scripts]
-graphene-showcase = "graphene_rl.showcase_cli:main"
-graphene-hackathon-evaluate = "graphene_rl.hackathon_benchmark:main"
+fabrication-showcase = "fabrication_gym.evaluation.showcase_cli:main"
+fabrication-benchmark = "fabrication_gym.evaluation.hackathon_benchmark:main"
+graphene-showcase = "fabrication_gym.evaluation.showcase_cli:main"
+graphene-hackathon-evaluate = "fabrication_gym.evaluation.hackathon_benchmark:main"
 
 [tool.setuptools.packages.find]
-include = ["graphene_rl", "graphene_md"]
+include = ["fabrication_gym", "fabrication_gym.*"]
 namespaces = false
 
 [tool.setuptools.package-data]
-graphene_md = ["data/*.tersoff"]
-graphene_rl = ["putting_dune_sources.json", "task_sets_v2.json","hybrid_task_sets.json","literature_parameters.json","interaction_parameters.json","compact_layouts.json","challenge_layouts_v1.json", "showcase.html"]
+"fabrication_gym.data" = ["*.tersoff", "*.json", "showcase.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
 [tool.setuptools.data-files]
-"share/graphene-fabrication-env/notebooks" = [
+"share/fabrication-gym/notebooks" = [
     "notebooks/hackathon.ipynb",
     "notebooks/graphene_environment_guide.ipynb",
-    "notebooks/graphene_environment.ipynb",
-    "notebooks/historical_benchmarks.ipynb",
+    "notebooks/structure_showcase.ipynb",
 ]
 
-"share/graphene-fabrication-env/docs" = [
-    "docs/custom-agents.md", "docs/evaluation.md", "docs/scientific-backends.md",
+"share/fabrication-gym/docs" = [
+    "docs/package-migration.md", "docs/custom-agents.md", "docs/evaluation.md", "docs/scientific-backends.md",
 ]
-"share/graphene-fabrication-env/examples/submission" = [
-    "examples/submission/agent.py", "examples/submission/agent.json",
-    "examples/submission/reproduce.py", "examples/submission/structure.json",
-    "examples/submission/declaration.json", "examples/submission/training.json",
-    "examples/submission/showcase.json", "examples/submission/showcase.html",
-    "examples/submission/constraints.txt",
+"share/fabrication-gym/examples" = [
+    "examples/trimer.ipynb", "examples/hexagon.ipynb",
+    "examples/islands.ipynb", "examples/utk.ipynb",
 ]

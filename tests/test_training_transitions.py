@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from graphene_md.geometry import masses
-from graphene_rl.target_generator import Lattice, generate_target
-from graphene_rl.training_transitions import ExchangeRates, Transitions, identify
+from fabrication_gym.physics.geometry import masses
+from fabrication_gym.environments.lattice import Lattice, generate_target
+from fabrication_gym.simulation.training_transitions import ExchangeRates, Transitions, identify
 
 
 def test_exclusive_outcomes_and_clash_check():

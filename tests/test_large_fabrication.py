@@ -1,18 +1,13 @@
 """Regression checks for lazy graph storage, exact starts and release metrics."""
-from pathlib import Path
-import json
-
 import numpy as np
 import pytest
 from scipy.sparse.csgraph import shortest_path
 
-from graphene_rl import CustomFabricationEnv, RunSettings, StructureDesign
-from graphene_rl.design import episode_target
-from graphene_rl.participants import baseline
-from graphene_rl.target_generator import Lattice, matching_distance
-from graphene_rl.training_transitions import identify
-
-ROOT = Path(__file__).resolve().parents[1]
+from fabrication_gym import FabricationEnv, RunSettings, StructureDesign
+from fabrication_gym.environments.design import episode_target
+from fabrication_gym.agents.participants import baseline
+from fabrication_gym.environments.lattice import Lattice, matching_distance
+from fabrication_gym.simulation.training_transitions import identify
 
 
 @pytest.mark.parametrize("nx,ny,pbc", [(2, 1, (True, True, False)), (8, 6, (True, True, False)),
@@ -46,13 +41,24 @@ def test_exact_start_backtracks_out_of_dead_end():
         episode_target(d, RunSettings(displacement=3), 0, lattice=lattice)
 
 
-@pytest.mark.parametrize("name,count", [("fused-rings", 10), ("letter-h", 20), ("ring", 28), ("utk", 50)])
-def test_large_design_roundtrip_and_distances(name, count):
-    folder = ROOT / "examples" / "large" / name
-    design = StructureDesign.load(folder / "structure.json")
-    settings = RunSettings(**json.loads((folder / "declaration.json").read_text())["settings"])
+@pytest.mark.parametrize("name,nx,ny,target,count,settings", [
+    ("Fused hexagons", 6, 4, (38, 39, 40, 41, 42, 53, 54, 55, 56, 57), 10, RunSettings(5, 20, 35)),
+    ("Letter H", 10, 5, (21, 24, 25, 28, 29, 32, 33, 48, 68, 88, 108, 128, 148, 161, 164, 165,
+             168, 169, 172, 173), 20, RunSettings(9, 36, 63)),
+    ("Silicon macrocycle", 8, 6, (34, 35, 55, 56, 57, 60, 61, 62, 63, 79, 80, 88, 89, 90, 103, 104, 111, 112,
+            113, 128, 129, 130, 131, 134, 135, 136, 156, 157), 28, RunSettings(14, 56, 98)),
+    ("UTK lettering", 26, 6, (29, 32, 33, 36, 37, 40, 41, 52, 76, 100, 125, 128, 129, 132, 133, 136, 137,
+             209, 233, 257, 281, 292, 293, 296, 297, 300, 301, 304, 305, 329, 353, 377, 401,
+             460, 461, 464, 465, 468, 469, 472, 473, 489, 492, 512, 513, 517, 533, 544, 556,
+             569), 50, RunSettings(20, 80, 140)),
+], ids=["fused-rings-10", "letter-h-20", "ring-28", "utk-50"])
+def test_large_design_roundtrip_and_distances(name, nx, ny, target, count, settings, tmp_path):
+    design = StructureDesign(name, nx, ny, target, protected=(0, 1), sensitive=(4, 5, 6))
+    path = tmp_path / "structure.json"
+    design.save(path)
+    assert StructureDesign.load(path) == design
     assert len(design.target) == count
-    with CustomFabricationEnv(design, settings) as env:
+    with FabricationEnv(design, settings) as env:
         obs, info = env.reset(seed=31)
         assert obs["si_at_site"].sum() == count and info["initial_distance"] == settings.displacement
         before = obs["si_at_site"].copy()

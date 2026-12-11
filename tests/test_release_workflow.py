@@ -1,7 +1,7 @@
 import numpy as np
 
-from graphene_rl import RunSettings, StructureDesign
-from graphene_rl.showcase import Declaration, evaluate
+from fabrication_gym import RunSettings, StructureDesign
+from fabrication_gym.evaluation.showcase import Declaration, evaluate
 
 
 def test_policy_callback_only_observes_public_state():
