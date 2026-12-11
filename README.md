@@ -79,4 +79,4 @@ The first cell configures the graphene sheet, silicon sites, beam, molecular dyn
 
 ## License
 
-The project uses the MIT License for its original code. Third-party materials retain their own terms. Public release is pending confirmation of redistribution rights. [MIT License](LICENSE) · [Third-party notices](licenses/NOTICES.txt)
+The project uses the MIT License for its original code. Third-party materials retain their own terms. [MIT License](LICENSE) · [Third-party notices](licenses/NOTICES.txt)

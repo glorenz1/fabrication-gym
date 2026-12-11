@@ -1,6 +1,6 @@
 # Hackathon release readiness
 
-**Local release candidate `0.5.1rc2+showcase.3` passed participant workflow validation on Python 3.11.5 and CPU Linux.** Participants can draw their own targets, train from Gymnasium or bring a planner, and submit an offline replay with measured outcomes. The project has selected the MIT License for its original code. Public release is pending confirmation of redistribution rights. [Setup and designer](../README.md) · [MIT License](../LICENSE) · [Third-party notices](../licenses/NOTICES.txt)
+**Local release candidate `0.5.1rc2+showcase.3` passed participant workflow validation on Python 3.11.5 and CPU Linux.** Participants can draw their own targets, train from Gymnasium or bring a planner, and submit an offline replay with measured outcomes. The project has selected the MIT License for its original code. [Setup and designer](../README.md) · [MIT License](../LICENSE) · [Third-party notices](../licenses/NOTICES.txt)
 
 The current single-package build passed **249 tests** on Python 3.11. Both the installed wheel and source archive use the canonical package paths. The initial migration also executed all seven notebooks and reproduced all 414 frozen controller episodes. The migration report records those checks and CPU measurements. The checks below document the earlier hackathon release. [Package migration and validation](package-migration.md#migration-validation)
 

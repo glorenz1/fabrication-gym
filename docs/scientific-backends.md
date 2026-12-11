@@ -82,7 +82,7 @@ fabrication-benchmark --suite all --split held_out --seeds 901 902 903 904 --out
 
 The all-profile comparison uses the same compact observation, applicability mask and declared task law for every policy. It reports final matching-distance error in hops, completion, exposure, damage, invalid commands and timing inclusive of reset and policy selection. The historical v1-only evaluator remains available.
 
-Public distribution is on hold pending confirmation of redistribution rights for the original code. The third-party notices identify the sources of the numerical parameter files and distance prior. [Notices](../licenses/NOTICES.txt)
+The third-party notices identify the sources of the numerical parameter files and distance prior. [Notices](../licenses/NOTICES.txt)
 
 ### Literature-based single-Si beam physics (v0.5.0)
 
