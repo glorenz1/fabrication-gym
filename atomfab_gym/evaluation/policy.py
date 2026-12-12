@@ -10,6 +10,7 @@ from time import perf_counter
 import numpy as np
 from scipy.sparse.csgraph import connected_components
 
+from atomfab_gym.environments.actions import silicon_sites
 from atomfab_gym.environments.fabrication import FabricationEnv
 from atomfab_gym.environments.design import RunSettings, StructureDesign, write_json
 from atomfab_gym.agents.reference import BASELINES, baseline
@@ -92,7 +93,9 @@ def _episode(env, declaration, policy, seed):
     if tuple(np.flatnonzero(obs["target_si"])) != target or distance < 1 or (
             not declaration.manual and distance != settings.displacement):
         raise RuntimeError("Reset violates the declared target or displacement")
-    frames = [dict(sites=initial, action=None, event="initial", exposure=0)]
+    frames = [dict(sites=initial, action=None, event="initial", exposure=0,
+                   sites_by_slot=list(silicon_sites(obs)), remaining_actions=settings.actions,
+                   remaining_exposure=settings.exposure)]
     counts = dict(intended_exchanges=0, unintended_exchanges=0, unsuccessful_irradiations=0,
                   protected_violations=0, invalid_actions=0)
     reason, invalid = None, None
@@ -121,8 +124,13 @@ def _episode(env, declaration, policy, seed):
         counts["protected_violations"] += int(info["protected_attempt"])
         counts["invalid_actions"] += int(event == "invalid")
         encoded = int(action) if env.action_space.contains(action) and not isinstance(action, (bool, np.bool_)) else None
-        frames.append(dict(sites=_sites(obs), action=encoded, event=event, exposure=info["exposure"],
-                           focus=info["selected_site"], landing=info["actual_site"]))
+        frames.append(dict(sites=_sites(obs), sites_by_slot=list(silicon_sites(obs)),
+                           action=encoded, event=event, exposure=info["exposure"],
+                           slot=info["silicon_slot"], neighbor=info["neighbor_slot"], origin=info["origin_site"],
+                           requested_site=info["requested_site"], requested_exposure=info["requested_exposure"],
+                           focus=info["selected_site"], landing=info["actual_site"],
+                           step_exposure=info["step_exposure"], remaining_actions=info["remaining_actions"],
+                           remaining_exposure=info["remaining_dose"]))
         if event in ("unstable", "invalid"):
             reason, invalid = event, info["failure"] or "Illegal beam command"
         elif done:
@@ -151,11 +159,30 @@ def _episode(env, declaration, policy, seed):
     ))
 
 
+def state_coverage(episodes, training_states):
+    """Compare pre-action Si configurations with a collection of silicon_sites tuples.
+
+    Count every recorded decision, including repeated states. Exclude final frames
+    because no action was taken from them. Compute after evaluation to avoid
+    charging diagnostic work to inference. Use one fixed target per comparison.
+    """
+    seen = set(training_states)
+    decisions = unseen = 0
+    for episode in episodes:
+        for frame in episode["frames"][:-1]:
+            decisions += 1
+            unseen += tuple(frame["sites_by_slot"]) not in seen
+    return dict(training_states=len(seen), decisions=decisions, unseen_decisions=unseen,
+                unseen_fraction=_ratio(unseen, decisions))
+
+
 def summarize(episodes):
     rows = [ep["metrics"] for ep in episodes]
     valid = [r for r in rows if r["valid"]]
     n = len(rows)
     summary = dict(episodes=n, valid_episodes=len(valid), invalid_episodes=n-len(valid),
+                   distinct_starts=len({tuple(ep["initial"]) for ep in episodes}),
+                   damage_rate=_ratio(sum(r["damage_events"] > 0 for r in valid), len(valid)),
                    completion_rate=sum(r["exact_completion"] for r in rows)/n,
                    damage_free_completion_rate=sum(r["damage_free_completion"] for r in rows)/n)
     for key in ("accuracy_pct", "initial_distance", "final_distance", "progress", "exposure", "actions",

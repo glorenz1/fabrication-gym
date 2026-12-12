@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "atomfab-gym"
-version = "0.6.2"
+version = "0.6.3"
 description = "Open-ended silicon fabrication in graphene with Gymnasium and optional atomistic backends"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -17,7 +17,7 @@ ppo = ["sb3-contrib>=2.4,<3"]
 viewer = ["plotly>=6","matplotlib"]
 reactive = ["atomfab-gym[physics]", "tblite==0.8.0"]
 multislice = ["atomfab-gym[physics]", "abtem"]
-notebook = ["plotly>=6", "matplotlib", "ipywidgets>=8", "anywidget", "jupyterlab", "ipykernel"]
+notebook = ["plotly>=6", "matplotlib", "pandas", "ipywidgets>=8", "anywidget", "jupyterlab", "ipykernel"]
 test = ["atomfab-gym[physics]", "pytest", "plotly>=6", "matplotlib", "ipywidgets>=8", "anywidget"]
 
 [project.scripts]

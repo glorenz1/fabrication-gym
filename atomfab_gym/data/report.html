@@ -23,9 +23,11 @@ small{color:#3b5350}summary{cursor:pointer;font-weight:600}.legend{display:flex;
 <figure><figcaption>Initial configuration</figcaption><canvas id="initial" width="520" height="300"></canvas></figure>
 <figure><figcaption>Final configuration</figcaption><canvas id="final" width="520" height="300"></canvas></figure>
 </div><p class="legend"><span style="color:#105c74">● Silicon</span><span style="color:#1c8052">◎ Target</span>
-<span style="color:#794781">● Protected carbon</span><span style="color:#ad660b">● Sensitive site</span></p>
+<span style="color:#794781">● Protected carbon</span><span style="color:#ad660b">● Sensitive site</span>
+<span style="color:#ad3619">◎ Requested site</span><span style="color:#1545bd">◎ Landing</span></p>
 <figure class="replay"><canvas id="animation" width="800" height="350" aria-label="Animated substitutional exchanges"></canvas>
-<div class="controls"><button id="play">Play</button><label>Action <input id="frame" type="range" min="0" value="0"></label><output id="caption"></output></div></figure>
+<div class="controls"><button id="play">Play</button><label>Action <input id="frame" type="range" min="0" value="0"></label><output id="caption"></output></div>
+<div id="command"></div><strong id="budgets"></strong></figure>
 <small>Opposite edges of the sheet connect periodically. Playback advances one recorded command per frame.</small>
 <div class="scroll" id="outcome"></div>
 <details><summary>Selected episode metrics and seed</summary><pre id="metrics"></pre></details></section>
@@ -74,7 +76,7 @@ for(let i=0;i<Object.values(runs)[0].length;i++) el("episode").add(new Option(i+
 const targets = new Set(design.target), protectedSites = new Set(design.protected), sensitive = new Set(design.sensitive);
 const bounds = geometry.xy.reduce(([xmin,ymin,xmax,ymax],[x,y]) =>
     [Math.min(xmin,x),Math.min(ymin,y),Math.max(xmax,x),Math.max(ymax,y)], [Infinity,Infinity,-Infinity,-Infinity]);
-function draw(id, sites, focus) {
+function draw(id, sites, focus, landing) {
     const canvas = el(id), ctx = canvas.getContext("2d"), {width:w,height:h} = canvas;
     const [xmin,ymin,xmax,ymax] = bounds;
     const scale = Math.min((w-32)/(xmax-xmin),(h-32)/(ymax-ymin));
@@ -89,13 +91,27 @@ function draw(id, sites, focus) {
             ctx.beginPath();ctx.arc(x,y,radius+2.5,0,2*Math.PI);
             ctx.strokeStyle=i===focus?"#ad3619":"#1c8052";ctx.lineWidth=2;ctx.stroke();
         }
+        if(i===landing){
+            ctx.beginPath();ctx.arc(x,y,radius+6,0,2*Math.PI);
+            ctx.strokeStyle="#1545bd";ctx.lineWidth=2;ctx.stroke();
+        }
     });
 }
 let episode, timer;
 function frame(){
     const i=Number(el("frame").value), f=episode.frames[i];
-    draw("animation",f.sites,f.focus);
+    draw("animation",f.sites,f.requested_site ?? f.focus,f.landing);
     el("caption").textContent=i+" / "+(episode.frames.length-1)+" · "+f.event+" · exposure "+f.exposure;
+    const limits=report.declaration.settings;
+    el("budgets").textContent="Remaining: "+(f.remaining_actions ?? limits.actions-i)+" actions · "+
+        (f.remaining_exposure ?? limits.exposure-f.exposure)+" synthetic units";
+    const request = f.requested_site ?? f.focus;
+    el("command").textContent=i===0 ? "Before the first command" :
+        "Command "+(f.action ?? "invalid")+" · "+
+        (f.origin == null ? "" : "Si "+f.slot+" at "+f.origin+" → neighbor "+f.neighbor+" · ")+
+        "requested site "+(request ?? "—")+" · requested units "+(f.requested_exposure ?? "—")+
+        " · delivered "+(f.step_exposure ?? f.exposure-episode.frames[i-1].exposure)+
+        " · landing "+(f.landing ?? "none");
 }
 function stop(){clearInterval(timer);timer=null;el("play").textContent="Play";}
 function select(){

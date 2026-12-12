@@ -29,6 +29,12 @@ def legal_actions(observation):
     return np.flatnonzero(observation["action_mask"])
 
 
+def silicon_sites(observation):
+    """Return occupied site IDs in persistent Si slot order for a FabricationEnv observation."""
+    sites = np.flatnonzero(observation["si_at_site"])
+    return tuple(map(int, sites[np.argsort(observation["atom_at_site"][sites])]))
+
+
 def decode_force(action, eligible, max_force, durations):
     if np.asarray(action).dtype.kind not in "iuf":
         raise ValueError("Control channels must be numeric")

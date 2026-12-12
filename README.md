@@ -14,7 +14,14 @@ python3.11 -m venv .venv
 python -m pip install .
 ```
 
-The CPU environment uses Gymnasium, NumPy, SciPy and ASE. Install `".[notebook]"` for notebooks and the interactive editor, `".[ppo]"` for optional masked PPO or `".[physics]"` for JAX and JAX MD. Combining extras works too, for example `python -m pip install ".[notebook,physics]"`.
+The CPU environment uses Gymnasium, NumPy, SciPy and ASE. The notebook extra includes pandas, JupyterLab and the interactive editor. Choose the extras needed for your experiment.
+
+```sh
+python -m pip install ".[notebook]"          # Synthetic training and visualization
+python -m pip install ".[notebook,ppo]"      # Optional masked PPO with PyTorch
+python -m pip install ".[notebook,physics]"  # Optional JAX and JAX MD
+python -m pip install ".[notebook,reactive]" # Physics plus tblite for GFN1-xTB
+```
 
 ## Quick start
 
@@ -23,7 +30,7 @@ import gymnasium as gym
 import atomfab_gym
 from atomfab_gym import FabricationEnv, RunSettings, StructureDesign, decode_action
 
-design = StructureDesign("Bent trimer", nx=2, ny=2, target=(0, 1, 7),
+design = StructureDesign("Bent trimer", nx=2, ny=2, target=(2, 3, 12),
                          protected=(6,), sensitive=(3, 4))
 settings = RunSettings(displacement=2, actions=18, exposure=32)
 
@@ -62,7 +69,7 @@ Randomized starts use legal reverse exchanges. Manual starts must admit a path w
 
 ## Actions and observations
 
-For `K` reserved silicon slots the space is `Discrete(9 * K)`. Select a persistent Si slot, one of its three ordered neighbors and 1–3 synthetic exposure units. `encode_action(slot, neighbor, exposure)`, `decode_action(action)` and `legal_actions(obs)` are available from `atomfab_gym`. The mask allows detours that increase target distance.
+For `K` reserved silicon slots the space is `Discrete(9 * K)`. Select a persistent Si slot, one of its three ordered neighbors and 1–3 synthetic exposure units. Import `encode_action(slot, neighbor, exposure)`, `decode_action(action)`, `legal_actions(obs)` and `silicon_sites(obs)` from `atomfab_gym`. The latter returns the current site of each Si in slot order. The mask allows detours that increase target distance.
 
 Observations contain current and target occupancy, protection, atom IDs, connectivity, remaining budgets, transition probabilities and the legal command mask. Step diagnostics include requested and realized motion, beam position, exposure, distance and occupancy changes, model scope and reward components. See the [public interface](docs/custom-agents.md) for shapes, units and stopping rules.
 
@@ -91,12 +98,14 @@ The environment supports tabular learning, masked neural policies, graph models,
 
 ```python
 from atomfab_gym.agents.tabular_agent import Agent
+from atomfab_gym.agents.reference import ExposureAgent
 
 with FabricationEnv(design, settings) as env:
     policy = Agent.train(env, steps=1024, seed=17)
+    hybrid = ExposureAgent.train(env, steps=1024, seed=17)
 ```
 
-The example table specializes to a single target. For variable targets, condition the policy on target occupancy and reserve enough silicon slots for the largest drawing.
+The Q table learns complete commands for a fixed target. Its key contains Si sites in slot order and omits remaining budgets. Unseen configurations use the first legal command. Coverage can drop sharply as the number of dopants grows. The hybrid uses greedy spatial control and learns immediate rewards for exposure levels on ordinary and sensitive sites. Both support `save(path)` and class-level `load(path)` for JSON checkpoints. For variable targets, condition the policy on target occupancy and reserve enough silicon slots for the largest drawing.
 
 ## Evaluation metrics
 
@@ -104,7 +113,8 @@ The example table specializes to a single target. For variable targets, conditio
 from atomfab_gym.evaluation.policy import EvaluationPlan, evaluate
 
 plan = EvaluationPlan(design, settings, episodes=12)
-report = evaluate(plan, policy, seed=845319, baselines=("random", "greedy"))
+report = evaluate(plan, policy, seed=845319, comparators={"exposure": hybrid},
+                  baselines=("random", "greedy", "dose_aware"))
 print(report["summaries"]["policy"])
 ```
 
@@ -120,6 +130,10 @@ Run `python -m jupyter lab examples/trimer.ipynb` after installing the notebook 
 | [Hexagon](examples/hexagon.ipynb) | Compare full beam-action learning with an exposure learner using greedy spatial decisions. |
 | [Islands](examples/islands.ipynb) | Trace coordinated decisions across disconnected pairs and compare planners. |
 | [UTK lettering](examples/utk.ipynb) | Compare masked PPO, learned exposure, greedy control and planning for 50 Si atoms. Install `".[notebook,ppo]"`. |
+
+## Hackathon
+
+The [AtomFab hackathon](hackathon/) invites you to design a silicon structure, train an agent and compare its accuracy, beam exposure and damage against reference controllers. The directory includes a starter notebook and an executed example.
 
 ## Simulation backends and scientific limitations
 

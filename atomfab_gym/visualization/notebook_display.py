@@ -33,12 +33,14 @@ def display_comparison(summaries):
     rows = []
     for label, key, scale in (
         ("Valid trials", "valid_episodes", 1),
+        ("Distinct starting configurations", "distinct_starts", 1),
         ("Exact completion (%)", "completion_rate", 100),
         ("Damage-free completion (%)", "damage_free_completion_rate", 100),
         ("Target sites occupied (%)", "accuracy_pct", 1),
         ("Initial matching distance (hops)", "initial_distance", 1),
         ("Final matching distance (hops)", "final_distance", 1),
         ("Synthetic damage events", "damage_events", 1),
+        ("Trials with damage (%)", "damage_rate", 100),
         ("Beam exposure (units)", "exposure", 1),
         ("Beam actions", "actions", 1),
         ("Completed builds (hops/action)", "distance_per_action", 1),
@@ -47,11 +49,15 @@ def display_comparison(summaries):
         ("Simulator (ms)", "simulator_s", 1000),
         ("Total computation (ms)", "episode_s", 1000),
     ):
+        if any(key not in summary for summary in summaries.values()):
+            continue  # Older reports omit the coverage and damage-rate fields.
         cells = []
         for summary in summaries.values():
             value = summary[key]
             if key == "valid_episodes":
                 formatted = f"{value}/{summary['episodes']}"
+            elif value is None:
+                formatted = "—"
             elif isinstance(value, dict):
                 formatted = ("—" if value["mean"] is None else
                              f"{scale * value['mean']:.3g} ± {scale * value['std']:.3g}")

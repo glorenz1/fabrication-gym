@@ -203,3 +203,44 @@ def test_near_capacity_pattern_and_padded_evaluation():
     report = evaluate(EvaluationPlan(dense, RunSettings(), 2, si_slots=24), padded,
                       agent_description="Padded policy", training={}, baselines=(), seed=8)
     assert report["summaries"]["policy"]["valid_episodes"] == 2
+
+
+def test_decision_coverage_and_replay_budgets(tmp_path):
+    from atomfab_gym import decode_action, silicon_sites
+    from atomfab_gym.agents.tabular_agent import Agent
+    from atomfab_gym.evaluation.policy import state_coverage
+
+    plan = EvaluationPlan(RING, RunSettings(displacement=2, actions=6, exposure=7), episodes=10)
+    with FabricationEnv(RING, plan.settings) as env:
+        agent = Agent.train(env, steps=20, seed=9)
+    agent.save(tmp_path / "q.json")
+    restored = Agent.load(tmp_path / "q.json")
+    report = evaluate(plan, agent, seed=37, comparators={"restored": restored})
+    episodes = report["runs"]["policy"]
+    summary = report["summaries"]["policy"]
+    assert summary["distinct_starts"] == len({tuple(row["initial"]) for row in episodes})
+    assert summary["damage_rate"] == np.mean([row["metrics"]["damage_events"] > 0 for row in episodes])
+    missing = total = 0
+    with FabricationEnv(RING, plan.settings) as env:
+        for row, other in zip(episodes, report["runs"]["restored"], strict=True):
+            assert row["frames"] == other["frames"]
+            obs, _ = env.reset(seed=row["episode_seed"])
+            for previous, frame in zip(row["frames"], row["frames"][1:]):
+                assert previous["sites_by_slot"] == list(silicon_sites(obs))
+                assert (previous["remaining_actions"], previous["remaining_exposure"]) == tuple(obs["budget"])
+                total += 1
+                if agent.state(obs) not in agent.q:
+                    missing += 1
+                    assert frame["action"] == np.flatnonzero(obs["action_mask"])[0]
+                assert decode_action(frame["action"]) == (frame["slot"], frame["neighbor"], frame["requested_exposure"])
+                obs, _, _, _, info = env.step(frame["action"])
+                assert frame["origin"] == previous["sites_by_slot"][frame["slot"]]
+                assert frame["requested_site"] == info["requested_site"]
+                assert frame["landing"] == info["actual_site"]
+                assert frame["step_exposure"] == frame["exposure"] - previous["exposure"]
+                assert (frame["remaining_actions"], frame["remaining_exposure"]) == tuple(obs["budget"])
+    seen = {tuple(map(int, key.split(","))) for key in agent.q}
+    assert missing > 0
+    assert state_coverage(episodes, seen) == dict(training_states=len(agent.q), decisions=total,
+                                                 unseen_decisions=missing, unseen_fraction=missing/total)
+    assert state_coverage([dict(frames=episodes[0]["frames"][:1])], seen)["unseen_fraction"] is None

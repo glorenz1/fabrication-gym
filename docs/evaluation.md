@@ -29,6 +29,31 @@ The evaluator runs only the supplied policy unless you request optional `baselin
 
 The `runs` and `summaries` dictionaries use `"policy"` for the primary controller and the requested names for comparisons. The report includes the evaluation seed, per-trial seeds, action frames, synthetic rate tables, training metadata, plan fingerprint and package versions. `export_report` writes `report.json` and an offline `report.html` viewer. For reproducibility, save the plan via `plan.save(path)`, the training configuration and the exact policy checkpoint. Record any policy RNG seeds separately. Reload with `EvaluationPlan.load(path)`.
 
+### State coverage and replay
+
+From version 0.6.3, each frame records `sites_by_slot` in persistent Si order and the remaining action and exposure budgets. Action frames separate the request (slot, origin, neighbor, requested site and units) from the focus, landing site, event and delivered units. Use the offline slider to compare a request with its realization. A missing landing means no recorded exchange.
+
+For a fixed drawing, collect the distinct decision states during fitting. This example leaves the objective unchanged.
+
+```python
+from atomfab_gym import silicon_sites
+from atomfab_gym.evaluation.policy import state_coverage
+
+seen = set()
+def track(t):
+    seen.add(silicon_sites(t.previous))
+    return t.info["default_reward_terms"]
+
+with FabricationEnv(design, settings, reward_fn=track) as env:
+    agent = Agent.train(env, steps=1024, seed=17)
+runs = evaluate(plan, agent, seed=845319)["runs"]["policy"]
+print(state_coverage(runs, seen))
+```
+
+Every pre-action frame counts once, including repeated visits. The terminal frame contributes no decision. The unseen fraction is undefined with zero decisions. This fraction gives the first-legal fallback frequency for the tabular starter. A learned exposure controller pools configurations by site class, so it can select a learned exposure on a new configuration. A coverage statistic alone says nothing about the quality of that choice.
+
+Summaries include `distinct_starts` over all declared episodes and `damage_rate` over valid episodes (null when none are valid). Account for initial distance, silicon count, geometry, budgets and site rates when comparing results across targets.
+
 ## What a policy sees
 
 | Observation field | Meaning |

@@ -4,6 +4,8 @@ from pathlib import Path
 
 import numpy as np
 
+from atomfab_gym.environments.actions import silicon_sites
+
 
 class Agent:
     """Tabular Q-learning specialized to one drawing."""
@@ -13,9 +15,7 @@ class Agent:
 
     @staticmethod
     def state(obs):
-        sites = np.flatnonzero(obs["si_at_site"])
-        ordered = sites[np.argsort(obs["atom_at_site"][sites])]
-        return ",".join(map(str, ordered))
+        return ",".join(map(str, silicon_sites(obs)))
 
     def __call__(self, obs):
         legal = np.flatnonzero(obs["action_mask"])
