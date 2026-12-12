@@ -1,5 +1,5 @@
 import pytest
-from fabrication_gym.evaluation.structure_rewards import StructureRewards
+from atomfab_gym.evaluation.structure_rewards import StructureRewards
 
 
 def test_reward_components_and_no_partial_or_invalid_completion():

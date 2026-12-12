@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from fabrication_gym.physics.geometry import masses
-from fabrication_gym.environments.lattice import Lattice, generate_target
-from fabrication_gym.simulation.training_transitions import ExchangeRates, Transitions, identify
+from atomfab_gym.physics.geometry import masses
+from atomfab_gym.environments.lattice import Lattice, generate_target
+from atomfab_gym.simulation.training_transitions import ExchangeRates, Transitions, identify
 
 
 def test_exclusive_outcomes_and_clash_check():

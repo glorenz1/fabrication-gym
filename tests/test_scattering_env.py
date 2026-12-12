@@ -4,9 +4,9 @@ import numpy as np
 import pytest
 from gymnasium.utils.env_checker import check_env
 
-from fabrication_gym.physics.dynamics import FS
-from fabrication_gym.environments.single_dopant import GrapheneBeamEnv
-from fabrication_gym.physics.beam_model import BeamModel, max_recoil_eV, site_fluence_e_A2
+from atomfab_gym.physics.dynamics import FS
+from atomfab_gym.environments.single_dopant import GrapheneBeamEnv
+from atomfab_gym.physics.beam_model import BeamModel, max_recoil_eV, site_fluence_e_A2
 
 
 @pytest.fixture(scope="module")

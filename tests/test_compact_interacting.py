@@ -6,15 +6,15 @@ from gymnasium.utils.env_checker import check_env
 import numpy as np
 import pytest
 
-from fabrication_gym.environments.research import AtomicFabricationEnv, CompactBeamActions, FabricationConfig, FabricationGoal, RelativeBeam, Specimen, make_hackathon_env
-from fabrication_gym.simulation import literature_backend
-from fabrication_gym.physics.atomic_motion import MotionConfig
-from fabrication_gym.environments.compact_tasks import COMPACT_PROFILES,layouts,route
-from fabrication_gym.physics.interacting_si import neighborhoods,descriptor,hazard_table
-from fabrication_gym.physics.literature_rates import site_hazards
-from fabrication_gym.evaluation.provenance import INTERACTING
-from fabrication_gym.environments.lattice import Lattice
-from fabrication_gym.evaluation.structural_analysis import analyze
+from atomfab_gym.environments.research import AtomicFabricationEnv, CompactBeamActions, FabricationConfig, FabricationGoal, RelativeBeam, Specimen, make_benchmark_env
+from atomfab_gym.simulation import literature_backend
+from atomfab_gym.physics.atomic_motion import MotionConfig
+from atomfab_gym.environments.compact_tasks import COMPACT_PROFILES,layouts,route
+from atomfab_gym.physics.interacting_si import neighborhoods,descriptor,hazard_table
+from atomfab_gym.physics.literature_rates import site_hazards
+from atomfab_gym.evaluation.provenance import INTERACTING
+from atomfab_gym.environments.lattice import Lattice
+from atomfab_gym.evaluation.structural_analysis import analyze
 
 
 @contextmanager
@@ -129,7 +129,7 @@ def test_protected_event_preserved_and_not_resampled(monkeypatch):
 
 @pytest.mark.parametrize("profile",COMPACT_PROFILES[:3])
 def test_compact_gym_and_checkpoint(profile,tmp_path):
-    with make_hackathon_env(profile,interaction_scenario='conservative') as e:
+    with make_benchmark_env(profile,interaction_scenario='conservative') as e:
         check_env(e,skip_render_check=True)
         _,i=e.reset(seed=225);a=int(np.flatnonzero(e.legal_action_mask())[-1])
         e.save(tmp_path/'state.npz')
@@ -138,14 +138,14 @@ def test_compact_gym_and_checkpoint(profile,tmp_path):
 
 
 def test_custom_validation_relative_and_cycle_cost():
-    with make_hackathon_env('custom_si_structure_v1',initial_sites=(13,38),target_sites=(1,2),
+    with make_benchmark_env('custom_si_structure_v1',initial_sites=(13,38),target_sites=(1,2),
                            protected_sites=(8,),relative_beam=RelativeBeam(1.5,(.1,10.))) as e:
         obs,i=e.reset(seed=3);b=e.unwrapped
         assert not i['model_anchor_mask'][b.species==14].any()
         paid=dict(accepted=True,complete=False,exposure=1,damage=0,invalid=False)
         r=b.config.rewards
-        assert sum(r.participant_components(2,1,**paid).values())+sum(r.participant_components(1,2,**paid).values())<=0
-    with pytest.raises(ValueError):make_hackathon_env('custom_si_structure_v1',initial_sites=(0,1),target_sites=(2,2))
+        assert sum(r.progress_components(2,1,**paid).values())+sum(r.progress_components(1,2,**paid).values())<=0
+    with pytest.raises(ValueError):make_benchmark_env('custom_si_structure_v1',initial_sites=(0,1),target_sites=(2,2))
     with pytest.raises(ValueError):route(Lattice(),(5,7),(4,6),(4,))
 
 
@@ -187,7 +187,7 @@ def test_intermediate_target_and_reciprocal_cycle(monkeypatch):
 
 
 def test_unsupported_relative_anchor_stops_with_zero_exposure():
-    with make_hackathon_env(COMPACT_PROFILES[0],relative_beam=RelativeBeam(1.5,(.1,10.))) as e:
+    with make_benchmark_env(COMPACT_PROFILES[0],relative_beam=RelativeBeam(1.5,(.1,10.))) as e:
         _,i=e.reset(seed=31);b=e.unwrapped
         c=int(np.flatnonzero((b.species==6)&~i['model_anchor_mask'])[0])
         _,_,t,tr,i=e.step(dict(atom_id=c,offset_A=np.zeros(2),dwell_s=np.array(.5)))

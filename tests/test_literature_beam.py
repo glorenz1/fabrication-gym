@@ -2,13 +2,13 @@ from dataclasses import replace
 import numpy as np
 import pytest
 from gymnasium.utils.env_checker import check_env
-from fabrication_gym.environments.research import AtomicFabricationEnv, FabricationConfig, CompactBeamActions
-from fabrication_gym.environments.tasks import PHYSICS_PROFILES, make_hackathon_env
-from fabrication_gym.simulation import literature_backend as backend
-from fabrication_gym.physics import literature_rates as lr
-from fabrication_gym.physics.beam_model import max_recoil_eV, ELEMENTARY_CHARGE_C
-from fabrication_gym.physics.probe import ScanningProbe
-from fabrication_gym.physics.physical_exposure import irradiate
+from atomfab_gym.environments.research import AtomicFabricationEnv, FabricationConfig, CompactBeamActions
+from atomfab_gym.environments.tasks import PHYSICS_PROFILES, make_benchmark_env
+from atomfab_gym.simulation import literature_backend as backend
+from atomfab_gym.physics import literature_rates as lr
+from atomfab_gym.physics.beam_model import max_recoil_eV, ELEMENTARY_CHARGE_C
+from atomfab_gym.physics.probe import ScanningProbe
+from atomfab_gym.physics.physical_exposure import irradiate
 
 
 @pytest.mark.parametrize("energy",[50,55,60,65])
@@ -47,11 +47,11 @@ def test_flux_integral_and_periodic_site_hazards():
 
 @pytest.mark.parametrize("task",PHYSICS_PROFILES)
 def test_gym_and_actions(task):
-    with make_hackathon_env(task) as env:
+    with make_benchmark_env(task) as env:
         check_env(env,skip_render_check=True)
         _,info=env.reset(seed=42)
         if task==PHYSICS_PROFILES[2]:
-            from fabrication_gym.evaluation.benchmarks import controller
+            from atomfab_gym.evaluation.benchmarks import controller
             for kind in ('random','heuristic'):
                 a=controller(env.unwrapped,np.random.default_rng(52),kind)
                 assert env.action_space.contains(a) and info['model_anchor_mask'][a['atom_id']]
@@ -65,7 +65,7 @@ def test_recompute_reciprocal_identity_then_censored_knockon(monkeypatch):
     def draw(rates,remaining,rng):
         hazards.append(rates.copy());return next(sequence)
     monkeypatch.setattr(backend,'next_hit',draw)
-    with make_hackathon_env(PHYSICS_PROFILES[0],record=True) as env:
+    with make_benchmark_env(PHYSICS_PROFILES[0],record=True) as env:
         _,i=env.reset(seed=2);e=env.unwrapped
         sites=e.structure.site.copy();species=e.species.copy();mass=e.mass.copy()
         a=int(np.flatnonzero(i['model_applicability_mask'])[1])
@@ -88,7 +88,7 @@ def test_recompute_reciprocal_identity_then_censored_knockon(monkeypatch):
 def test_failed_product_and_unsupported_geometry(monkeypatch):
     monkeypatch.setattr(backend,'next_hit',lambda *args:(.2,0))
     monkeypatch.setattr(backend,'realize_and_hold',lambda *args:(None,"fixture rejected product"))
-    with make_hackathon_env(PHYSICS_PROFILES[0]) as e:
+    with make_benchmark_env(PHYSICS_PROFILES[0]) as e:
         _,i=e.reset(seed=1);p=e.unwrapped.md['unwrapped'].copy()
         _,_,done,cut,i=e.step(int(np.flatnonzero(i['action_mask'])[0]))
         np.testing.assert_array_equal(p,e.unwrapped.md['unwrapped'])
@@ -101,7 +101,7 @@ def test_failed_product_and_unsupported_geometry(monkeypatch):
 
 
 def test_restart_recording_independence(tmp_path):
-    envs=[make_hackathon_env(PHYSICS_PROFILES[1],record=r) for r in [True,False]]
+    envs=[make_benchmark_env(PHYSICS_PROFILES[1],record=r) for r in [True,False]]
     try:
         for e in envs:e.reset(seed=805)
         first=envs[0].step(2)
@@ -129,7 +129,7 @@ def test_event_driven_exposure_and_zero_clocks():
 
 
 def test_competing_wait_survival_and_no_current():
-    from fabrication_gym.simulation.collision_response import next_hit
+    from atomfab_gym.simulation.collision_response import next_hit
     rates=np.array([.4,.06]);rng=np.random.default_rng(845)
     samples=[next_hit(rates,1.6,rng) for _ in range(24000)]
     observed=np.array([sum(i==j for _,i in samples)/len(samples) for j in (0,1,None)])
@@ -157,9 +157,9 @@ def test_release_domain_and_zero_current_dose():
 
 
 def test_real_physical_sampler_energy_and_momentum_closure():
-    from fabrication_gym.physics.units import FS
-    from fabrication_gym.physics.probe import ElasticCollisions
-    from fabrication_gym.physics.beam_model import LIGHT_SPEED_A_FS, U_REST_EV
+    from atomfab_gym.physics.units import FS
+    from atomfab_gym.physics.probe import ElasticCollisions
+    from atomfab_gym.physics.beam_model import LIGHT_SPEED_A_FS, U_REST_EV
     mass=np.array([12.011]);v=np.array([[.007,-.012,.018]])
     s=ElasticCollisions(60,[0,0,1],mass,np.array([6]),v)
     dv=s.impulse(0,.90,1.23)

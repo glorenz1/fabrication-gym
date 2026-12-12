@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from fabrication_gym.evaluation.showcase import Declaration
+from atomfab_gym.evaluation.policy import EvaluationPlan
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,7 +32,7 @@ def test_notebook_declares_published_experiment(name, digest, evaluation_seed, s
     output = namespace["out"]
     with namespace["workspace"]:
         assert not output.is_relative_to(tmp_path)
-        saved = Declaration.load(output / "declaration.json")
+        saved = EvaluationPlan.load(output / "declaration.json")
     assert not output.exists()
     assert not list(tmp_path.iterdir())
     assert saved.digest == digest

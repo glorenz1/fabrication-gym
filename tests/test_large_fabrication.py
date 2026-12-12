@@ -3,11 +3,11 @@ import numpy as np
 import pytest
 from scipy.sparse.csgraph import shortest_path
 
-from fabrication_gym import FabricationEnv, RunSettings, StructureDesign
-from fabrication_gym.environments.design import episode_target
-from fabrication_gym.agents.participants import baseline
-from fabrication_gym.environments.lattice import Lattice, matching_distance
-from fabrication_gym.simulation.training_transitions import identify
+from atomfab_gym import FabricationEnv, RunSettings, StructureDesign
+from atomfab_gym.environments.design import episode_target
+from atomfab_gym.agents.reference import baseline
+from atomfab_gym.environments.lattice import Lattice, matching_distance
+from atomfab_gym.simulation.training_transitions import identify
 
 
 @pytest.mark.parametrize("nx,ny,pbc", [(2, 1, (True, True, False)), (8, 6, (True, True, False)),

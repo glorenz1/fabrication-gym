@@ -1,7 +1,7 @@
 from dataclasses import replace
 import numpy as np
 import pytest
-from fabrication_gym.environments.lattice import Lattice, generate_target, match, split_for, TargetStructure
+from atomfab_gym.environments.lattice import Lattice, generate_target, match, split_for, TargetStructure
 
 
 def test_seeded_targets_holdout_and_exact_pattern_shapes():

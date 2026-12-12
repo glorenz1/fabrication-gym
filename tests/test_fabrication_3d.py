@@ -3,12 +3,12 @@ import pytest
 from gymnasium.error import ResetNeeded
 from gymnasium.utils.env_checker import check_env
 
-from fabrication_gym.physics.geometry import Configuration
-from fabrication_gym.physics.dynamics import FS, Simulation
-from fabrication_gym.physics.potentials import Tersoff
-from fabrication_gym.environments.fabrication_3d import Fabrication3DEnv
-from fabrication_gym.physics.beam_model import BeamModel
-from fabrication_gym.visualization.trajectory import write_extxyz
+from atomfab_gym.physics.geometry import Configuration
+from atomfab_gym.physics.dynamics import FS, Simulation
+from atomfab_gym.physics.potentials import Tersoff
+from atomfab_gym.environments.fabrication_3d import Fabrication3DEnv
+from atomfab_gym.physics.beam_model import BeamModel
+from atomfab_gym.visualization.trajectory import write_extxyz
 
 
 def test_rotation_preserves_recoil_energy_and_beam_parallel_impulse():

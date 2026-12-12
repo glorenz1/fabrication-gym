@@ -7,17 +7,17 @@ from gymnasium.utils.env_checker import check_env
 import numpy as np
 import pytest
 
-from fabrication_gym.physics.potentials import PARAM_FILE
-from fabrication_gym.physics.units import FS
-from fabrication_gym.physics.atomic_motion import AtomicMotion, MotionConfig
-from fabrication_gym.evaluation.benchmarks import tasks, controller
-from fabrication_gym.environments.goals import FabricationGoal, save_goals, load_goals
-from fabrication_gym.environments.research_config import FabricationConfig, Specimen
-from fabrication_gym.environments.atomistic import AtomicFabricationEnv
-from fabrication_gym.environments.episode_io import read_episode
-from fabrication_gym.evaluation.structural_analysis import analyze, changes
-from fabrication_gym.environments.lattice import Lattice
-from fabrication_gym.simulation.training_transitions import ExchangeRates
+from atomfab_gym.physics.potentials import PARAM_FILE
+from atomfab_gym.physics.units import FS
+from atomfab_gym.physics.atomic_motion import AtomicMotion, MotionConfig
+from atomfab_gym.evaluation.benchmarks import tasks, controller
+from atomfab_gym.environments.goals import FabricationGoal, save_goals, load_goals
+from atomfab_gym.environments.research_config import FabricationConfig, Specimen
+from atomfab_gym.environments.atomistic import AtomicFabricationEnv
+from atomfab_gym.environments.episode_io import read_episode
+from atomfab_gym.evaluation.structural_analysis import analyze, changes
+from atomfab_gym.environments.lattice import Lattice
+from atomfab_gym.simulation.training_transitions import ExchangeRates
 
 FAST = FabricationConfig(mode="fast", rates=ExchangeRates())
 
@@ -25,7 +25,7 @@ FAST = FabricationConfig(mode="fast", rates=ExchangeRates())
 @pytest.mark.parametrize("kind", ["full", "local", "graph", "image"])
 def test_external_gym_and_observation_modalities(kind):
     e = gym.make(
-        "fabrication_gym/AtomicFabrication-v0", config=replace(FAST, observation=kind, neighborhood=60)
+        "atomfab_gym/AtomicFabrication-v0", config=replace(FAST, observation=kind, neighborhood=60)
     )
     check_env(e.unwrapped, skip_render_check=True)
     initial, info = e.reset(seed=7)
@@ -243,7 +243,7 @@ def test_impact_nominal_target_and_impulse_archive(tmp_path):
 
 
 def test_workbench_target_and_offline_replay(tmp_path):
-    from fabrication_gym.visualization.environment_editor import EnvironmentWorkbench
+    from atomfab_gym.visualization.environment_editor import EnvironmentWorkbench
 
     panel = EnvironmentWorkbench(tmp_path)
     panel.mode.value = "fast"
@@ -335,7 +335,7 @@ def test_md_space_seed_and_gym_contract(mode):
 
 
 def test_plugin_potential_and_relative_image_goal():
-    from fabrication_gym.physics.potentials import Tersoff, register_potential
+    from atomfab_gym.physics.potentials import Tersoff, register_potential
 
     register_potential("test_tersoff_alias", Tersoff)
     with pytest.raises(ValueError):
@@ -356,7 +356,7 @@ def test_plugin_potential_and_relative_image_goal():
 def test_periodic_positional_target_and_alternative_assignment():
     env = AtomicFabricationEnv(FAST, FabricationGoal(si_sites=(4,)))
     env.reset(seed=1)
-    from fabrication_gym.environments.goals import goal_metrics
+    from atomfab_gym.environments.goals import goal_metrics
 
     atom = 5
     point = env.md["unwrapped"][atom] + [env.lattice.box[0], 0, 0.08]
@@ -376,7 +376,7 @@ def test_periodic_positional_target_and_alternative_assignment():
 
 def test_extxyz_public_units_and_identity(tmp_path):
     from ase.io import read
-    from fabrication_gym.environments.episode_io import write_extxyz
+    from atomfab_gym.environments.episode_io import write_extxyz
 
     e = AtomicFabricationEnv(FAST)
     e.reset(seed=1)

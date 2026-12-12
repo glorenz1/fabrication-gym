@@ -1,66 +1,135 @@
-# Open-ended atomic fabrication in graphene
+# AtomFab Gym
 
-**Train an autonomous agent to construct an atomic structure of your choice by manipulating silicon dopants in graphene using a simulated electron beam.**
+AtomFab Gym is an open-source Gymnasium environment for reinforcement learning and autonomous atomic fabrication using simulated electron-beam manipulation. It enables researchers to construct user-defined atomic structures, investigate beam-action policies and develop reward functions for efficient atomic manipulation.
 
-You choose the sheet size, silicon pattern, learning algorithm and training budget. A single structure can be your entire project. Share what your agent built, where it struggled and the resources it used. The showcase leaves complexity, creativity and scientific usefulness to human judgment.
+On a periodic graphene sheet, an agent selects a silicon dopant, a neighboring carbon and an exposure. It observes the resulting configuration and decides where to aim next. The default simulator samples fast stochastic exchanges, misses and damage. Optional research environments model beam position, physical dwell, recoil and atomic relaxation.
 
-## Start with the fabrication showcase
+## Installation
 
-Open the structure showcase to draw a target and train an agent in the fast synthetic environment. Run these commands from the repository root.
+From a checkout with Python 3.11 or newer, run
 
 ```sh
 python3.11 -m venv .venv
 . .venv/bin/activate
-python -m pip install ".[notebook]"
-python -m jupyter lab notebooks/structure_showcase.ipynb
+python -m pip install .
 ```
 
-1. **Draw.** Run the first cell and click sites on the **Target Si** layer. To resize the sheet, set **Cells x/y** and click **Create blank cell** before drawing. Use **Import design** to open a saved structure.
-2. **Choose the starting difficulty.** Set **Start hops**, the action limit and the exposure budget. Mark protected or sensitive sites if desired. **Generate start** previews a randomized configuration. **Validate** checks graph reachability.
-3. **Train and submit.** Run the remaining cells with the small exposure learner or replace the training cell with your own policy. The notebook saves the drawing, declaration, training record, checkpoint, JSON results and playable HTML under `runs/my-structure` in the kernel’s working directory. Include any code or dependencies needed to reload your policy. [Structure showcase notebook](notebooks/structure_showcase.ipynb) · [Implement your own agent](docs/custom-agents.md)
+The CPU environment uses Gymnasium, NumPy, SciPy and ASE. Install `".[notebook]"` for notebooks and the interactive editor, `".[ppo]"` for optional masked PPO or `".[physics]"` for JAX and JAX MD. Combining extras works too, for example `python -m pip install ".[notebook,physics]"`.
 
-## Use the Python API
-
-For headless training, install `python -m pip install .`. Define a pattern using integer site IDs or load the same drawing from the designer with `StructureDesign.load("structure.json")`.
+## Quick start
 
 ```python
-from fabrication_gym import FabricationEnv, RunSettings, StructureDesign
+import gymnasium as gym
+import atomfab_gym
+from atomfab_gym import FabricationEnv, RunSettings, StructureDesign, decode_action
 
-design = StructureDesign("My trimer", nx=4, ny=4, target=(4, 5, 6), protected=(12,))
-settings = RunSettings(displacement=2, actions=24, exposure=40)
-with FabricationEnv(design, settings) as env:
+design = StructureDesign("Bent trimer", nx=2, ny=2, target=(0, 1, 7),
+                         protected=(6,), sensitive=(3, 4))
+settings = RunSettings(displacement=2, actions=18, exposure=32)
+
+with gym.make("atomfab_gym/Fabrication-v0", design=design, settings=settings,
+              render_mode="ansi") as env:
+    env.action_space.seed(42)
     obs, info = env.reset(seed=17)
-    action = int(obs["action_mask"].nonzero()[0][0])  # Replace with your policy.
-    obs, reward, terminated, truncated, info = env.step(action)
+    while True:
+        action = env.action_space.sample(mask=obs["action_mask"])
+        obs, reward, terminated, truncated, info = env.step(action)
+        print(decode_action(action), info["event"], reward)
+        if terminated or truncated:
+            break
+    print(env.render())
 ```
 
-After importing `fabrication_gym`, Gymnasium also accepts `gym.make("fabrication_gym/Fabrication-v0", design=design, settings=settings)`. The default environment runs with NumPy, SciPy, ASE and Gymnasium. [Policy interface and training recipes](docs/custom-agents.md) · [Package layout](docs/package-migration.md)
+`FabricationEnv(design, settings)` provides the same environment directly. Seed the policy or action space separately from the environment. Reset after either stopping flag. Use `render_mode="rgb_array"` for images.
 
-## What the structure showcase measures
+## Creating custom atomic structures
 
-Silicon substitutes for carbon on a periodic sheet. Each command selects one silicon, a neighboring carbon and 1–3 units of exposure. A synthetic event can produce an intended or unintended exchange, a miss or damage. Protected sites stay carbon. Separate silicon islands are valid when legal exchanges can reach the drawing.
+A sheet has `4 * nx * ny` zero-based sites. The target determines the conserved silicon count. Draw connected clusters, separate islands, rings or lettering in the [interactive notebook](notebooks/interactive_fabrication.ipynb), or supply sites directly.
 
-Formal evaluation freezes the target and settings, generates new starts and compares any selected reference controllers on the same stochastic scenarios. The report shows accuracy, exact completion, target geometry, initial and final matching distance, damage, exposure, actions, efficiency and computational time across trials. A graph-reachable pattern can still fail under stochastic dynamics. Experimental stability, feasibility and physical fabrication time require independent evidence. [Metric definitions and policy inputs](docs/evaluation.md)
+```python
+from atomfab_gym import FabricationEnv, RunSettings, StructureDesign
 
-## Run a fabrication example
+pair = StructureDesign("Pair", 3, 3, target=(4, 5), initial=(3, 5))
+islands = StructureDesign("Two islands", 3, 3, target=(4, 5, 24, 25),
+                          protected=(8, 9), sensitive=(20, 21))
+with FabricationEnv(pair, manual=True) as env:
+    obs, info = env.reset(seed=3)  # Use the explicit initial sites.
+with FabricationEnv(pair, RunSettings(displacement=3), targets=[pair, islands]) as env:
+    obs, info = env.reset(seed=3)  # Sample a target and a start three hops away.
+```
 
-Each example starts with editable target sites and budgets. Run the cells in order to see a randomized start, train an agent, compare it with reference controllers, and play any evaluation trial inside the notebook.
+Randomized starts use legal reverse exchanges. Manual starts must admit a path within both budgets. Protected carbon stays fixed and sensitive sites use different rates. Graph reachability alone establishes neither experimental stability nor the probability of success.
+
+## Actions and observations
+
+For `K` reserved silicon slots the space is `Discrete(9 * K)`. Select a persistent Si slot, one of its three ordered neighbors and 1–3 synthetic exposure units. `encode_action(slot, neighbor, exposure)`, `decode_action(action)` and `legal_actions(obs)` are available from `atomfab_gym`. The mask allows detours that increase target distance.
+
+Observations contain current and target occupancy, protection, atom IDs, connectivity, remaining budgets, transition probabilities and the legal command mask. Step diagnostics include requested and realized motion, beam position, exposure, distance and occupancy changes, model scope and reward components. See the [public interface](docs/custom-agents.md) for shapes, units and stopping rules.
+
+## Custom reward functions
+
+Pass `reward_weights=StructureRewards(exposure=0.2, action=0.05)` to tune the original objective. Alternatively supply a callback returning a number or named signed components. The environment sums the components and records them in `info["reward_terms"]`.
+
+```python
+from atomfab_gym import FabricationEnv, RewardTransition, StructureRewards
+
+def objective(t: RewardTransition):
+    return {"success": 10.0 * t.info["success"],
+            "exposure": -0.1 * t.info["step_exposure"],
+            "damage": -4.0 * (t.info["event"] == "damage")}
+
+with FabricationEnv(design, settings, reward_fn=objective) as env:
+    obs, _ = env.reset(seed=17)
+    obs, reward, terminated, truncated, info = env.step(env.action_space.sample(mask=obs["action_mask"]))
+```
+
+Callbacks receive read-only snapshots after the simulator has resolved the action. [Reward examples](docs/custom-agents.md#reward-functions) include sparse feedback, geometry and a Gymnasium wrapper.
+
+## Training autonomous agents
+
+The environment supports tabular learning, masked neural policies, graph models, planning and custom controllers. This example learns all three beam decisions through the public API.
+
+```python
+from atomfab_gym.agents.tabular_agent import Agent
+
+with FabricationEnv(design, settings) as env:
+    policy = Agent.train(env, steps=1024, seed=17)
+```
+
+The example table specializes to a single target. For variable targets, condition the policy on target occupancy and reserve enough silicon slots for the largest drawing.
+
+## Evaluation metrics
+
+```python
+from atomfab_gym.evaluation.policy import EvaluationPlan, evaluate
+
+plan = EvaluationPlan(design, settings, episodes=12)
+report = evaluate(plan, policy, seed=845319, baselines=("random", "greedy"))
+print(report["summaries"]["policy"])
+```
+
+The evaluator pairs starts, budgets, transition laws and stochastic streams. It measures target accuracy, exact completion, matching distance, damage, exposure, action count, efficiency, computational time and reliability independently of training reward. Use `comparators={"another policy": other_policy}` to compare your own agents. [Metric definitions and replay](docs/evaluation.md)
+
+## Example notebooks
+
+Run `python -m jupyter lab examples/trimer.ipynb` after installing the notebook extra. Examples train from scratch, display the structure, evaluate paired trials and show an interactive replay. They store generated artifacts in temporary directories outside the checkout.
 
 | Notebook | Experiment |
 |---|---|
-| [Bent silicon trimer](examples/trimer.ipynb) | Learn all three beam decisions using tabular Q-learning. |
-| [Six-site hexagon](examples/hexagon.ipynb) | Learn exposure while a greedy rule selects each neighboring site. |
-| [Two silicon islands](examples/islands.ipynb) | Build two disconnected pairs under the stochastic exchange scenario. |
-| [UTK lettering](examples/utk.ipynb) | Compare learned exposure and masked PPO on the same 12 starts for a 50-Si drawing. |
+| [Bent trimer](examples/trimer.ipynb) | Compare distance-shaped and completion-only Q-learning with the same task, seed and interaction count. |
+| [Hexagon](examples/hexagon.ipynb) | Compare full beam-action learning with an exposure learner using greedy spatial decisions. |
+| [Islands](examples/islands.ipynb) | Trace coordinated decisions across disconnected pairs and compare planners. |
+| [UTK lettering](examples/utk.ipynb) | Compare masked PPO, learned exposure, greedy control and planning for 50 Si atoms. Install `".[notebook,ppo]"`. |
 
-Open any example in the same JupyterLab session as the showcase. For UTK, install `python -m pip install ".[notebook,ppo]"` to run the PPO comparison.
+## Simulation backends and scientific limitations
 
-The four examples display results and playable animations inline. Checkpoints and reports use a temporary directory that is cleaned up when the kernel closes. To keep a particular file, copy it from the notebook's `out` directory while the kernel is open. [Release checks](docs/release-readiness.md)
+The default model uses synthetic categorical probabilities on fixed sites. Exposure has no validated conversion to physical fabrication time. A trained policy's performance is specific to its model and task distribution.
 
-## Optional research workflows
+The [beam physics notebook](notebooks/beam_physics.ipynb) explores electron-impact MD under fixed normal incidence. The [atomistic guide](notebooks/graphene_environment_guide.ipynb) traces rate sampling and product verification. Other backends include distance priors, literature rates, guided MD, hybrid atomistic models and experimental model interfaces. Each has its own applicability checks. Isolated-dopant evidence does not establish transfer to interacting silicon structures. [Scientific models and limitations](docs/scientific-backends.md)
 
-To study how a simulated electron impact moves individual atoms, open the beam experiment in `notebooks/hackathon.ipynb`. The research guide covers its physics dependencies, continuous beam control, molecular dynamics and historical benchmarks. [Research setup and notebooks](docs/scientific-backends.md#atomistic-notebooks)
+## Documentation and license
 
-## License
+- [Public API and training](docs/custom-agents.md) · [Independent evaluation](docs/evaluation.md)
+- [Migration from fabrication_gym](docs/package-migration.md) · [Regression results](docs/validation.md) · [Large structures](docs/large-structure-validation.md)
 
-The project uses the MIT License for its original code. The two bundled LAMMPS parameter tables and the rate formulas adapted from Putting Dune retain their upstream terms. The source files and accompanying licenses are listed in the third-party notices. [MIT License](LICENSE) · [Third-party notices](licenses/NOTICES.txt)
+Original code is distributed under the [MIT License](LICENSE). The two LAMMPS parameter tables and adapted Putting Dune rate formulas retain their upstream terms. See the [third-party notices](licenses/NOTICES.txt).

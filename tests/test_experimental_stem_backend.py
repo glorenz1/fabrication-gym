@@ -2,8 +2,8 @@ from dataclasses import replace
 import numpy as np
 import pytest
 from gymnasium.utils.env_checker import check_env
-from fabrication_gym.environments.research import FabricationConfig, AtomicFabricationEnv, CompactBeamActions
-from fabrication_gym.simulation.experimental_stem_backend import experimental_action_mask
+from atomfab_gym.environments.research import FabricationConfig, AtomicFabricationEnv, CompactBeamActions
+from atomfab_gym.simulation.experimental_stem_backend import experimental_action_mask
 
 
 def gym_env():
@@ -83,7 +83,7 @@ def test_supported_sampling_component_preserves_ids_and_masks():
 
 
 def test_unintended_protected_product_is_atomic():
-    from fabrication_gym.environments.goals import FabricationGoal
+    from atomfab_gym.environments.goals import FabricationGoal
 
     cfg = FabricationConfig.experimental()
     base = AtomicFabricationEnv(
@@ -117,7 +117,7 @@ def test_unintended_protected_product_is_atomic():
 
 
 def test_incompatible_machine_conditions():
-    from fabrication_gym.physics.probe import ScanningProbe
+    from atomfab_gym.physics.probe import ScanningProbe
 
     cfg = FabricationConfig.experimental(
         probe=ScanningProbe(current_pA=35, dwell_s_per_unit=1)

@@ -1,6 +1,6 @@
-# Large-structure validation for showcase.2
+# Historical validation on large structures
 
-The local `0.5.1rc2+showcase.2` build is ready for open-ended **synthetic, graph-based fabrication**. Participants can draw their own target, train or load a policy, and submit its replay and measured outcomes. The 50-Si lettering illustrates the range under a short training budget. Across 12 paired starts, graph planning finished 8 builds, learned exposure finished 5, greedy finished 1 and masked PPO finished 0. These runs characterize the supplied controllers at the stated difficulty and budget.
+These measurements describe the earlier synthetic simulator and its original training budgets. The 50-Si lettering illustrates the range under a short training budget. Across 12 paired starts, graph planning finished 8 builds, learned exposure finished 5, greedy finished 1 and masked PPO finished 0. These runs characterize the supplied controllers at the stated difficulty and budget.
 
 ## Designs
 
@@ -84,7 +84,7 @@ For evaluation, each entry is mean wall milliseconds per episode. Simulator time
 
 ### Graph storage and reset costs
 
-The previous custom workflow allocated dense adjacency and all-pairs distances, then recomputed distances on the editable region. The release builds periodic bonds from nearby pairs, uses a sparse adjacency graph and caches editable distances only to the K selected target sites. The participant simulator computes matching and legal commands directly. It avoids constructing legacy observation features that a compact policy never reads. Endpoint checking still evaluates all pairwise geometric constraints, in bounded row blocks.
+The previous custom workflow allocated dense adjacency and all-pairs distances, then recomputed distances on the editable region. The release builds periodic bonds from nearby pairs, uses a sparse adjacency graph and caches editable distances only to the K selected target sites. The policy simulator computes matching and legal commands directly. It avoids constructing legacy observation features that a compact policy never reads. Endpoint checking still evaluates all pairwise geometric constraints, in bounded row blocks.
 
 The profile used the same installed-package harness, drawings, CPU affinity, three reset seeds and up to 12 greedy steps per seed on both builds. Generation is the median of seven additional seeded draws. Reset, step and controller entries are medians measured separately. Graph storage counts distinct retained NumPy graph buffers after sampling, excluding policy caches, model weights, observations and runtime overhead. The constructor peak measures traced allocations. Process RSS includes other memory.
 
@@ -99,28 +99,22 @@ For UTK, retained graph buffers fell from 6,664,320 to 276,436 bytes. Storage sc
 
 Randomized start generation keeps unexplored alternatives when a reverse-swap walk reaches a dead end. The search remembers explored states and returns a start only at the declared displacement. Every accepted step is legal and raises exact matching distance by one. This samples randomized constructions without guaranteeing a uniform draw over configurations at that distance. Manual initial states still require a construction witness. An exhausted search reports impossibility when exhaustive, or a distinct search-limit error when bounded. Impossibility here concerns the monotone construction search. For old, external results, keep the original code version with the seed since generator changes can change a draw. The three previously shipped demonstrations replayed successfully.
 
-## Regression and participant checks
-
-The sole committed repository snapshot, `fdd55ab`, collected **220** distinct pytest cases. The previous open-ended tree contained all 220 plus nine showcase cases, totaling **229**. All 26 committed test files are byte-identical to the originals. The archived 0.5.1rc2 environment run recorded 219 passes and separately counted its research suite. The standalone baseline added a beam-geometry test and strengthened a replay assertion. No historical 238-case collection manifest was located, so the source of that earlier reported count is unresolved.
-
-This release independently reaches **238 unique passing cases**, with zero failures, skips or deselections. The four disjoint test runs emitted 74 warnings. Its nine new cases check sparse topology and protected paths against a dense reference, exact-start backtracking, all four large designs and geometric verification across block boundaries. Every case in the available 220- and 229-case inventories was exercised. The test inventory records the additions and the collection fingerprints. [Test inventory](test-inventory.json)
-
-The participant notebook executed all nine code cells outside the checkout using a clean install. The default run trained the exposure starter. Two more notebook runs imported the 10-Si drawing and completed the workflow using masked PPO and a custom observation-only policy. A live JupyterLab check imported the 50-Si UTK design, added a 51st silicon site, generated and validated an exact-distance start, and exported the edited drawing through the widget.
+## Historical replay checks
 
 Reloading all eight large-design checkpoints reproduced all 288 reported controller episodes, including the two shared baselines repeated for pairing checks. There were 192 distinct design/controller/seed combinations. The three earlier demonstrations also reproduced their 90 episode records. Every recorded trajectory and non-timing episode metric matched. An independent frame-based audit checked distances, occupancies, exposure, actions, efficiencies, damage, reliability, seed pairing and timing consistency across all 378 records. Offline browser checks opened all eight new HTML reports and exercised playback, episode selection and scrubbing.
 
-## Participant setup and reproduction
+## Policy setup and reproduction
 
-From the repository root with Python 3.11, run the following commands to start designing. CPU-only participants can use the default learned-exposure starter or their own policy.
+From the repository root with Python 3.11, run the following commands to start designing. The interactive notebook uses CPU-only tabular learning.
 
 ```sh
 python3.11 -m venv .venv
 . .venv/bin/activate
 python -m pip install ".[notebook]"
-python -m jupyter lab notebooks/structure_showcase.ipynb
+python -m jupyter lab notebooks/interactive_fabrication.ipynb
 ```
 
-Draw in the target layer or import your own JSON drawing. Choose start hops and budgets, generate and validate a preview, then run the remaining cells. To train both UTK agents and compare them on the original evaluation seeds, open the UTK notebook and run all cells. [Structure showcase notebook](../notebooks/structure_showcase.ipynb) · [UTK training and evaluation](../examples/utk.ipynb)
+Draw in the target layer or import your own JSON drawing. Choose start hops and budgets, generate and validate a preview, then run the remaining cells. To train both UTK agents and compare them on the original evaluation seeds, open the UTK notebook and run all cells. [Interactive fabrication notebook](../notebooks/interactive_fabrication.ipynb) · [UTK training and evaluation](../examples/utk.ipynb)
 
 ```sh
 python -m pip install ".[notebook,ppo]"

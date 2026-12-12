@@ -5,13 +5,13 @@ import gymnasium as gym
 from gymnasium.utils.env_checker import check_env
 import numpy as np
 import pytest
-from fabrication_gym.environments.research import AtomicFabricationEnv, CompactBeamActions, FabricationConfig, RelativeBeam
-from fabrication_gym.environments.tasks import HYBRID_PROFILES,PHYSICS_PROFILES,make_hackathon_env
-from fabrication_gym.simulation import literature_backend as rate, hybrid_products as product
-from fabrication_gym.evaluation.recoil_library import recording,search
-from fabrication_gym.physics.atomic_motion import AtomicMotion
-from fabrication_gym.evaluation.structural_analysis import analyze
-from fabrication_gym.physics.literature_rates import site_hazards
+from atomfab_gym.environments.research import AtomicFabricationEnv, CompactBeamActions, FabricationConfig, RelativeBeam
+from atomfab_gym.environments.tasks import HYBRID_PROFILES,PHYSICS_PROFILES,make_benchmark_env
+from atomfab_gym.simulation import literature_backend as rate, hybrid_products as product
+from atomfab_gym.evaluation.recoil_library import recording,search
+from atomfab_gym.physics.atomic_motion import AtomicMotion
+from atomfab_gym.evaluation.structural_analysis import analyze
+from atomfab_gym.physics.literature_rates import site_hazards
 
 
 def action(info):return int(np.flatnonzero(info['structural_action_mask'])[2])
@@ -19,7 +19,7 @@ def action(info):return int(np.flatnonzero(info['structural_action_mask'])[2])
 
 @pytest.mark.parametrize('profile',HYBRID_PROFILES)
 def test_hybrid_gym_profiles(profile):
-    with make_hackathon_env(profile) as env:
+    with make_benchmark_env(profile) as env:
         check_env(env,skip_render_check=True)
         _,i=env.reset(seed=6)
         assert i['model_applicability_mask'].sum()==(18 if profile==HYBRID_PROFILES[2] else 9)
@@ -28,7 +28,7 @@ def test_hybrid_gym_profiles(profile):
 @pytest.mark.parametrize('record',[True,False])
 def test_reduced_vacancy_force_and_checkpoint(tmp_path,monkeypatch,record):
     monkeypatch.setattr(rate,'next_hit',lambda rates,remaining,rng:(.7,1))
-    with make_hackathon_env(HYBRID_PROFILES[0],record=record) as env:
+    with make_benchmark_env(HYBRID_PROFILES[0],record=record) as env:
         _,i=env.reset(seed=5);b=env.unwrapped;shape=b.md['positions'].shape;state=deepcopy(b.np_random.bit_generator.state)
         o,r,t,tr,i=env.step(action(i));p=i['terminal_damage_product'];hit=i['action_receipt'];ids=np.array(p['active_ids'])
         assert p['verified'] and t and not tr and r<0 and not i['goal_complete']
@@ -54,7 +54,7 @@ def test_unresolved_damage_counted_once(monkeypatch):
     def knock(*args):calls.append(1);return .17,1
     def fail(*a,**k):raise FloatingPointError('nonfinite test fixture')
     monkeypatch.setattr(rate,'next_hit',knock);monkeypatch.setattr(product,'AtomicMotion',fail)
-    with make_hackathon_env(HYBRID_PROFILES[0]) as env:
+    with make_benchmark_env(HYBRID_PROFILES[0]) as env:
         _,i=env.reset(seed=3);o,r,t,tr,i=env.step(action(i));a=i['action_receipt']
         assert calls==[1] and t and not tr and env.observation_space.contains(o)
         assert a['damage_budget_increment']==1 and a['sampled_event']=='modeled carbon knock-on' and a['damage_failure_kind']=='numerical failure'
@@ -65,7 +65,7 @@ def test_unresolved_damage_counted_once(monkeypatch):
 def test_sampled_exchange_endpoint(monkeypatch,choice):
     events=iter([(.1,choice),(9.9,None)])
     monkeypatch.setattr(rate,'next_hit',lambda *args:next(events))
-    with make_hackathon_env(HYBRID_PROFILES[0]) as env:
+    with make_benchmark_env(HYBRID_PROFILES[0]) as env:
         _,i=env.reset(seed=1);b=env.unwrapped;s=b.structure.site.copy();si=np.flatnonzero(b.species==14)[0]
         ids=np.flatnonzero(b.structure.graph[si]);target=s[ids[0]]
         a=np.flatnonzero((env._commands()[:,1]==target)&(env._commands()[:,2]==2))[0]
@@ -82,7 +82,7 @@ def test_exchange_failure_no_retry(monkeypatch,numerical):
         if numerical:raise FloatingPointError('bad force')
         return None,'rejected endpoint'
     monkeypatch.setattr(rate,'realize_and_hold',fail)
-    with make_hackathon_env(HYBRID_PROFILES[1]) as e:
+    with make_benchmark_env(HYBRID_PROFILES[1]) as e:
         _,i=e.reset(seed=12);o,r,t,tr,i=e.step(action(i));a=i['action_receipt']
         assert len(a['sampled_events'])==1 and not a['sampled_events'][0]['realized']
         assert t==numerical and tr!=numerical and not a['goal_complete'] and e.observation_space.contains(o)
@@ -90,7 +90,7 @@ def test_exchange_failure_no_retry(monkeypatch,numerical):
 
 
 def test_multi_shared_carbon_and_domain_exit(monkeypatch):
-    with make_hackathon_env(HYBRID_PROFILES[2]) as env:
+    with make_benchmark_env(HYBRID_PROFILES[2]) as env:
         _,i=env.reset(seed=2);b=env.unwrapped
         # Hold an ideal, fully registered two-hop scaffold fixed during preparation.
         # A relaxed close pair may reconstruct before a beam action can be offered.
@@ -128,7 +128,7 @@ def test_checkpoint_continuation_and_relative_beam(tmp_path):
 
 def test_first_event_law_seeded_identical():
     for seed in (122,210):
-        with make_hackathon_env(PHYSICS_PROFILES[1]) as old,make_hackathon_env(HYBRID_PROFILES[1]) as new:
+        with make_benchmark_env(PHYSICS_PROFILES[1]) as old,make_benchmark_env(HYBRID_PROFILES[1]) as new:
             _,i=old.reset(seed=seed);new.reset(seed=seed)
             for _ in range(6):
                 a=action(i);_,_,t,tr,i=old.step(a);_,_,tt,cc,j=new.step(a)
@@ -140,7 +140,7 @@ def test_first_event_law_seeded_identical():
 
 
 def test_independent_rates_normal_fixed_focus(monkeypatch):
-    with make_hackathon_env(HYBRID_PROFILES[2]) as env:
+    with make_benchmark_env(HYBRID_PROFILES[2]) as env:
         _,i=env.reset(seed=10);b=env.unwrapped
         owners,atoms=rate.channels(b);seen=[]
         def observe(rates,remaining,rng):seen.append(rates.copy());return remaining,None
@@ -155,7 +155,7 @@ def test_independent_rates_normal_fixed_focus(monkeypatch):
 
 def test_vacancy_verifier_separates_missing_from_ambiguous(monkeypatch):
     monkeypatch.setattr(rate,'next_hit',lambda *x:(.15,1))
-    with make_hackathon_env(HYBRID_PROFILES[0]) as e:
+    with make_benchmark_env(HYBRID_PROFILES[0]) as e:
         _,i=e.reset(seed=7);e.step(action(i));b=e.unwrapped;p=deepcopy(b.terminal_damage_product)
         assert p['verified'];product.validate_saved_product(b,p)
         corrupt=deepcopy(p);corrupt['frames'][-1]['forces_eV_A'].append([0,0,0])
@@ -181,7 +181,7 @@ def test_readonly_recording_retrieval(tmp_path):
 
 def test_vacancy_replay_uses_only_active_ids(monkeypatch):
     monkeypatch.setattr(rate,'next_hit',lambda *x:(.25,1))
-    with make_hackathon_env(HYBRID_PROFILES[0],record=True) as env:
+    with make_benchmark_env(HYBRID_PROFILES[0],record=True) as env:
         _,i=env.reset(seed=5);env.step(action(i));b=env.unwrapped
         fig=b.render();v=b.terminal_damage_product;assert len(fig.frames)==len(v['frames'])+1
         for k,f in enumerate(fig.frames):
@@ -195,7 +195,7 @@ def test_sampled_knockon_survives_realizer_exception(monkeypatch):
     monkeypatch.setattr(rate,'next_hit',lambda *args:(.4,1))
     def unavailable(*args):raise RuntimeError('back-end allocation failed')
     monkeypatch.setattr(product,'realize_vacancy',unavailable)
-    with make_hackathon_env(HYBRID_PROFILES[0]) as env:
+    with make_benchmark_env(HYBRID_PROFILES[0]) as env:
         _,i=env.reset(seed=11);_,r,t,tr,i=env.step(action(i));a=i['action_receipt']
         assert t and not tr and a['sampled_event']=='modeled carbon knock-on' and a['action_category']=='numerical failure'
         assert a['damage_budget_increment']==1 and a['damage_classification']=='unresolved damage product'

@@ -4,12 +4,12 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from fabrication_gym.environments.research import AtomicFabricationEnv, FabricationConfig, RelativeBeam
-from fabrication_gym.physics.atomic_motion import MotionConfig
-from fabrication_gym.evaluation.beam_experiment import BeamSetting, probability_summary, run_beam_scan, select_pair
-from fabrication_gym.physics.probe import ScanningProbe
-from fabrication_gym.evaluation.benchmarks import controller
-from fabrication_gym.environments.research import FabricationGoal
+from atomfab_gym.environments.research import AtomicFabricationEnv, FabricationConfig, RelativeBeam
+from atomfab_gym.physics.atomic_motion import MotionConfig
+from atomfab_gym.evaluation.beam_experiment import BeamSetting, probability_summary, run_beam_scan, select_pair
+from atomfab_gym.physics.probe import ScanningProbe
+from atomfab_gym.evaluation.benchmarks import controller
+from atomfab_gym.environments.research import FabricationGoal
 
 
 def config(**kwargs):
@@ -64,8 +64,8 @@ def test_relative_invalid_request_keeps_requested_and_charged_separate():
 
 
 def test_relative_action_reaches_the_sampler_and_checkpoint(monkeypatch, tmp_path):
-    from fabrication_gym.environments import atomistic as research_env
-    from fabrication_gym.physics.impact_motion import recoil_schedule
+    from atomfab_gym.environments import atomistic as research_env
+    from atomfab_gym.physics.impact_motion import recoil_schedule
     seen = []
     def observe(engine, carbon, exposure, direction, rng, **kwargs):
         seen.append((carbon, exposure, kwargs["focus"].copy()))
@@ -135,7 +135,7 @@ def test_paired_scan_denominators_and_zero_current():
 
 def test_geometry_places_off_pair_anchor_at_the_commanded_focus():
     from matplotlib import pyplot as plt
-    from fabrication_gym.visualization.beam_plots import geometry
+    from atomfab_gym.visualization.beam_plots import geometry
 
     with AtomicFabricationEnv(config()) as env:
         env.reset(seed=42)
@@ -153,9 +153,9 @@ def test_geometry_places_off_pair_anchor_at_the_commanded_focus():
 
 
 def test_real_recoil_ledger_and_unresolved_damage():
-    from fabrication_gym.physics.units import FS
-    from fabrication_gym.evaluation.beam_experiment import pair_exposure
-    from fabrication_gym.physics.beam_model import ELEMENTARY_CHARGE_C
+    from atomfab_gym.physics.units import FS
+    from atomfab_gym.evaluation.beam_experiment import pair_exposure
+    from atomfab_gym.physics.beam_model import ELEMENTARY_CHARGE_C
     cfg = replace(config(), probe=ScanningProbe(current_pA=35.))
     with AtomicFabricationEnv(cfg) as e:
         e.reset(seed=42)
@@ -180,7 +180,7 @@ def test_real_recoil_ledger_and_unresolved_damage():
 
 
 def test_protected_focus_cannot_be_reached_from_an_unprotected_anchor():
-    from fabrication_gym.environments.research import FabricationGoal
+    from atomfab_gym.environments.research import FabricationGoal
     with AtomicFabricationEnv(config(), FabricationGoal(si_sites=(4,), protected_atoms=(6,))) as e:
         _, info = e.reset(seed=6)
         assert not info["anchor_mask"][6]

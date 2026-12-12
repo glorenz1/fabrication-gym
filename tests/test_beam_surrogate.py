@@ -3,11 +3,11 @@ import numpy as np
 import pytest
 from gymnasium.utils.env_checker import check_env
 from scipy.constants import elementary_charge
-from fabrication_gym.environments.research import AtomicFabricationEnv, CompactBeamActions, FabricationConfig, Specimen
-from fabrication_gym.simulation.beam_surrogate import irradiate, apply_product
-from fabrication_gym.simulation.beam_transition_model import Prediction, EVENTS, CollisionContext
-from fabrication_gym.environments.goals import FabricationGoal
-from fabrication_gym.physics.probe import ScanningProbe
+from atomfab_gym.environments.research import AtomicFabricationEnv, CompactBeamActions, FabricationConfig, Specimen
+from atomfab_gym.simulation.beam_surrogate import irradiate, apply_product
+from atomfab_gym.simulation.beam_transition_model import Prediction, EVENTS, CollisionContext
+from atomfab_gym.environments.goals import FabricationGoal
+from atomfab_gym.physics.probe import ScanningProbe
 
 
 def make(current):

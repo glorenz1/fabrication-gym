@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from fabrication_gym.visualization.beam_overlay import BeamGeometry, RECOIL_SCALE_FS, recorded_recoil, recoil_traces
+from atomfab_gym.visualization.beam_overlay import BeamGeometry, RECOIL_SCALE_FS, recorded_recoil, recoil_traces
 
 
 def points(trace):
@@ -53,10 +53,10 @@ def test_recoil_uses_struck_atom_and_instantaneous_hit_history():
 
 
 def test_renderer_uses_recorded_incidence_index():
-    from fabrication_gym.physics.atomic_motion import MotionConfig
-    from fabrication_gym.physics.probe import ScanningProbe
-    from fabrication_gym.environments.research_config import FabricationConfig
-    from fabrication_gym.environments.atomistic import AtomicFabricationEnv
+    from atomfab_gym.physics.atomic_motion import MotionConfig
+    from atomfab_gym.physics.probe import ScanningProbe
+    from atomfab_gym.environments.research_config import FabricationConfig
+    from atomfab_gym.environments.atomistic import AtomicFabricationEnv
 
     cfg = FabricationConfig(mode="impact_motion", motion=MotionConfig(
         directions=((0,0,1), (0,-3,4)), impact_steps=2, hold_steps=2, stride=1),

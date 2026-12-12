@@ -5,17 +5,17 @@ import numpy as np
 import pytest
 from gymnasium.utils.env_checker import check_env
 
-from fabrication_gym.physics.compact_tersoff import checked
-from fabrication_gym.environments.research import CompactBeamActions, FabricationConfig, RelativeBeam
-from fabrication_gym.physics import background_damage as bg
-from fabrication_gym.simulation import literature_backend as beam
-from fabrication_gym.environments.tasks import FABRICATION_PROFILES, make_hackathon_env, choose_action, task_case, variant_count
-from fabrication_gym.environments.research_config import Specimen
+from atomfab_gym.physics.compact_tersoff import checked
+from atomfab_gym.environments.research import CompactBeamActions, FabricationConfig, RelativeBeam
+from atomfab_gym.physics import background_damage as bg
+from atomfab_gym.simulation import literature_backend as beam
+from atomfab_gym.environments.tasks import FABRICATION_PROFILES, make_benchmark_env, choose_action, task_case, variant_count
+from atomfab_gym.environments.research_config import Specimen
 
 
 @pytest.mark.parametrize("task",FABRICATION_PROFILES)
 def test_new_profiles_and_masks(task):
-    with make_hackathon_env(task,split="validation",observation="full") as env:
+    with make_benchmark_env(task,split="validation",observation="full") as env:
         check_env(env,skip_render_check=True)
         obs,info=env.reset(seed=15)
         assert env.observation_space.contains(obs)
@@ -44,7 +44,7 @@ def test_layout_partitions_and_witnesses():
 
 def test_force_kernel_updates_coordinates_and_types():
     for layout in (0,1):
-        with make_hackathon_env('hybrid_multi_si_independent_v1',variant=layout,optimized=True) as env:
+        with make_benchmark_env('hybrid_multi_si_independent_v1',variant=layout,optimized=True) as env:
             env.reset(seed=1);m=env.unwrapped.engine.model
             for amount in (0,.07):
                 x=env.unwrapped.md['unwrapped']+np.random.default_rng(172).normal(size=(96,3))*amount
@@ -61,7 +61,7 @@ def test_pristine_phonon_cross_section():
 
 
 def test_background_population_and_normalization():
-    with make_hackathon_env(FABRICATION_PROFILES[-1],background_damage=bg.MODEL) as env:
+    with make_benchmark_env(FABRICATION_PROFILES[-1],background_damage=bg.MODEL) as env:
         env.reset(seed=4);b=env.unwrapped
         owner,near=beam.channels(b);far,extra=bg.background_rates(b,b.md['positions'][near[0]])
         assert len(set(near))==9 and len(far)>0 and set(near).isdisjoint(far)
@@ -86,7 +86,7 @@ def test_rare_background_below_ulp():
 
 def test_background_vacancy_restores(tmp_path,monkeypatch):
     monkeypatch.setattr(bg,'sample_with_background',lambda rates,n,dwell,rng:(.5,2*n+1))
-    with make_hackathon_env(FABRICATION_PROFILES[0],record=True,background_damage=bg.MODEL) as env:
+    with make_benchmark_env(FABRICATION_PROFILES[0],record=True,background_damage=bg.MODEL) as env:
         _,info=env.reset(seed=17);b=env.unwrapped
         o,r,t,tr,i=env.step(int(np.flatnonzero(info['action_mask'])[0]))
         p=b.terminal_damage_product
@@ -100,7 +100,7 @@ def test_background_vacancy_restores(tmp_path,monkeypatch):
 
 
 def test_separate_domains_and_relative_control():
-    with make_hackathon_env(FABRICATION_PROFILES[-1],relative_beam=RelativeBeam(1.5,(.1,10.))) as env:
+    with make_benchmark_env(FABRICATION_PROFILES[-1],relative_beam=RelativeBeam(1.5,(.1,10.))) as env:
         _,i=env.reset(seed=3);b=env.unwrapped
         assert i['model_anchor_mask'].sum()==9
         ring=beam.channels(b)[1]
@@ -110,9 +110,9 @@ def test_separate_domains_and_relative_control():
 
 
 def test_three_si_domain_exit_and_exposure(monkeypatch):
-    from fabrication_gym.environments.research import AtomicFabricationEnv, FabricationGoal
+    from atomfab_gym.environments.research import AtomicFabricationEnv, FabricationGoal
     # In this 96-site periodic cell all allowed triples have no in-domain onward edge.
-    from fabrication_gym.environments.lattice import Lattice
+    from atomfab_gym.environments.lattice import Lattice
     l=Lattice(6,4)
     sites=next(s for s in combinations(range(96),3) if all(l.hops[a,b]>=8 and
         np.linalg.norm(l.delta(l.positions[a]-l.positions[b])[:2])>=8 for a,b in combinations(s,2)))
@@ -129,7 +129,7 @@ def test_three_si_domain_exit_and_exposure(monkeypatch):
 
 
 def test_checkpoint_and_recording_do_not_change_draws(tmp_path):
-    with make_hackathon_env(FABRICATION_PROFILES[2],record=True) as a, make_hackathon_env(FABRICATION_PROFILES[2]) as b:
+    with make_benchmark_env(FABRICATION_PROFILES[2],record=True) as a, make_benchmark_env(FABRICATION_PROFILES[2]) as b:
         _,info=a.reset(seed=903);b.reset(seed=903)
         path=tmp_path/'intact.npz';a.save(path)
         with CompactBeamActions.load(path) as restored:
@@ -141,7 +141,7 @@ def test_checkpoint_and_recording_do_not_change_draws(tmp_path):
 
 
 def test_disabled_background_preserves_original_draws():
-    with make_hackathon_env('hybrid_single_si_navigation_v1') as a, make_hackathon_env('hybrid_single_si_navigation_v1',optimized=False,background_damage=None) as b:
+    with make_benchmark_env('hybrid_single_si_navigation_v1') as a, make_benchmark_env('hybrid_single_si_navigation_v1',optimized=False,background_damage=None) as b:
         _,i=a.reset(seed=902);b.reset(seed=902)
         for _ in range(5):
             action=choose_action(a,'dose_aware',np.random.default_rng(0))

@@ -4,9 +4,9 @@ import pytest
 import gymnasium as gym
 from gymnasium.utils.env_checker import check_env
 
-from fabrication_gym.environments.assembly import GrapheneStructureEnv
-from fabrication_gym.environments.lattice import generate_target
-from fabrication_gym.simulation.training_transitions import ExchangeRates
+from atomfab_gym.environments.assembly import GrapheneStructureEnv
+from atomfab_gym.environments.lattice import generate_target
+from atomfab_gym.simulation.training_transitions import ExchangeRates
 
 
 def test_gym_invalid_budget_and_seeded_replay():
@@ -66,7 +66,7 @@ def test_unstable_geometry_cannot_complete_or_collect_progress(monkeypatch):
 
 
 def test_plotly_episode_and_raw_export(tmp_path):
-    from fabrication_gym.visualization.rendering import save_structure_episode
+    from atomfab_gym.visualization.rendering import save_structure_episode
     e = GrapheneStructureEnv(record=True)
     e.reset(seed=2)
     slot, d = np.unravel_index(e.gains.argmax(), (3,3))

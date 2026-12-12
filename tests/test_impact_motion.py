@@ -1,8 +1,8 @@
 import numpy as np
-from fabrication_gym.physics.atomic_motion import MotionConfig
-from fabrication_gym.environments.assembly import GrapheneStructureEnv
-from fabrication_gym.agents.structure_policy import choose
-from fabrication_gym.environments.lattice import Lattice, TargetStructure
+from atomfab_gym.physics.atomic_motion import MotionConfig
+from atomfab_gym.environments.assembly import GrapheneStructureEnv
+from atomfab_gym.agents.structure_policy import choose
+from atomfab_gym.environments.lattice import Lattice, TargetStructure
 
 
 def experiment(energy):

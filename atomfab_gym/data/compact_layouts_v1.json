@@ -1,0 +1,3497 @@
+{
+  "version": "compact_layouts_v1",
+  "model": "hybrid_interacting_si_v1",
+  "numerics": "compact_v1",
+  "scenarios": [
+    "favorable",
+    "nominal",
+    "conservative"
+  ],
+  "families": {
+    "adjacent_dimer": {
+      "train": [
+        {
+          "id": "adjacent_dimer-train-0-30",
+          "family": "adjacent_dimer",
+          "split": "train",
+          "variant": 0,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            30,
+            43
+          ],
+          "target": [
+            30,
+            41
+          ],
+          "protected": [
+            28
+          ],
+          "witness": [
+            [
+              43,
+              42
+            ],
+            [
+              42,
+              41
+            ]
+          ],
+          "signature": "6561fe7fef81a6426b08c551b519c712c0d7bb2691a25d78071e6e4631843296",
+          "difficulty": "beginner",
+          "exposure_budget": 150,
+          "episode_steps": 82,
+          "witness_lower_bound": 0.18270738553840235,
+          "intermediate_si_sites": [
+            [
+              30,
+              42
+            ],
+            [
+              30,
+              41
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "adjacent_dimer-train-1-0",
+          "family": "adjacent_dimer",
+          "split": "train",
+          "variant": 1,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            20,
+            32
+          ],
+          "target": [
+            32,
+            33
+          ],
+          "protected": [
+            7
+          ],
+          "witness": [
+            [
+              20,
+              19
+            ],
+            [
+              32,
+              33
+            ],
+            [
+              19,
+              32
+            ]
+          ],
+          "signature": "40282415b9455e97770c2d172e6ee4e02794c35d2e2757326e7cf481852bd8b8",
+          "difficulty": "intermediate",
+          "exposure_budget": 175,
+          "episode_steps": 88,
+          "witness_lower_bound": 0.09229158651656147,
+          "intermediate_si_sites": [
+            [
+              19,
+              32
+            ],
+            [
+              19,
+              33
+            ],
+            [
+              32,
+              33
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "adjacent_dimer-train-2-0",
+          "family": "adjacent_dimer",
+          "split": "train",
+          "variant": 2,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            3,
+            6
+          ],
+          "target": [
+            4,
+            39
+          ],
+          "protected": [
+            15,
+            37
+          ],
+          "witness": [
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              4,
+              39
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "signature": "bf5dcc90dd9c9ec5e6e90e4d224ea9cd0a37c73e472171af2ed35d2bbc3c091b",
+          "difficulty": "advanced",
+          "exposure_budget": 190,
+          "episode_steps": 94,
+          "witness_lower_bound": 0.04947555258903019,
+          "intermediate_si_sites": [
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              39
+            ],
+            [
+              4,
+              39
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "adjacent_dimer-train-3-30",
+          "family": "adjacent_dimer",
+          "split": "train",
+          "variant": 3,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            16,
+            39
+          ],
+          "target": [
+            3,
+            4
+          ],
+          "protected": [
+            12
+          ],
+          "witness": [
+            [
+              16,
+              3
+            ],
+            [
+              39,
+              4
+            ]
+          ],
+          "signature": "2196f91a60e6c6567bc13b7c61b4402ea89e1e557444415749a0451ee9fc4ed3",
+          "difficulty": "beginner",
+          "exposure_budget": 155,
+          "episode_steps": 82,
+          "witness_lower_bound": 0.17418314080627187,
+          "intermediate_si_sites": [
+            [
+              3,
+              39
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "adjacent_dimer-train-4-1",
+          "family": "adjacent_dimer",
+          "split": "train",
+          "variant": 4,
+          "nx": 6,
+          "ny": 4,
+          "initial": [
+            61,
+            73
+          ],
+          "target": [
+            60,
+            61
+          ],
+          "protected": [
+            79
+          ],
+          "witness": [
+            [
+              73,
+              58
+            ],
+            [
+              58,
+              59
+            ],
+            [
+              59,
+              60
+            ]
+          ],
+          "signature": "e550a07117681e19ca3b116becba0599e625baaa49c0d172794d896a6dd51a00",
+          "difficulty": "intermediate",
+          "exposure_budget": 170,
+          "episode_steps": 88,
+          "witness_lower_bound": 0.1203376027765292,
+          "intermediate_si_sites": [
+            [
+              61,
+              58
+            ],
+            [
+              61,
+              59
+            ],
+            [
+              61,
+              60
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "adjacent_dimer-train-5-2",
+          "family": "adjacent_dimer",
+          "split": "train",
+          "variant": 5,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            24,
+            44
+          ],
+          "target": [
+            22,
+            33
+          ],
+          "protected": [
+            13,
+            25
+          ],
+          "witness": [
+            [
+              24,
+              23
+            ],
+            [
+              23,
+              22
+            ],
+            [
+              44,
+              31
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              32,
+              33
+            ]
+          ],
+          "signature": "a76938b619e1b521ab9d944b1879a45b3f731f176012c50b58a944c3609c8df2",
+          "difficulty": "advanced",
+          "exposure_budget": 215,
+          "episode_steps": 100,
+          "witness_lower_bound": 0.07015816269533169,
+          "intermediate_si_sites": [
+            [
+              23,
+              44
+            ],
+            [
+              22,
+              44
+            ],
+            [
+              22,
+              31
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              22,
+              33
+            ]
+          ],
+          "target_retained_1ps": true
+        }
+      ],
+      "validation": [
+        {
+          "id": "adjacent_dimer-validation-0-31",
+          "family": "adjacent_dimer",
+          "split": "validation",
+          "variant": 0,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            25,
+            28
+          ],
+          "target": [
+            14,
+            15
+          ],
+          "protected": [
+            17
+          ],
+          "witness": [
+            [
+              25,
+              14
+            ],
+            [
+              28,
+              15
+            ]
+          ],
+          "signature": "e728ec790297f8062133abbbdcaad057648c15b555a34e381f329d1c356d1e02",
+          "difficulty": "beginner",
+          "exposure_budget": 150,
+          "episode_steps": 82,
+          "witness_lower_bound": 0.18270595175731746,
+          "intermediate_si_sites": [
+            [
+              14,
+              28
+            ],
+            [
+              14,
+              15
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "adjacent_dimer-validation-1-0",
+          "family": "adjacent_dimer",
+          "split": "validation",
+          "variant": 1,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            4,
+            38
+          ],
+          "target": [
+            2,
+            3
+          ],
+          "protected": [
+            37
+          ],
+          "witness": [
+            [
+              38,
+              1
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "signature": "e1301301c6b8f837fd2b70f0cc7362729e41f973b1313a06f29e0839d41ef0a3",
+          "difficulty": "intermediate",
+          "exposure_budget": 175,
+          "episode_steps": 88,
+          "witness_lower_bound": 0.12973544923281877,
+          "intermediate_si_sites": [
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "adjacent_dimer-validation-2-4",
+          "family": "adjacent_dimer",
+          "split": "validation",
+          "variant": 2,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            11,
+            26
+          ],
+          "target": [
+            0,
+            1
+          ],
+          "protected": [
+            9,
+            22
+          ],
+          "witness": [
+            [
+              11,
+              0
+            ],
+            [
+              26,
+              37
+            ],
+            [
+              37,
+              38
+            ],
+            [
+              38,
+              1
+            ]
+          ],
+          "signature": "e2408bdf0cb87818f783a6deaefe47e4630ccea4ea0341673ca29ea59913d031",
+          "difficulty": "advanced",
+          "exposure_budget": 190,
+          "episode_steps": 94,
+          "witness_lower_bound": 0.07988630792017815,
+          "intermediate_si_sites": [
+            [
+              0,
+              26
+            ],
+            [
+              0,
+              37
+            ],
+            [
+              0,
+              38
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "target_retained_1ps": true
+        }
+      ],
+      "held_out": [
+        {
+          "id": "adjacent_dimer-held_out-0-31",
+          "family": "adjacent_dimer",
+          "split": "held_out",
+          "variant": 0,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            20,
+            29
+          ],
+          "target": [
+            18,
+            29
+          ],
+          "protected": [
+            21
+          ],
+          "witness": [
+            [
+              20,
+              19
+            ],
+            [
+              19,
+              18
+            ]
+          ],
+          "signature": "69a47543d6d271e39bd4b34a24f0e0af527ba9b435a16de5a8ad0c652b49d736",
+          "difficulty": "beginner",
+          "exposure_budget": 150,
+          "episode_steps": 82,
+          "witness_lower_bound": 0.17484055596927578,
+          "intermediate_si_sites": [
+            [
+              19,
+              29
+            ],
+            [
+              18,
+              29
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "adjacent_dimer-held_out-1-0",
+          "family": "adjacent_dimer",
+          "split": "held_out",
+          "variant": 1,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            25,
+            37
+          ],
+          "target": [
+            37,
+            38
+          ],
+          "protected": [
+            4
+          ],
+          "witness": [
+            [
+              37,
+              38
+            ],
+            [
+              25,
+              26
+            ],
+            [
+              26,
+              37
+            ]
+          ],
+          "signature": "ee281bfe80b4c751ce3ad3e3a9c99f7e3cb11a3a05691619cfe8ae62f6ae85e9",
+          "difficulty": "intermediate",
+          "exposure_budget": 175,
+          "episode_steps": 88,
+          "witness_lower_bound": 0.13191640367883328,
+          "intermediate_si_sites": [
+            [
+              25,
+              38
+            ],
+            [
+              26,
+              38
+            ],
+            [
+              37,
+              38
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "adjacent_dimer-held_out-2-5",
+          "family": "adjacent_dimer",
+          "split": "held_out",
+          "variant": 2,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            17,
+            32
+          ],
+          "target": [
+            32,
+            33
+          ],
+          "protected": [
+            9,
+            37
+          ],
+          "witness": [
+            [
+              32,
+              33
+            ],
+            [
+              17,
+              18
+            ],
+            [
+              18,
+              19
+            ],
+            [
+              19,
+              32
+            ]
+          ],
+          "signature": "e3f87bc3113321f318e1f6cb935ce8ae59a5f18480293e2eedd102f0cf2602c0",
+          "difficulty": "advanced",
+          "exposure_budget": 190,
+          "episode_steps": 94,
+          "witness_lower_bound": 0.09022927300978346,
+          "intermediate_si_sites": [
+            [
+              17,
+              33
+            ],
+            [
+              18,
+              33
+            ],
+            [
+              19,
+              33
+            ],
+            [
+              32,
+              33
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "adjacent_dimer-held_out-3-30",
+          "family": "adjacent_dimer",
+          "split": "held_out",
+          "variant": 3,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            25,
+            36
+          ],
+          "target": [
+            25,
+            26
+          ],
+          "protected": [
+            21
+          ],
+          "witness": [
+            [
+              36,
+              37
+            ],
+            [
+              37,
+              26
+            ]
+          ],
+          "signature": "8e2f565ca75137409db91971aeae5d3301c8325b2ebb05480a785681c66345d3",
+          "difficulty": "beginner",
+          "exposure_budget": 155,
+          "episode_steps": 82,
+          "witness_lower_bound": 0.18270738503318296,
+          "intermediate_si_sites": [
+            [
+              25,
+              37
+            ],
+            [
+              25,
+              26
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "adjacent_dimer-held_out-4-1",
+          "family": "adjacent_dimer",
+          "split": "held_out",
+          "variant": 4,
+          "nx": 6,
+          "ny": 4,
+          "initial": [
+            56,
+            58
+          ],
+          "target": [
+            55,
+            56
+          ],
+          "protected": [
+            41
+          ],
+          "witness": [
+            [
+              56,
+              55
+            ],
+            [
+              58,
+              57
+            ],
+            [
+              57,
+              56
+            ]
+          ],
+          "signature": "5c1acf46062fe9c9e208449147bfbb124d9dc04596fb5c0022f8649a570d7f1e",
+          "difficulty": "intermediate",
+          "exposure_budget": 170,
+          "episode_steps": 88,
+          "witness_lower_bound": 0.13207161429748077,
+          "intermediate_si_sites": [
+            [
+              55,
+              58
+            ],
+            [
+              55,
+              57
+            ],
+            [
+              55,
+              56
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "adjacent_dimer-held_out-5-3",
+          "family": "adjacent_dimer",
+          "split": "held_out",
+          "variant": 5,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            6,
+            42
+          ],
+          "target": [
+            43,
+            44
+          ],
+          "protected": [
+            5,
+            28
+          ],
+          "witness": [
+            [
+              42,
+              43
+            ],
+            [
+              43,
+              44
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              8,
+              43
+            ]
+          ],
+          "signature": "fc1d79a71a9b4133ac7d79b2133e4a2142149daa4c5790edc153d450ca47fb59",
+          "difficulty": "advanced",
+          "exposure_budget": 215,
+          "episode_steps": 100,
+          "witness_lower_bound": 0.0650230000925841,
+          "intermediate_si_sites": [
+            [
+              6,
+              43
+            ],
+            [
+              6,
+              44
+            ],
+            [
+              7,
+              44
+            ],
+            [
+              8,
+              44
+            ],
+            [
+              43,
+              44
+            ]
+          ],
+          "target_retained_1ps": true
+        }
+      ]
+    },
+    "connected_trimer": {
+      "train": [
+        {
+          "id": "connected_trimer-train-0-0",
+          "family": "connected_trimer",
+          "split": "train",
+          "variant": 0,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            1,
+            11,
+            13
+          ],
+          "target": [
+            0,
+            1,
+            2
+          ],
+          "protected": [],
+          "witness": [
+            [
+              11,
+              0
+            ],
+            [
+              13,
+              2
+            ]
+          ],
+          "signature": "86573712384f416bdbbc7d679f90f7bdb01308e10a381974f8e5a8bdd9c3d1d4",
+          "difficulty": "beginner",
+          "exposure_budget": 150,
+          "episode_steps": 82,
+          "witness_lower_bound": 0.12557346010298548,
+          "intermediate_si_sites": [
+            [
+              1,
+              0,
+              13
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "connected_trimer-train-1-1",
+          "family": "connected_trimer",
+          "split": "train",
+          "variant": 1,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            24,
+            37,
+            40
+          ],
+          "target": [
+            25,
+            26,
+            37
+          ],
+          "protected": [
+            34
+          ],
+          "witness": [
+            [
+              40,
+              27
+            ],
+            [
+              27,
+              26
+            ],
+            [
+              24,
+              25
+            ]
+          ],
+          "signature": "4fc07f2862496480cbc2a9b92c437e3249a6f3957256f612c304cb6c5dd40ff1",
+          "difficulty": "intermediate",
+          "exposure_budget": 175,
+          "episode_steps": 88,
+          "witness_lower_bound": 0.041627739990646256,
+          "intermediate_si_sites": [
+            [
+              24,
+              37,
+              27
+            ],
+            [
+              24,
+              37,
+              26
+            ],
+            [
+              25,
+              37,
+              26
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "connected_trimer-train-2-1",
+          "family": "connected_trimer",
+          "split": "train",
+          "variant": 2,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            15,
+            23,
+            29
+          ],
+          "target": [
+            14,
+            15,
+            28
+          ],
+          "protected": [
+            6
+          ],
+          "witness": [
+            [
+              23,
+              12
+            ],
+            [
+              29,
+              28
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              13,
+              14
+            ]
+          ],
+          "signature": "f854802f26205517fe5e3f52384e60caca34bd44729c251054f98ae2a8cd7387",
+          "difficulty": "advanced",
+          "exposure_budget": 190,
+          "episode_steps": 94,
+          "witness_lower_bound": 0.0402502983443443,
+          "intermediate_si_sites": [
+            [
+              15,
+              12,
+              29
+            ],
+            [
+              15,
+              12,
+              28
+            ],
+            [
+              15,
+              13,
+              28
+            ],
+            [
+              15,
+              14,
+              28
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "connected_trimer-train-3-0",
+          "family": "connected_trimer",
+          "split": "train",
+          "variant": 3,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            24,
+            34,
+            47
+          ],
+          "target": [
+            24,
+            34,
+            35
+          ],
+          "protected": [],
+          "witness": [
+            [
+              47,
+              36
+            ],
+            [
+              36,
+              35
+            ]
+          ],
+          "signature": "39aed0886130d14bd1ea57b0fd74d22ce9c54657928e0b4527992392a08475fd",
+          "difficulty": "beginner",
+          "exposure_budget": 155,
+          "episode_steps": 82,
+          "witness_lower_bound": 0.09740260791665684,
+          "intermediate_si_sites": [
+            [
+              24,
+              34,
+              36
+            ],
+            [
+              24,
+              34,
+              35
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "connected_trimer-train-4-0",
+          "family": "connected_trimer",
+          "split": "train",
+          "variant": 4,
+          "nx": 6,
+          "ny": 4,
+          "initial": [
+            51,
+            84,
+            86
+          ],
+          "target": [
+            67,
+            84,
+            85
+          ],
+          "protected": [
+            69
+          ],
+          "witness": [
+            [
+              51,
+              68
+            ],
+            [
+              68,
+              67
+            ],
+            [
+              86,
+              85
+            ]
+          ],
+          "signature": "086b0acc365015f5a4347de981e7e36ebb322d69539d33b1c38c17a2a1bb62a4",
+          "difficulty": "intermediate",
+          "exposure_budget": 170,
+          "episode_steps": 88,
+          "witness_lower_bound": 0.06192318029296289,
+          "intermediate_si_sites": [
+            [
+              68,
+              84,
+              86
+            ],
+            [
+              67,
+              84,
+              86
+            ],
+            [
+              67,
+              84,
+              85
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "connected_trimer-train-5-3",
+          "family": "connected_trimer",
+          "split": "train",
+          "variant": 5,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            2,
+            25,
+            40
+          ],
+          "target": [
+            2,
+            3,
+            13
+          ],
+          "protected": [
+            38
+          ],
+          "witness": [
+            [
+              40,
+              39
+            ],
+            [
+              39,
+              4
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              25,
+              14
+            ],
+            [
+              14,
+              13
+            ]
+          ],
+          "signature": "708ddf49f0217253e3c9d22d6c510d860efd86ead15a649fc97483547be68801",
+          "difficulty": "advanced",
+          "exposure_budget": 215,
+          "episode_steps": 100,
+          "witness_lower_bound": 0.017387365039673773,
+          "intermediate_si_sites": [
+            [
+              2,
+              25,
+              39
+            ],
+            [
+              2,
+              25,
+              4
+            ],
+            [
+              2,
+              25,
+              3
+            ],
+            [
+              2,
+              14,
+              3
+            ],
+            [
+              2,
+              13,
+              3
+            ]
+          ],
+          "target_retained_1ps": true
+        }
+      ],
+      "validation": [
+        {
+          "id": "connected_trimer-validation-0-1",
+          "family": "connected_trimer",
+          "split": "validation",
+          "variant": 0,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            29,
+            32,
+            41
+          ],
+          "target": [
+            29,
+            30,
+            31
+          ],
+          "protected": [],
+          "witness": [
+            [
+              41,
+              30
+            ],
+            [
+              32,
+              31
+            ]
+          ],
+          "signature": "9d8bc154b8a7db146ac6469e7364fd8afeae9c8e221b6ff3a7045bab280514b9",
+          "difficulty": "beginner",
+          "exposure_budget": 150,
+          "episode_steps": 82,
+          "witness_lower_bound": 0.08520543807843228,
+          "intermediate_si_sites": [
+            [
+              29,
+              32,
+              30
+            ],
+            [
+              29,
+              31,
+              30
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "connected_trimer-validation-1-1",
+          "family": "connected_trimer",
+          "split": "validation",
+          "variant": 1,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            2,
+            14,
+            22
+          ],
+          "target": [
+            2,
+            12,
+            13
+          ],
+          "protected": [
+            0
+          ],
+          "witness": [
+            [
+              22,
+              23
+            ],
+            [
+              23,
+              12
+            ],
+            [
+              14,
+              13
+            ]
+          ],
+          "signature": "a2c41eddfb32dd25307f361360738b282a5c4bcbfdab3e707a626d4ac2d7b062",
+          "difficulty": "intermediate",
+          "exposure_budget": 175,
+          "episode_steps": 88,
+          "witness_lower_bound": 0.059318969904473995,
+          "intermediate_si_sites": [
+            [
+              2,
+              14,
+              23
+            ],
+            [
+              2,
+              14,
+              12
+            ],
+            [
+              2,
+              13,
+              12
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "connected_trimer-validation-2-0",
+          "family": "connected_trimer",
+          "split": "validation",
+          "variant": 2,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            33,
+            43,
+            47
+          ],
+          "target": [
+            34,
+            45,
+            46
+          ],
+          "protected": [
+            42
+          ],
+          "witness": [
+            [
+              47,
+              46
+            ],
+            [
+              43,
+              44
+            ],
+            [
+              44,
+              45
+            ],
+            [
+              33,
+              34
+            ]
+          ],
+          "signature": "0e2ceabfde0e1cc9dddd89ca9838a63fe00245c6490f1219b1b7ae1c0e389d08",
+          "difficulty": "advanced",
+          "exposure_budget": 190,
+          "episode_steps": 94,
+          "witness_lower_bound": 0.021302270558581388,
+          "intermediate_si_sites": [
+            [
+              33,
+              43,
+              46
+            ],
+            [
+              33,
+              44,
+              46
+            ],
+            [
+              33,
+              45,
+              46
+            ],
+            [
+              34,
+              45,
+              46
+            ]
+          ],
+          "target_retained_1ps": true
+        }
+      ],
+      "held_out": [
+        {
+          "id": "connected_trimer-held_out-0-1",
+          "family": "connected_trimer",
+          "split": "held_out",
+          "variant": 0,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            42,
+            44,
+            46
+          ],
+          "target": [
+            43,
+            44,
+            45
+          ],
+          "protected": [],
+          "witness": [
+            [
+              46,
+              45
+            ],
+            [
+              42,
+              43
+            ]
+          ],
+          "signature": "c25a6c988f5c6129d5580b9314588505a5b54f409abecef5fec8f52286879357",
+          "difficulty": "beginner",
+          "exposure_budget": 150,
+          "episode_steps": 82,
+          "witness_lower_bound": 0.11929347728573503,
+          "intermediate_si_sites": [
+            [
+              42,
+              44,
+              45
+            ],
+            [
+              43,
+              44,
+              45
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "connected_trimer-held_out-1-0",
+          "family": "connected_trimer",
+          "split": "held_out",
+          "variant": 1,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            22,
+            32,
+            35
+          ],
+          "target": [
+            33,
+            34,
+            35
+          ],
+          "protected": [
+            14
+          ],
+          "witness": [
+            [
+              32,
+              33
+            ],
+            [
+              33,
+              34
+            ],
+            [
+              22,
+              33
+            ]
+          ],
+          "signature": "85789de7b2e2f7144559b5e0c32d01e0401c7af54d6a68b0233091548e41df29",
+          "difficulty": "intermediate",
+          "exposure_budget": 175,
+          "episode_steps": 88,
+          "witness_lower_bound": 0.03077638440960124,
+          "intermediate_si_sites": [
+            [
+              22,
+              33,
+              35
+            ],
+            [
+              22,
+              34,
+              35
+            ],
+            [
+              33,
+              34,
+              35
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "connected_trimer-held_out-2-1",
+          "family": "connected_trimer",
+          "split": "held_out",
+          "variant": 2,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            22,
+            32,
+            44
+          ],
+          "target": [
+            19,
+            31,
+            32
+          ],
+          "protected": [
+            29
+          ],
+          "witness": [
+            [
+              32,
+              19
+            ],
+            [
+              44,
+              31
+            ],
+            [
+              22,
+              33
+            ],
+            [
+              33,
+              32
+            ]
+          ],
+          "signature": "767eef4a26d463201a4bf9300c2d9a807bbca14635d46c7f8bf50017a8b8a665",
+          "difficulty": "advanced",
+          "exposure_budget": 190,
+          "episode_steps": 94,
+          "witness_lower_bound": 0.03224010379469121,
+          "intermediate_si_sites": [
+            [
+              22,
+              19,
+              44
+            ],
+            [
+              22,
+              19,
+              31
+            ],
+            [
+              33,
+              19,
+              31
+            ],
+            [
+              32,
+              19,
+              31
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "connected_trimer-held_out-3-30",
+          "family": "connected_trimer",
+          "split": "held_out",
+          "variant": 3,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            1,
+            3,
+            14
+          ],
+          "target": [
+            2,
+            3,
+            13
+          ],
+          "protected": [
+            46
+          ],
+          "witness": [
+            [
+              14,
+              13
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "signature": "0016cbc8f96a7e05fe00c24767ad0e64435302ac2b3d1bee0e5420de37675682",
+          "difficulty": "beginner",
+          "exposure_budget": 155,
+          "episode_steps": 82,
+          "witness_lower_bound": 0.09740369172738642,
+          "intermediate_si_sites": [
+            [
+              1,
+              3,
+              13
+            ],
+            [
+              2,
+              3,
+              13
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "connected_trimer-held_out-4-1",
+          "family": "connected_trimer",
+          "split": "held_out",
+          "variant": 4,
+          "nx": 6,
+          "ny": 4,
+          "initial": [
+            6,
+            10,
+            23
+          ],
+          "target": [
+            7,
+            24,
+            25
+          ],
+          "protected": [
+            28
+          ],
+          "witness": [
+            [
+              23,
+              24
+            ],
+            [
+              10,
+              25
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "signature": "fe534a7b3219e5db0c65d0e0f61537e53cdd8c47d4d0acb76e161d2db03043e4",
+          "difficulty": "intermediate",
+          "exposure_budget": 170,
+          "episode_steps": 88,
+          "witness_lower_bound": 0.0485718226385745,
+          "intermediate_si_sites": [
+            [
+              6,
+              10,
+              24
+            ],
+            [
+              6,
+              25,
+              24
+            ],
+            [
+              7,
+              25,
+              24
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "connected_trimer-held_out-5-3",
+          "family": "connected_trimer",
+          "split": "held_out",
+          "variant": 5,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            5,
+            11,
+            13
+          ],
+          "target": [
+            1,
+            2,
+            3
+          ],
+          "protected": [
+            28,
+            29
+          ],
+          "witness": [
+            [
+              11,
+              0
+            ],
+            [
+              13,
+              2
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "signature": "87b9c18b8edc80f85da8971b514bb5333c02ec1ed998996b4115ffc16db7d5b7",
+          "difficulty": "advanced",
+          "exposure_budget": 215,
+          "episode_steps": 100,
+          "witness_lower_bound": 0.020582911630212523,
+          "intermediate_si_sites": [
+            [
+              5,
+              0,
+              13
+            ],
+            [
+              5,
+              0,
+              2
+            ],
+            [
+              4,
+              0,
+              2
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              3,
+              1,
+              2
+            ]
+          ],
+          "target_retained_1ps": true
+        }
+      ]
+    },
+    "linear_trimer": {
+      "train": [
+        {
+          "id": "linear_trimer-train-0-0",
+          "family": "linear_trimer",
+          "split": "train",
+          "variant": 0,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            3,
+            12,
+            21
+          ],
+          "target": [
+            2,
+            12,
+            22
+          ],
+          "protected": [],
+          "witness": [
+            [
+              3,
+              2
+            ],
+            [
+              21,
+              22
+            ]
+          ],
+          "signature": "626ccc2644cc616d24b17db8c66e96534b2a823220937ba4df6a982c8fbe97e8",
+          "difficulty": "beginner",
+          "exposure_budget": 150,
+          "episode_steps": 82,
+          "witness_lower_bound": 0.2697789491884096,
+          "intermediate_si_sites": [
+            [
+              2,
+              12,
+              21
+            ],
+            [
+              2,
+              12,
+              22
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "linear_trimer-train-1-2",
+          "family": "linear_trimer",
+          "split": "train",
+          "variant": 1,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            6,
+            20,
+            29
+          ],
+          "target": [
+            6,
+            18,
+            30
+          ],
+          "protected": [
+            43
+          ],
+          "witness": [
+            [
+              20,
+              19
+            ],
+            [
+              19,
+              18
+            ],
+            [
+              29,
+              30
+            ]
+          ],
+          "signature": "1a032db2c2f7f7d8562df61fece0870a64049f10f0c6a821433ed1fa1f0f2873",
+          "difficulty": "intermediate",
+          "exposure_budget": 175,
+          "episode_steps": 88,
+          "witness_lower_bound": 0.08974118619968563,
+          "intermediate_si_sites": [
+            [
+              6,
+              19,
+              29
+            ],
+            [
+              6,
+              18,
+              29
+            ],
+            [
+              6,
+              18,
+              30
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "linear_trimer-train-2-1",
+          "family": "linear_trimer",
+          "split": "train",
+          "variant": 2,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            0,
+            2,
+            17
+          ],
+          "target": [
+            11,
+            13,
+            15
+          ],
+          "protected": [
+            40
+          ],
+          "witness": [
+            [
+              17,
+              16
+            ],
+            [
+              16,
+              15
+            ],
+            [
+              2,
+              13
+            ],
+            [
+              0,
+              11
+            ]
+          ],
+          "signature": "7a0c398f795db33eaa57c5f0a55f8e1d770d5eed86baadeb4d31d341f7bffcea",
+          "difficulty": "advanced",
+          "exposure_budget": 190,
+          "episode_steps": 94,
+          "witness_lower_bound": 0.09633350965007229,
+          "intermediate_si_sites": [
+            [
+              0,
+              2,
+              16
+            ],
+            [
+              0,
+              2,
+              15
+            ],
+            [
+              0,
+              13,
+              15
+            ],
+            [
+              11,
+              13,
+              15
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "linear_trimer-train-3-1",
+          "family": "linear_trimer",
+          "split": "train",
+          "variant": 3,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            18,
+            44,
+            46
+          ],
+          "target": [
+            30,
+            44,
+            46
+          ],
+          "protected": [],
+          "witness": [
+            [
+              18,
+              29
+            ],
+            [
+              29,
+              30
+            ]
+          ],
+          "signature": "b056eac821d746d1a4445f557e22f0d77eb75e86f3e866cea7623bc1a3673a23",
+          "difficulty": "beginner",
+          "exposure_budget": 155,
+          "episode_steps": 82,
+          "witness_lower_bound": 0.3434760440863531,
+          "intermediate_si_sites": [
+            [
+              29,
+              44,
+              46
+            ],
+            [
+              30,
+              44,
+              46
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "linear_trimer-train-4-0",
+          "family": "linear_trimer",
+          "split": "train",
+          "variant": 4,
+          "nx": 6,
+          "ny": 4,
+          "initial": [
+            25,
+            42,
+            90
+          ],
+          "target": [
+            10,
+            26,
+            90
+          ],
+          "protected": [
+            23
+          ],
+          "witness": [
+            [
+              25,
+              10
+            ],
+            [
+              42,
+              41
+            ],
+            [
+              41,
+              26
+            ]
+          ],
+          "signature": "b28b9ce4db7cdbdc10113bb0c7713ea939f087ac9fce1381f069cac13b5f8c4e",
+          "difficulty": "intermediate",
+          "exposure_budget": 170,
+          "episode_steps": 88,
+          "witness_lower_bound": 0.1743383126884913,
+          "intermediate_si_sites": [
+            [
+              10,
+              42,
+              90
+            ],
+            [
+              10,
+              41,
+              90
+            ],
+            [
+              10,
+              26,
+              90
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "linear_trimer-train-5-0",
+          "family": "linear_trimer",
+          "split": "train",
+          "variant": 5,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            16,
+            35,
+            46
+          ],
+          "target": [
+            0,
+            2,
+            46
+          ],
+          "protected": [
+            39
+          ],
+          "witness": [
+            [
+              35,
+              36
+            ],
+            [
+              36,
+              47
+            ],
+            [
+              47,
+              0
+            ],
+            [
+              16,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "signature": "7e49001cd156b2c4a37aeb3ecde82b154d25866370d21dd4ab4f9b2106dd78f6",
+          "difficulty": "advanced",
+          "exposure_budget": 215,
+          "episode_steps": 100,
+          "witness_lower_bound": 0.047013583831006955,
+          "intermediate_si_sites": [
+            [
+              16,
+              36,
+              46
+            ],
+            [
+              16,
+              47,
+              46
+            ],
+            [
+              16,
+              0,
+              46
+            ],
+            [
+              3,
+              0,
+              46
+            ],
+            [
+              2,
+              0,
+              46
+            ]
+          ],
+          "target_retained_1ps": true
+        }
+      ],
+      "validation": [
+        {
+          "id": "linear_trimer-validation-0-2",
+          "family": "linear_trimer",
+          "split": "validation",
+          "variant": 0,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            16,
+            27,
+            39
+          ],
+          "target": [
+            4,
+            16,
+            28
+          ],
+          "protected": [],
+          "witness": [
+            [
+              39,
+              4
+            ],
+            [
+              27,
+              28
+            ]
+          ],
+          "signature": "ec40b06de17cb09cefb16d2cee734ecf755a5ab0ada604fcdca587c3c71fba24",
+          "difficulty": "beginner",
+          "exposure_budget": 150,
+          "episode_steps": 82,
+          "witness_lower_bound": 0.2493248243415657,
+          "intermediate_si_sites": [
+            [
+              16,
+              27,
+              4
+            ],
+            [
+              16,
+              28,
+              4
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "linear_trimer-validation-1-1",
+          "family": "linear_trimer",
+          "split": "validation",
+          "variant": 1,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            4,
+            18,
+            21
+          ],
+          "target": [
+            4,
+            6,
+            20
+          ],
+          "protected": [
+            38
+          ],
+          "witness": [
+            [
+              18,
+              17
+            ],
+            [
+              17,
+              6
+            ],
+            [
+              21,
+              20
+            ]
+          ],
+          "signature": "e1783ba057c1c9768f24bd82553947cfed15816409f019a4e890e0105733a628",
+          "difficulty": "intermediate",
+          "exposure_budget": 175,
+          "episode_steps": 88,
+          "witness_lower_bound": 0.14769053813141544,
+          "intermediate_si_sites": [
+            [
+              4,
+              17,
+              21
+            ],
+            [
+              4,
+              6,
+              21
+            ],
+            [
+              4,
+              6,
+              20
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "linear_trimer-validation-2-5",
+          "family": "linear_trimer",
+          "split": "validation",
+          "variant": 2,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            8,
+            11,
+            19
+          ],
+          "target": [
+            10,
+            18,
+            20
+          ],
+          "protected": [
+            33
+          ],
+          "witness": [
+            [
+              8,
+              7
+            ],
+            [
+              11,
+              10
+            ],
+            [
+              19,
+              18
+            ],
+            [
+              7,
+              20
+            ]
+          ],
+          "signature": "2199630e4300305c7cf117a8e03d0fe5b7ee869256e0d0c1680b756917812628",
+          "difficulty": "advanced",
+          "exposure_budget": 190,
+          "episode_steps": 94,
+          "witness_lower_bound": 0.08507709263281465,
+          "intermediate_si_sites": [
+            [
+              7,
+              11,
+              19
+            ],
+            [
+              7,
+              10,
+              19
+            ],
+            [
+              7,
+              10,
+              18
+            ],
+            [
+              20,
+              10,
+              18
+            ]
+          ],
+          "target_retained_1ps": true
+        }
+      ],
+      "held_out": [
+        {
+          "id": "linear_trimer-held_out-0-2",
+          "family": "linear_trimer",
+          "split": "held_out",
+          "variant": 0,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            23,
+            32,
+            34
+          ],
+          "target": [
+            23,
+            31,
+            33
+          ],
+          "protected": [],
+          "witness": [
+            [
+              32,
+              31
+            ],
+            [
+              34,
+              33
+            ]
+          ],
+          "signature": "77dd25ddf74628720393eeb3e223c9593f656f6dd352d91b9faa218c5ae926b5",
+          "difficulty": "beginner",
+          "exposure_budget": 150,
+          "episode_steps": 82,
+          "witness_lower_bound": 0.28193062315447526,
+          "intermediate_si_sites": [
+            [
+              23,
+              31,
+              34
+            ],
+            [
+              23,
+              31,
+              33
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "linear_trimer-held_out-1-4",
+          "family": "linear_trimer",
+          "split": "held_out",
+          "variant": 1,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            25,
+            28,
+            42
+          ],
+          "target": [
+            14,
+            28,
+            30
+          ],
+          "protected": [
+            37
+          ],
+          "witness": [
+            [
+              25,
+              14
+            ],
+            [
+              42,
+              41
+            ],
+            [
+              41,
+              30
+            ]
+          ],
+          "signature": "c3f09231330c4832842cf2d1016d3158e25411ec7846172ea4167f5cbc123109",
+          "difficulty": "intermediate",
+          "exposure_budget": 175,
+          "episode_steps": 88,
+          "witness_lower_bound": 0.17228680510769376,
+          "intermediate_si_sites": [
+            [
+              14,
+              28,
+              42
+            ],
+            [
+              14,
+              28,
+              41
+            ],
+            [
+              14,
+              28,
+              30
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "linear_trimer-held_out-2-0",
+          "family": "linear_trimer",
+          "split": "held_out",
+          "variant": 2,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            19,
+            21,
+            40
+          ],
+          "target": [
+            18,
+            20,
+            28
+          ],
+          "protected": [
+            32
+          ],
+          "witness": [
+            [
+              19,
+              18
+            ],
+            [
+              21,
+              20
+            ],
+            [
+              40,
+              27
+            ],
+            [
+              27,
+              28
+            ]
+          ],
+          "signature": "81cba5e20d677ab1e3195304a13276bec24082bc314933660c6a408ac3d03b53",
+          "difficulty": "advanced",
+          "exposure_budget": 190,
+          "episode_steps": 94,
+          "witness_lower_bound": 0.13270055186447402,
+          "intermediate_si_sites": [
+            [
+              18,
+              21,
+              40
+            ],
+            [
+              18,
+              20,
+              40
+            ],
+            [
+              18,
+              20,
+              27
+            ],
+            [
+              18,
+              20,
+              28
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "linear_trimer-held_out-3-0",
+          "family": "linear_trimer",
+          "split": "held_out",
+          "variant": 3,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            13,
+            16,
+            42
+          ],
+          "target": [
+            3,
+            5,
+            13
+          ],
+          "protected": [],
+          "witness": [
+            [
+              16,
+              3
+            ],
+            [
+              42,
+              5
+            ]
+          ],
+          "signature": "69dff02a6388e4a9587f1d4768d2a34f312556e84f901972952c6e19aebd63b4",
+          "difficulty": "beginner",
+          "exposure_budget": 155,
+          "episode_steps": 82,
+          "witness_lower_bound": 0.2465235736044719,
+          "intermediate_si_sites": [
+            [
+              13,
+              3,
+              42
+            ],
+            [
+              13,
+              3,
+              5
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "linear_trimer-held_out-4-3",
+          "family": "linear_trimer",
+          "split": "held_out",
+          "variant": 4,
+          "nx": 6,
+          "ny": 4,
+          "initial": [
+            34,
+            51,
+            83
+          ],
+          "target": [
+            35,
+            51,
+            67
+          ],
+          "protected": [
+            20
+          ],
+          "witness": [
+            [
+              83,
+              84
+            ],
+            [
+              84,
+              67
+            ],
+            [
+              34,
+              35
+            ]
+          ],
+          "signature": "33f19c618ed97989079d6caba323deda2c598cb56d950e7be111c8d9bfb49f27",
+          "difficulty": "intermediate",
+          "exposure_budget": 170,
+          "episode_steps": 88,
+          "witness_lower_bound": 0.18479958370788171,
+          "intermediate_si_sites": [
+            [
+              34,
+              51,
+              84
+            ],
+            [
+              34,
+              51,
+              67
+            ],
+            [
+              35,
+              51,
+              67
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "linear_trimer-held_out-5-0",
+          "family": "linear_trimer",
+          "split": "held_out",
+          "variant": 5,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            3,
+            17,
+            38
+          ],
+          "target": [
+            5,
+            7,
+            39
+          ],
+          "protected": [
+            27
+          ],
+          "witness": [
+            [
+              17,
+              6
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "signature": "adad2db93517ccb66438709d260f4ebec0cb724b73efbb763ccfcea5550eb8c2",
+          "difficulty": "advanced",
+          "exposure_budget": 215,
+          "episode_steps": 100,
+          "witness_lower_bound": 0.04001829037794566,
+          "intermediate_si_sites": [
+            [
+              3,
+              6,
+              38
+            ],
+            [
+              3,
+              6,
+              39
+            ],
+            [
+              3,
+              7,
+              39
+            ],
+            [
+              4,
+              7,
+              39
+            ],
+            [
+              5,
+              7,
+              39
+            ]
+          ],
+          "target_retained_1ps": true
+        }
+      ]
+    },
+    "chevron": {
+      "train": [
+        {
+          "id": "chevron-train-0-0",
+          "family": "chevron",
+          "split": "train",
+          "variant": 0,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            4,
+            43,
+            47
+          ],
+          "target": [
+            4,
+            8,
+            36
+          ],
+          "protected": [],
+          "witness": [
+            [
+              43,
+              8
+            ],
+            [
+              47,
+              36
+            ]
+          ],
+          "signature": "d5c23a51a2712acd103570c265ddf2c3247bd8ba64e0d6f00d9cbd4c25a8a040",
+          "difficulty": "beginner",
+          "exposure_budget": 150,
+          "episode_steps": 82,
+          "witness_lower_bound": 0.48751218920904266,
+          "intermediate_si_sites": [
+            [
+              4,
+              8,
+              47
+            ],
+            [
+              4,
+              8,
+              36
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "chevron-train-1-7",
+          "family": "chevron",
+          "split": "train",
+          "variant": 1,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            9,
+            31,
+            41
+          ],
+          "target": [
+            8,
+            42,
+            44
+          ],
+          "protected": [
+            27
+          ],
+          "witness": [
+            [
+              9,
+              8
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              31,
+              44
+            ]
+          ],
+          "signature": "f81fe5c49f5616310585a5a37cd0d23762862c077ea783969060a25eef0be482",
+          "difficulty": "intermediate",
+          "exposure_budget": 175,
+          "episode_steps": 88,
+          "witness_lower_bound": 0.15230698752064553,
+          "intermediate_si_sites": [
+            [
+              8,
+              31,
+              41
+            ],
+            [
+              8,
+              31,
+              42
+            ],
+            [
+              8,
+              44,
+              42
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "chevron-train-2-1",
+          "family": "chevron",
+          "split": "train",
+          "variant": 2,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            8,
+            28,
+            40
+          ],
+          "target": [
+            20,
+            28,
+            42
+          ],
+          "protected": [
+            16
+          ],
+          "witness": [
+            [
+              8,
+              7
+            ],
+            [
+              40,
+              41
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              7,
+              20
+            ]
+          ],
+          "signature": "d6ace6a886be80813210f9359283749d55220f3ddacea141e7400bef00a139e2",
+          "difficulty": "advanced",
+          "exposure_budget": 190,
+          "episode_steps": 94,
+          "witness_lower_bound": 0.244859621959535,
+          "intermediate_si_sites": [
+            [
+              7,
+              28,
+              40
+            ],
+            [
+              7,
+              28,
+              41
+            ],
+            [
+              7,
+              28,
+              42
+            ],
+            [
+              20,
+              28,
+              42
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "chevron-train-3-0",
+          "family": "chevron",
+          "split": "train",
+          "variant": 3,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            14,
+            26,
+            30
+          ],
+          "target": [
+            14,
+            26,
+            28
+          ],
+          "protected": [],
+          "witness": [
+            [
+              30,
+              29
+            ],
+            [
+              29,
+              28
+            ]
+          ],
+          "signature": "429aef1b5eacb03b2ac5df6cb99f2517fe32200f3c03e73ba9cc79509395d7c2",
+          "difficulty": "beginner",
+          "exposure_budget": 155,
+          "episode_steps": 82,
+          "witness_lower_bound": 0.25305621314547677,
+          "intermediate_si_sites": [
+            [
+              14,
+              26,
+              29
+            ],
+            [
+              14,
+              26,
+              28
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "chevron-train-4-1",
+          "family": "chevron",
+          "split": "train",
+          "variant": 4,
+          "nx": 6,
+          "ny": 4,
+          "initial": [
+            6,
+            54,
+            74
+          ],
+          "target": [
+            5,
+            69,
+            89
+          ],
+          "protected": [
+            91
+          ],
+          "witness": [
+            [
+              6,
+              5
+            ],
+            [
+              74,
+              89
+            ],
+            [
+              54,
+              69
+            ]
+          ],
+          "signature": "e4816fa949890835014090ca66f6de125ff862bd454e7bf1fb4bd0a9a2f819f8",
+          "difficulty": "intermediate",
+          "exposure_budget": 170,
+          "episode_steps": 88,
+          "witness_lower_bound": 0.4455425256638143,
+          "intermediate_si_sites": [
+            [
+              5,
+              54,
+              74
+            ],
+            [
+              5,
+              54,
+              89
+            ],
+            [
+              5,
+              69,
+              89
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "chevron-train-5-0",
+          "family": "chevron",
+          "split": "train",
+          "variant": 5,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            6,
+            20,
+            42
+          ],
+          "target": [
+            7,
+            9,
+            43
+          ],
+          "protected": [
+            41
+          ],
+          "witness": [
+            [
+              20,
+              7
+            ],
+            [
+              42,
+              43
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "signature": "3eb157dd6a77715fa57e8389f2adaa17b6a9414189fea0a31be388ab3a0a610c",
+          "difficulty": "advanced",
+          "exposure_budget": 215,
+          "episode_steps": 100,
+          "witness_lower_bound": 0.02461705118445485,
+          "intermediate_si_sites": [
+            [
+              6,
+              7,
+              42
+            ],
+            [
+              6,
+              7,
+              43
+            ],
+            [
+              6,
+              8,
+              43
+            ],
+            [
+              6,
+              9,
+              43
+            ],
+            [
+              7,
+              9,
+              43
+            ]
+          ],
+          "target_retained_1ps": true
+        }
+      ],
+      "validation": [
+        {
+          "id": "chevron-validation-0-0",
+          "family": "chevron",
+          "split": "validation",
+          "variant": 0,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            24,
+            42,
+            45
+          ],
+          "target": [
+            25,
+            41,
+            45
+          ],
+          "protected": [],
+          "witness": [
+            [
+              42,
+              41
+            ],
+            [
+              24,
+              25
+            ]
+          ],
+          "signature": "2cd7883b224612b7209eb2b9bfa938de90263435983a8aacfaf5653d73b61e36",
+          "difficulty": "beginner",
+          "exposure_budget": 150,
+          "episode_steps": 82,
+          "witness_lower_bound": 0.5331708980601395,
+          "intermediate_si_sites": [
+            [
+              24,
+              41,
+              45
+            ],
+            [
+              25,
+              41,
+              45
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "chevron-validation-1-2",
+          "family": "chevron",
+          "split": "validation",
+          "variant": 1,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            14,
+            29,
+            37
+          ],
+          "target": [
+            15,
+            27,
+            29
+          ],
+          "protected": [
+            4
+          ],
+          "witness": [
+            [
+              37,
+              26
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              14,
+              15
+            ]
+          ],
+          "signature": "63f2f65b3fb5cc7dc864c24d3e836432a1123f1a8679729b7b2b79a8e83ae608",
+          "difficulty": "intermediate",
+          "exposure_budget": 175,
+          "episode_steps": 88,
+          "witness_lower_bound": 0.11763275858389313,
+          "intermediate_si_sites": [
+            [
+              14,
+              29,
+              26
+            ],
+            [
+              14,
+              29,
+              27
+            ],
+            [
+              15,
+              29,
+              27
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "chevron-validation-2-2",
+          "family": "chevron",
+          "split": "validation",
+          "variant": 2,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            0,
+            16,
+            39
+          ],
+          "target": [
+            13,
+            39,
+            47
+          ],
+          "protected": [
+            24
+          ],
+          "witness": [
+            [
+              16,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              13
+            ],
+            [
+              0,
+              47
+            ]
+          ],
+          "signature": "ba878b0294b9224f443b065a4f62e2ebfbcfcaef228c8c82e2781c9df54f724b",
+          "difficulty": "advanced",
+          "exposure_budget": 190,
+          "episode_steps": 94,
+          "witness_lower_bound": 0.11878985213109472,
+          "intermediate_si_sites": [
+            [
+              0,
+              3,
+              39
+            ],
+            [
+              0,
+              2,
+              39
+            ],
+            [
+              0,
+              13,
+              39
+            ],
+            [
+              47,
+              13,
+              39
+            ]
+          ],
+          "target_retained_1ps": true
+        }
+      ],
+      "held_out": [
+        {
+          "id": "chevron-held_out-0-0",
+          "family": "chevron",
+          "split": "held_out",
+          "variant": 0,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            4,
+            9,
+            11
+          ],
+          "target": [
+            0,
+            4,
+            8
+          ],
+          "protected": [],
+          "witness": [
+            [
+              11,
+              0
+            ],
+            [
+              9,
+              8
+            ]
+          ],
+          "signature": "f90a4284e654d1c3427eb97fa252c2b07410554993894b665a346773026bb504",
+          "difficulty": "beginner",
+          "exposure_budget": 150,
+          "episode_steps": 82,
+          "witness_lower_bound": 0.48328398281797463,
+          "intermediate_si_sites": [
+            [
+              4,
+              9,
+              0
+            ],
+            [
+              4,
+              8,
+              0
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "chevron-held_out-1-0",
+          "family": "chevron",
+          "split": "held_out",
+          "variant": 1,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            22,
+            30,
+            32
+          ],
+          "target": [
+            19,
+            31,
+            33
+          ],
+          "protected": [
+            23
+          ],
+          "witness": [
+            [
+              32,
+              19
+            ],
+            [
+              30,
+              31
+            ],
+            [
+              22,
+              33
+            ]
+          ],
+          "signature": "b379987784595661237e9f041b7a7bf886c9e9b5b43aaf01f881a7b5a6db0d88",
+          "difficulty": "intermediate",
+          "exposure_budget": 175,
+          "episode_steps": 88,
+          "witness_lower_bound": 0.1629173666041503,
+          "intermediate_si_sites": [
+            [
+              22,
+              30,
+              19
+            ],
+            [
+              22,
+              31,
+              19
+            ],
+            [
+              33,
+              31,
+              19
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "chevron-held_out-2-0",
+          "family": "chevron",
+          "split": "held_out",
+          "variant": 2,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            11,
+            36,
+            38
+          ],
+          "target": [
+            11,
+            25,
+            39
+          ],
+          "protected": [
+            2
+          ],
+          "witness": [
+            [
+              36,
+              35
+            ],
+            [
+              35,
+              24
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              24,
+              25
+            ]
+          ],
+          "signature": "167c83c45f2c98bf0940330a629b10e924c0bcdcefc62963d640bc03c6fd5b5a",
+          "difficulty": "advanced",
+          "exposure_budget": 190,
+          "episode_steps": 94,
+          "witness_lower_bound": 0.24712671953795548,
+          "intermediate_si_sites": [
+            [
+              11,
+              35,
+              38
+            ],
+            [
+              11,
+              24,
+              38
+            ],
+            [
+              11,
+              24,
+              39
+            ],
+            [
+              11,
+              25,
+              39
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "chevron-held_out-3-0",
+          "family": "chevron",
+          "split": "held_out",
+          "variant": 3,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            28,
+            38,
+            41
+          ],
+          "target": [
+            27,
+            39,
+            41
+          ],
+          "protected": [],
+          "witness": [
+            [
+              28,
+              27
+            ],
+            [
+              38,
+              39
+            ]
+          ],
+          "signature": "ab168891b0ae56c1084ae7ceb45175e89e4d85d89fa1cdbcb54bfd406eb0eb12",
+          "difficulty": "beginner",
+          "exposure_budget": 155,
+          "episode_steps": 82,
+          "witness_lower_bound": 0.23335705475671,
+          "intermediate_si_sites": [
+            [
+              27,
+              38,
+              41
+            ],
+            [
+              27,
+              39,
+              41
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "chevron-held_out-4-2",
+          "family": "chevron",
+          "split": "held_out",
+          "variant": 4,
+          "nx": 6,
+          "ny": 4,
+          "initial": [
+            18,
+            32,
+            49
+          ],
+          "target": [
+            18,
+            46,
+            50
+          ],
+          "protected": [
+            2
+          ],
+          "witness": [
+            [
+              32,
+              47
+            ],
+            [
+              47,
+              46
+            ],
+            [
+              49,
+              50
+            ]
+          ],
+          "signature": "f1343640466979b258c70a1abe316419936d34f33a9b5587db4d2eed52e3d208",
+          "difficulty": "intermediate",
+          "exposure_budget": 170,
+          "episode_steps": 88,
+          "witness_lower_bound": 0.308889240496585,
+          "intermediate_si_sites": [
+            [
+              18,
+              47,
+              49
+            ],
+            [
+              18,
+              46,
+              49
+            ],
+            [
+              18,
+              46,
+              50
+            ]
+          ],
+          "target_retained_1ps": true
+        },
+        {
+          "id": "chevron-held_out-5-5",
+          "family": "chevron",
+          "split": "held_out",
+          "variant": 5,
+          "nx": 4,
+          "ny": 3,
+          "initial": [
+            36,
+            39,
+            41
+          ],
+          "target": [
+            5,
+            39,
+            41
+          ],
+          "protected": [
+            28
+          ],
+          "witness": [
+            [
+              39,
+              4
+            ],
+            [
+              36,
+              37
+            ],
+            [
+              37,
+              38
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "signature": "e0dce6e649286ea03ad1b79d71087ce0bb00bc2652e906a1d9094025498729ed",
+          "difficulty": "advanced",
+          "exposure_budget": 215,
+          "episode_steps": 100,
+          "witness_lower_bound": 0.027972302442332876,
+          "intermediate_si_sites": [
+            [
+              36,
+              4,
+              41
+            ],
+            [
+              37,
+              4,
+              41
+            ],
+            [
+              38,
+              4,
+              41
+            ],
+            [
+              39,
+              4,
+              41
+            ],
+            [
+              39,
+              5,
+              41
+            ]
+          ],
+          "target_retained_1ps": true
+        }
+      ]
+    }
+  }
+}

@@ -1,14 +1,14 @@
-The root LICENSE contains the MIT License for original fabrication-gym code.
+The root LICENSE contains the MIT License for original atomfab-gym code.
 
 LAMMPS parameter tables
 -----------------------
 The following files are verbatim copies from the stable_22Jul2025 release.
 Their headers preserve the contributor credits and scientific citations.
 
-fabrication_gym/data/SiC.tersoff
+atomfab_gym/data/SiC.tersoff
 https://github.com/lammps/lammps/blob/stable_22Jul2025/potentials/SiC.tersoff
 
-fabrication_gym/data/SiC_Erhart-Albe.tersoff
+atomfab_gym/data/SiC_Erhart-Albe.tersoff
 https://github.com/lammps/lammps/blob/stable_22Jul2025/potentials/SiC_Erhart-Albe.tersoff
 
 LAMMPS identifies GPL version 2 as its distribution license. Neither table
@@ -19,7 +19,7 @@ https://github.com/lammps/lammps/blob/stable_22Jul2025/README
 Putting Dune rate formulas
 --------------------------
 Copyright 2024 The Putting Dune Authors. Licensed under Apache License 2.0.
-In fabrication_gym/simulation/putting_dune_adapter.py, map_rates adapts the
+In atomfab_gym/simulation/putting_dune_adapter.py, map_rates adapts the
 upstream single-silicon rate models for batched NumPy evaluation in simulator
 coordinates. The Gaussian mixture uses parameters from the upstream test.
 The upstream license is included as Putting-Dune-LICENSE.txt.

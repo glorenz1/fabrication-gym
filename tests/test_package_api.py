@@ -5,14 +5,14 @@ import sys
 import gymnasium as gym
 import numpy as np
 
-from fabrication_gym import FabricationEnv, RunSettings, StructureDesign
+from atomfab_gym import FabricationEnv, RunSettings, StructureDesign
 
 
 def test_registered_env_reproduces_direct_api_trajectory():
     design = StructureDesign("Three sites", 4, 4, (4, 5, 6))
     settings = RunSettings()
     with (
-        gym.make("fabrication_gym/Fabrication-v0", design=design, settings=settings) as registered,
+        gym.make("atomfab_gym/Fabrication-v0", design=design, settings=settings) as registered,
         FabricationEnv(design, settings) as direct,
     ):
         assert type(registered.unwrapped) is FabricationEnv
@@ -32,9 +32,9 @@ def test_registered_env_reproduces_direct_api_trajectory():
 def test_site_graph_api_does_not_load_learning_or_atomistic_stacks():
     subprocess.run([sys.executable, "-c", """
 import sys
-from fabrication_gym import FabricationEnv, StructureDesign
-from fabrication_gym.agents.participants import baseline
-from fabrication_gym.evaluation.showcase import Declaration
+from atomfab_gym import FabricationEnv, StructureDesign
+from atomfab_gym.agents.reference import baseline
+from atomfab_gym.evaluation.policy import EvaluationPlan
 with FabricationEnv(StructureDesign('custom', 3, 3, (1, 3))) as env:
     obs, _ = env.reset(seed=10)
     env.step(baseline('greedy')(obs))
@@ -47,23 +47,23 @@ def test_canonical_checkpoint_and_physical_data_paths():
     from hashlib import sha256
     from importlib.resources import files
 
-    from fabrication_gym.agents.participants import ExposureAgent
-    from fabrication_gym.physics.geometry import Configuration
+    from atomfab_gym.agents.reference import ExposureAgent
+    from atomfab_gym.physics.geometry import Configuration
 
     for cls in (ExposureAgent, Configuration):
-        assert cls.__module__.startswith("fabrication_gym.")
+        assert cls.__module__.startswith("atomfab_gym.")
         assert pickle.loads(pickle.dumps(cls)) is cls
-    potential = files("fabrication_gym.data").joinpath("SiC.tersoff").read_bytes()
+    potential = files("atomfab_gym.data").joinpath("SiC.tersoff").read_bytes()
     assert sha256(potential).hexdigest() == "157a155a3fc263d43b30dbdf4ccc28f0d633ce7112c68de42fc09b5ad070ce64"
 
 
 def test_gym_registrations_use_the_public_namespace():
     registered = {
         spec.id for spec in gym.registry.values()
-        if isinstance(spec.entry_point, str) and spec.entry_point.startswith("fabrication_gym.")
+        if isinstance(spec.entry_point, str) and spec.entry_point.startswith("atomfab_gym.")
     }
     assert registered == {
-        "fabrication_gym/Fabrication-v0",
-        "fabrication_gym/AtomicFabrication-v0",
-        "fabrication_gym/ContinuousControl-v0",
+        "atomfab_gym/Fabrication-v0",
+        "atomfab_gym/AtomicFabrication-v0",
+        "atomfab_gym/ContinuousControl-v0",
     }
