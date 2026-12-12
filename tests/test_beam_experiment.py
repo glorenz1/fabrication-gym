@@ -189,3 +189,85 @@ def test_protected_focus_cannot_be_reached_from_an_unprotected_anchor():
         for action in [BeamSetting(offset, .001).action(5), malformed]:
             _, _, _, _, info = e.step(action)
             assert info["event"] == "invalid" and info["time_fs"] == e.exposure == 0
+
+
+def test_prepared_scans_hold_microstate_fixed_and_exclude_illegal_settings():
+    from atomfab_gym.evaluation.beam_experiment import prepare_impact
+    cfg = config()
+    cfg = replace(cfg, motion=replace(cfg.motion, temperature_K=300.))
+    goal = FabricationGoal(si_sites=(4,))
+    prepared = prepare_impact(cfg, seed=17, goals=goal)
+    assert cfg.specimen.relax and not prepared.specimen.relax
+    with AtomicFabricationEnv(prepared, goal) as env:
+        env.reset(seed=1)
+        pair = select_pair(env, 5, 4)
+        start = env.initial
+        env.reset(seed=2)
+        for k in ("unwrapped", "velocities"):
+            np.testing.assert_array_equal(start[k], env.initial[k])
+        assert np.any(start["velocities"])
+    valid, illegal = run_beam_scan(prepared, [BeamSetting((0, 0), .001), BeamSetting((9, 0), .001)],
+                                   realizations=2, seed=11, pair=pair, goals=goal)
+    assert valid["progress"] == dict(mean=0., se=0., classified=2)
+    assert valid["unchanged"]["events"] == 2
+    assert valid["toward"]["events"] == valid["unintended"]["events"] == 0
+    assert all(t["status"] == "unsupported" for t in illegal["trials"])
+    assert illegal["damage"]["unknown"] == illegal["unchanged"]["unknown"] == 2
+    assert illegal["progress"]["mean"] is illegal["dwell_s"]["mean"] is None
+
+
+def test_pair_classification_keeps_unverified_and_unstable_events_separate():
+    from atomfab_gym.evaluation.beam_experiment import pair_exposure
+    with AtomicFabricationEnv(config()) as env:
+        _, start = env.reset(seed=21)
+        pair = select_pair(env)
+        info = env.step(BeamSetting((0, 0), .001).action(pair[1]))[-1]
+    info["changes"]["exchanges"] = [[5, 6]]
+    receipt = info["action_receipt"]
+    receipt["structural_types"] = ["verified_exchange"]
+    other = pair_exposure(info, (5, 4), initial_info=start)
+    assert other["unintended"] and not other["exchange"] and not other["unchanged"]
+    receipt["structural_types"] = ["unverified_reciprocal_swap"]
+    unknown = pair_exposure(info, pair, initial_info=start)
+    assert unknown["status"] == "unresolved" and unknown["progress"] is unknown["exchange"] is None
+    failed = pair_exposure(dict(info, event="unstable"), pair, initial_info=start)
+    assert failed["status"] == "unstable" and failed["persistent_damage"] is failed["toward"] is None
+
+
+def test_fixed_thermal_scan_reproduces_collision_records():
+    from atomfab_gym.evaluation.beam_experiment import prepare_impact
+    cfg = config()
+    cfg = replace(cfg, motion=replace(cfg.motion, temperature_K=300.),
+                  probe=ScanningProbe(current_pA=35.))
+    frozen = prepare_impact(cfg, seed=42)
+    setting = BeamSetting((.1, -.1), .008)
+    options = dict(realizations=2, seed=123, pair=(5, 4))
+    point, = run_beam_scan(frozen, [setting], **options)
+    assert point["pair_ids"] == [5, 4]
+    assert point["trials"][0]["recoils"]
+    assert point["trials"][0]["recoils"] != point["trials"][1]["recoils"]
+    assert run_beam_scan(frozen, [setting], **options) == [point]
+
+
+@pytest.mark.parametrize("control", [False, True])
+def test_reference_recoil_tracks_prescribed_motion_without_electron_dose(control):
+    from atomfab_gym.evaluation.beam_experiment import pair_exposure
+    from atomfab_gym.evaluation.recoil_library import reference_recoil
+
+    cfg, goal, action = reference_recoil("tersoff", control=control)
+    with AtomicFabricationEnv(cfg, goal) as env:
+        _, start = env.reset(seed=0)
+        assert select_pair(env, 31, 32) == (31, 32)
+        info = env.step(action)[-1]
+        trial = pair_exposure(info, (31, 32), initial_info=start)
+        assert trial["model"] == "prescribed impulse"
+        assert trial["requested_dwell_s"] is trial["dwell_s"] is trial["incident_electrons"] is None
+        assert trial["structural_types"] == info["action_receipt"]["structural_types"]
+        assert trial["md_time_fs"] == 160 and trial["hold_samples"] == 16
+        assert trial["exchange"] is False and trial["persistent_damage"] is False
+        kick = trial["recoils"][0]
+        assert kick["atom"] == 32
+        assert kick["energy_eV"] == pytest.approx(0 if control else 14.560226125018628)
+        expected = np.array([-.23640510855266214, .17274869374113905, 1.585892655463481])
+        np.testing.assert_allclose(kick["transferred_momentum_amu_A_fs"], expected * (not control))
+        np.testing.assert_array_equal(env.frames[-1]["site_of_atom"][[31, 32]], [31, 32])

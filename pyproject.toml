@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "atomfab-gym"
-version = "0.6.0"
+version = "0.6.2"
 description = "Open-ended silicon fabrication in graphene with Gymnasium and optional atomistic backends"
 readme = "README.md"
 requires-python = ">=3.11"

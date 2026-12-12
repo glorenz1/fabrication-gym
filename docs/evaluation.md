@@ -60,3 +60,83 @@ Callbacks run as trusted Python in the same process. The input contract cannot i
 An illegal command or policy exception records the last observed configuration and reason. An incomplete build or zero denominator yields JSON `null` for the relevant efficiency. Baseline comparisons use paired valid trials, including incomplete builds. Positive differences denote greater accuracy, or lower exposure, action count or damage. Read these differences alongside completion and damage rates. Absolute values remain available when the reference mean is zero.
 
 The fast model samples substitutional exchanges and damage from synthetic rates on a fixed lattice. Adjacent sites indicate geometric neighbors. Experimental bonding, stability, kinetic feasibility and physical timing require independent evidence. The optional atomistic backends have their own domain restrictions. [Scientific backends](scientific-backends.md)
+
+## Compare single irradiations
+
+The optional physics extra enables repeated continuous commands on a prepared specimen.
+Starting with version 0.6.1, freeze both the initial coordinates and thermal velocities
+before varying the scattering seed. Supply the original configuration to
+`prepare_impact` again to study a different temperature or relaxation protocol.
+
+```python
+from atomfab_gym.environments.research import FabricationConfig, FabricationGoal, RelativeBeam
+from atomfab_gym.evaluation.beam_experiment import BeamSetting, prepare_impact, run_beam_scan
+from atomfab_gym.physics.atomic_motion import MotionConfig
+
+goal = FabricationGoal(si_sites=(4,))
+config = FabricationConfig(mode="impact_motion", relative_beam=RelativeBeam(),
+                           motion=MotionConfig(temperature_K=300.))
+fixed = prepare_impact(config, seed=42, goals=goal)
+points = run_beam_scan(fixed, [BeamSetting((0., 0.), .004), BeamSetting((.5, 0.), .004)],
+                       pair=(5, 4), goals=goal, realizations=4, seed=123)
+for point in points:
+    print(point["exchange"], point["damage"], point["progress"])
+```
+
+The pair contains persistent Si and bonded carbon IDs. The carbon anchors the lab-plane
+offset in Å. Dwell is in seconds. Each point reuses the same list of distinct trial
+seeds. Resetting from the original configuration instead resamples preparation, including
+thermal velocities. Scans require observable impact MD and at least two hold steps.
+
+`exchange`, `unintended` (another verified pair), `unchanged` (no endpoint change
+apart from reversible displacement), `toward` and `damage` report events,
+classified and unknown counts, pointwise Wilson intervals and sample bounds.
+Damage uses persistent hold evidence and can remain observable after loss of
+site registration. Pair outcomes require a stable, verified, intact endpoint.
+Trial status distinguishes unsupported commands, unstable integration and
+unresolved pairs. Unknown outcomes are excluded from each corresponding estimate.
+
+`progress` measures initial minus final matching hops for one silicon-site goal.
+`toward` requires positive progress. Pass reset info as `initial_info` to
+`pair_exposure` for this metric on a single such goal. Progress, delivered
+`dwell_s` and nominal `incident_electrons` include sample size, mean and
+standard error (when at least two observations are available).
+These are model estimates conditional on the preparation and verification window.
+
+### Verify a recorded recoil response
+
+Version 0.6.2 includes the initial coordinates, velocities and impulse for one
+48-atom, selected 60 keV scattering history (preparation 6102). The input file
+`selected_recoil_48.json` records the source filename, response identifier and
+SHA-256 of the historical trajectory. It supplies no product coordinates. Use
+the optional `reactive` extra for GFN1-xTB. The two empirical force providers
+only need `physics`.
+
+```python
+from atomfab_gym.environments.research import AtomicFabricationEnv
+from atomfab_gym.evaluation.beam_experiment import pair_exposure
+from atomfab_gym.evaluation.recoil_library import reference_recoil
+
+cfg, goal, action = reference_recoil("gfn1-xtb")  # or "tersoff", "erhart-albe"
+with AtomicFabricationEnv(cfg, goal) as env:
+    _, initial = env.reset(seed=0)
+    info = env.step(action)[-1]
+    outcome = pair_exposure(info, (31, 32), initial_info=initial)
+    print(outcome["model"], outcome["exchange"], outcome["persistent_damage"])
+```
+
+Use `control=True` to integrate the same preparation with zero impulse. In
+this diagnostic the direction is the transferred momentum direction. The
+incident electron in the original sampling experiment traveled along +z.
+The imposed impulse alone corresponds to 11.2211 eV for a stationary nucleus.
+Its kinetic work on the moving carbon is 14.5602 eV. Specifying the work as
+the stationary recoil energy would change the impulse.
+
+The trajectory is integrated for 144 fs and checked over a 16 fs force-off
+hold at 1 fs per step. The providers see identical starting data without
+a new minimization. This isolates their response to one microstate, which
+need not be equilibrated for another potential. This conditional test cannot
+estimate a probability per electron or dwell. The model and structural
+classifications are available as `model` and `structural_types` on
+`pair_exposure`. A prescribed impulse has no requested dwell, delivered
+beam time or incident electron count.
